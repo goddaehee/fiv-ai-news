@@ -2437,19 +2437,28 @@ def _repair_short_bodies(issue: dict, snap: dict, chat_fn) -> int:
         return 0
     fixed = 0
     for a in targets:
-        cand = bodies.get(_text(a.get("id")))
+        aid = _text(a.get("id"))
+        cand = bodies.get(aid)
         if not isinstance(cand, list):
+            # P45: 수리 거절 사유를 분석별로 로그에 남긴다. 2026-11-29호
+            # run 46211373751에서 korea-post-breach 1건이 안 먹혔는데
+            # "4/5 fixed" 집계만 남아 어느 가드에서 걸렸는지 알 수 없었다.
+            print(f"[draft] body repair skip {aid}: no-candidate")
             continue
         paras = [_text(x) for x in cand if _text(x)]
         if not paras or len(paras) > 6:
+            print(f"[draft] body repair skip {aid}: too-many-paras")
             continue
         # 짧은 완결 문단은 thicken의 병합 규칙으로 정리한 뒤에 판정한다.
         paras = thicken_body(paras, [], final_attempt=False)
         if len(" ".join(paras)) <= _body_total(a):
+            print(f"[draft] body repair skip {aid}: not-longer")
             continue
         if any(len(p) < 80 for p in paras):
+            print(f"[draft] body repair skip {aid}: short-para")
             continue
         if any(not _para_complete(p) for p in paras):
+            print(f"[draft] body repair skip {aid}: incomplete-sentence")
             continue
         allowed: set[str] = set()
         for t in ([_text(a.get("takeaway"))]
@@ -2457,6 +2466,7 @@ def _repair_short_bodies(issue: dict, snap: dict, chat_fn) -> int:
                   + [_text(x) for x in _list(a.get("bullets"))]):
             allowed |= _num_surfaces(t)
         if not _num_surfaces(" ".join(paras)) <= allowed:
+            print(f"[draft] body repair skip {aid}: new-number")
             continue
         a["body"] = paras
         fixed += 1
