@@ -2110,6 +2110,27 @@ def _numbers_grounded_detail(a: dict, collected_by_url: dict | None) -> dict:
                         input_nums.add(norm)
             if pm.group(0) not in allowed_raw:
                 allowed_raw.append(pm.group(0))
+    # P43: 만 단위 내림 표기 보강 (입력 스캔 전용).
+    # 2026-11-29호 attempt 2는 hard 게이트가 NUMBERS-UNGROUNDED '11만'
+    # 하나뿐이었다 — 입력에 113,855명·113,000명이 있는데 LLM이 "11만 명
+    # 이상"으로 내림해 쓰자 차단됐고, 그 바람에 attempt 3이 새로 4개 hard
+    # 게이트(QUOTA-001·DUP-001·BODY-TOTAL·NUMBERS-UNGROUNDED)를 만들어
+    # 발행이 3일째 멈췄다 (sidecar: hard 1건·warn 20건).
+    # "11만 3,855명"은 normalize가 113855으로 합성해 통과하지만 단독
+    # "11만"은 mag:110000이라 허용 집합에 없다. 한국어 뉴스에서
+    # 113,855명 → "11만 명 이상"은 표준적인 내림 표기이므로, 입력 정수
+    # 10,000 이상마다 만 단위 내림값(mag:(V//10000)*10000)도 허용한다.
+    # 출력 추출은 불변. 천 단위 내림("11만 3천")은 normalize 합성으로
+    # 이미 113000과 맞물리고, 10,000 미만 수는 내림하지 않는다.
+    for _c in list(input_nums):
+        if not _c.startswith("mag:"):
+            continue
+        try:
+            _v = int(_c[4:])
+        except ValueError:
+            continue
+        if _v >= 10000:
+            input_nums.add(f"mag:{(_v // 10000) * 10000}")
     out["joined"] = True
     out["allowed_raw"] = allowed_raw
     # 출력 수치 추출 — 필드별 (위치 추적용). P8: extra 포함.
