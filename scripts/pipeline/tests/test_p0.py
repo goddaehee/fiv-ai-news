@@ -669,16 +669,20 @@ def _p9_issue_with(*nums):
 
 _p9_issue = _p9_issue_with("120B", "99%")
 _p9_rep = collect_structured_errors(_p9_issue, _p7_collected())
-ok("P9: 구조화 에러 1건", len(_p9_rep) == 1)
-ok("P9: code NUMBERS-UNGROUNDED", len(_p9_rep) == 1 and _p9_rep[0]["code"] == "NUMBERS-UNGROUNDED")
-ok("P9: analysis_index/id", len(_p9_rep) == 1 and _p9_rep[0]["analysis_index"] == 0 and _p9_rep[0]["analysis_id"] == "a1")
-ok("P9: bad에 99% 포함", len(_p9_rep) == 1 and any("99%" in b for b in _p9_rep[0]["bad"]))
-ok("P9: allowed_raw에 120B 포함", len(_p9_rep) == 1 and any("120B" in a for a in _p9_rep[0]["allowed_raw"]))
-ok("P9: fields에 body 포함", len(_p9_rep) == 1 and "body" in _p9_rep[0]["fields"])
-ok("P9: domains에 openai.com", len(_p9_rep) == 1 and "openai.com" in _p9_rep[0]["domains"])
-# grounded면 빈 리스트
-ok("P9: grounded면 빈 리포트",
-   collect_structured_errors(_p9_issue_with("120B", "2배"), _p7_collected()) == [])
+# P44: 픽스처의 keynums 개수가 스키마 범위 밖이라 SCHEMA-KEYNUMS도 함께
+# 실리므로, NUMBERS 피드백 격리 의도를 살려 해당 코드만 골라 검증한다.
+_p9_num = [e for e in _p9_rep if e["code"] == "NUMBERS-UNGROUNDED"]
+ok("P9: NUMBERS-UNGROUNDED 1건", len(_p9_num) == 1)
+ok("P9: code NUMBERS-UNGROUNDED", len(_p9_num) == 1 and _p9_num[0]["code"] == "NUMBERS-UNGROUNDED")
+ok("P9: analysis_index/id", len(_p9_num) == 1 and _p9_num[0]["analysis_index"] == 0 and _p9_num[0]["analysis_id"] == "a1")
+ok("P9: bad에 99% 포함", len(_p9_num) == 1 and any("99%" in b for b in _p9_num[0]["bad"]))
+ok("P9: allowed_raw에 120B 포함", len(_p9_num) == 1 and any("120B" in a for a in _p9_num[0]["allowed_raw"]))
+ok("P9: fields에 body 포함", len(_p9_num) == 1 and "body" in _p9_num[0]["fields"])
+ok("P9: domains에 openai.com", len(_p9_num) == 1 and "openai.com" in _p9_num[0]["domains"])
+# grounded면 NUMBERS 없음 (SCHEMA-KEYNUMS 등 다른 코드는 별개 검증의 몫)
+ok("P9: grounded면 NUMBERS 없음",
+   not [e for e in collect_structured_errors(_p9_issue_with("120B", "2배"), _p7_collected())
+        if e["code"] == "NUMBERS-UNGROUNDED"])
 # _numbers_grounded_detail / wrapper 호환
 _d9 = _numbers_grounded_detail(_p7_analysis("120B", "99%"), _p7_collected())
 ok("P9: detail grounded=False + joined", not _d9["grounded"] and _d9["joined"])

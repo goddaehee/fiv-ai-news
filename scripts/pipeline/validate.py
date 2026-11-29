@@ -2196,6 +2196,17 @@ def collect_structured_errors(issue: dict, collected_by_url: dict | None) -> lis
                 "code": "SCHEMA-001",
                 "message": f"briefing[{i + 1}] (id={b.get('id')}): summary 누락 — headline 복제 금지",
             })
+    # P44: keynums 개수 스키마 오류 — check()의 bag에만 있어 sidecar·피드백·
+    # 실패 리포트에 안 보이는 공백. 2026-11-28 2슬롯 attempt 3은 hard 게이트
+    # 0건인데 keynums 2개로 스키마 실패해 발행이 죽었다 (run 46109160836).
+    # P42의 SCHEMA-001과 같은 패턴으로 sidecar에 실어 피드백·리포트로 연결한다.
+    _nk = issue.get("keynums") or []
+    if not (3 <= len(_nk) <= 16):
+        errors.append({
+            "code": "SCHEMA-KEYNUMS",
+            "n_keynums": len(_nk),
+            "required": "3–16",
+        })
     # P10c: sources 누락 — 재시도 피드백용. LLM이 sources 키를 통째로 생략하는
     # 회귀(10/22: 3회 시도 전부 need ≥1 탈락)에 대응. hollow는 검증 실패이므로
     # 다음 시도에서 고치도록 피드백에 포함한다.
