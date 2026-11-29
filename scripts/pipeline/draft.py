@@ -2650,11 +2650,35 @@ def _attach_must_cover_sources(issue: dict, snap: dict) -> list[str]:
     return fixed
 
 
+def _repair_existing_issue(issue: dict, snap: dict, chat_fn) -> dict:
+    """P46: 최고 attempt 선택 단계 전용 — 이미 만들어진 초안에 최종
+    attempt 수리 3종을 그대로 적용한다. 순서는 main() 최종 attempt와
+    같다: keynums 결정적 수리(P44 — normalize 내부에서 도는 것과 같은
+    함수) → MUST-COVER 출처 부착(P40) → 본문 수리(P38, chat_fn이 있을
+    때만). normalize를 다시 태우지 않는 이유: 이미 정규화된 초안에
+    불릿 병합·요약 검사를 재적용하면 멱등성이 보장되지 않는다. 수리
+    3종은 전부 독립 함수라 재적용이 안전하고, 게이트는 건드리지
+    않는다 — 수리본은 run.py가 validate로 다시 판정한다."""
+    kn_before = len(issue.get("keynums") or [])
+    issue["keynums"] = _repair_keynums(
+        issue.get("keynums") or [], _list(issue.get("analysis")), snap)
+    attached = _attach_must_cover_sources(issue, snap)
+    body_fixed = 0
+    if chat_fn is not None:
+        body_fixed = _repair_short_bodies(issue, snap, chat_fn)
+    return {"keynums": f"{kn_before}->{len(issue.get('keynums') or [])}",
+            "must_cover_attached": attached, "body_fixed": body_fixed}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--collected", type=Path, required=True)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--llm", action="store_true")
+    ap.add_argument("--repair-from", type=Path,
+                    help="P46: 새 초안을 만들지 않고 기존 초안 파일에 최종 "
+                         "수리 3종(P44·P40·P38)만 적용한다 (run.py의 최고 "
+                         "attempt 선택 단계 전용)")
     ap.add_argument("--provider", choices=["xai", "glm", "openai"])
     ap.add_argument("--force-skeleton", action="store_true")
     ap.add_argument("--temperature", type=float, default=0.2)
@@ -2673,7 +2697,25 @@ def main() -> int:
         print("no API key (GLM_API_KEY / XAI_API_KEY / OPENAI_API_KEY)", file=sys.stderr)
         return 2
 
-    if creds:
+    if args.repair_from:
+        # P46: 최고 attempt 선택 단계 — 새 초안을 만들지 않고 스냅샷
+        # 초안에 수리 3종만 적용해 --out으로 쓴다. 본문 수리(P38)는
+        # LLM이 있을 때만 돌고, 없으면 결정적 수리(P44·P40)만 적용한다.
+        issue = json.loads(args.repair_from.read_text(encoding="utf-8"))
+        _chat_fn = None
+        if creds:
+            _rname, _rkey, _rurl, _rmodel = creds
+            _env_to = os.environ.get("LLM_TIMEOUT")
+            _rto = int(_env_to) if _env_to else _ATTEMPT_TIMEOUTS.get(
+                args.attempt, 180)
+            _chat_fn = lambda user: chat(
+                _rurl, _rkey, _rmodel, user, system=REPAIR_BODY_PROMPT,
+                temperature=args.temperature, timeout=min(_rto, 120))
+        _applied = _repair_existing_issue(issue, snap, _chat_fn)
+        print(f"[draft] repair-from {args.repair_from.name}: {_applied}")
+        issue["date"] = snap["date"]
+        issue["draft"] = True
+    elif creds:
         name, key, url, model = creds
         ranked = rank_buckets(cluster(snap["items"]))
         # P4: 프로덕션 LLM 경로에도 select_buckets 배선 (도메인 다양성 확보).
