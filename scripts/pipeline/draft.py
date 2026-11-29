@@ -243,6 +243,14 @@ def render_feedback(sidecar) -> str:
                 "  없는 값을 지어내거나 다른 키에서 복제하지 말고, 입력에 있는 값으로만 채웁니다."
             )
             continue
+        # P44: keynums 개수 스키마 오류 피드백 (SCHEMA-001과 같은 패턴).
+        if e.get("code") == "SCHEMA-KEYNUMS":
+            blocks.append(
+                f"- keynums가 {e.get('n_keynums')}개뿐입니다. keynums는 3~16개가 필요합니다.\n"
+                "  keynums는 analysis로 작성한 기사의 본문·bullets에 실제로 등장하는 수치에서만 뽑습니다. "
+                "analysis가 없는 이야기의 수치나 숫자가 없는 값은 넣지 마세요."
+            )
+            continue
         # P10c: sources 누락 피드백 (10/22 회귀 대응).
         if e.get("code") == "SOURCES-MISSING":
             aid = e.get("analysis_id") or f"analysis[{e.get('analysis_index')}]"
@@ -1656,6 +1664,76 @@ def _fallback_keynum(item: dict, seen: set) -> dict | None:
     return None
 
 
+def _comma_format_num(val: str) -> str:
+    """'113855명' → '113,855명' — 천 단위 콤마 복원 (표시용)."""
+    m = re.fullmatch(r"(\d+)(명|개|건|점|곳|종|편|회)", val or "")
+    if not m or len(m.group(1)) < 4:
+        return val
+    return f"{int(m.group(1)):,}{m.group(2)}"
+
+
+def _repair_keynums(keynums: list, analysis: list, snap: dict | None = None) -> list:
+    """P44: keynums 결정적 수리 — 의미 위반 제거 + 본문 수치로 충원.
+
+    실측 (2026-11-28·29, 4개 실행): LLM이 keynums를 0~2개만 내거나
+    숫자가 없는 값("Cloud One"·"CSS Profile")을 넣어 발행이 반복해 죽었다.
+    run 46109160836 att3은 hard 게이트 0건인데 keynums 2개로 스키마 실패,
+    run 46222152857 att3은 val 무숫자 2건으로 KEYNUMS-SEMANTIC 실패.
+    의미 규칙(keynums_semantic_findings, 게이트와 동일 판정)을 어긴 항목은
+    버리고, analysis 본문에 있는 수치로 3개까지 채운다. 본문에서 뽑으므로
+    KEYNUMS-LINK는 구조상 보장된다. 본문에 쓸 수치가 없으면 패딩하지 않고
+    적게 둔다 (P0 — 가짜 값으로 게이트를 속이지 않는다).
+    sub은 기존 제목 기반 폴백과 같은 관례(발행처 도메인 그대로)를 따른다.
+    Google News 중계 링크는 수집 스냅샷의 origin_url로 실발행처를 푼다
+    (P16·P19와 같은 원칙 — 중계 도메인을 sub에 적지 않는다).
+    """
+    kept = []
+    for k in keynums or []:
+        if not isinstance(k, dict):
+            continue
+        if keynums_semantic_findings({"keynums": [k]}):
+            continue
+        kept.append(k)
+    if len(kept) >= 3:
+        return kept
+    origins = {}
+    for it in (snap or {}).get("items") or []:
+        u = str(it.get("url") or "")
+        if not u:
+            continue
+        origins[url_core(u)] = extract_domain(
+            str(it.get("origin_url") or u))
+    seen = {normalize_num_text(str(k.get("val") or "")) for k in kept}
+    for a in analysis or []:
+        if len(kept) >= 3:
+            break
+        if not isinstance(a, dict):
+            continue
+        lab = re.sub(r"^\d+\.\s*", "", str(a.get("title") or "")).strip()
+        lab = re.sub(r"\s+", " ", lab)[:44].strip(" ,·-—:;()[]")
+        if len(lab) < 4:
+            continue
+        if keynums_semantic_findings(
+                {"keynums": [{"val": "1", "lab": lab, "sub": "x"}]}):
+            continue
+        body_text = " ".join(str(x) for x in _list(a.get("body")) if str(x))
+        for m in NUM_RE.finditer(normalize_num_text(body_text)):
+            val = _comma_format_num(m.group(0).strip())
+            if not val or normalize_num_text(val) in seen:
+                continue
+            srcs = [s for s in (a.get("sources") or [])
+                    if isinstance(s, dict) and s.get("url")]
+            dom = ""
+            if srcs:
+                dom = origins.get(
+                    url_core(str(srcs[0].get("url") or "")), "") or \
+                    extract_domain(str(srcs[0].get("url") or ""))
+            kept.append({"val": val, "lab": lab, "sub": dom or lab})
+            seen.add(normalize_num_text(val))
+            break
+    return kept
+
+
 def normalize(issue: dict, snap: dict | None = None,
               final_attempt: bool = False,
               allow_missing_summary: bool = False) -> dict:
@@ -1817,6 +1895,9 @@ def normalize(issue: dict, snap: dict | None = None,
                 break
     if keynums and all(str(k["val"]).isdigit() and str(k["lab"]).isdigit() for k in keynums):
         keynums = []
+    # P44: keynums 결정적 수리 — 의미 위반 제거 + 본문 수치 충원.
+    # 기존 제목 기반 폴백(아래)은 마지막 수단으로 남는다.
+    keynums = _repair_keynums(keynums, analysis, snap)
     if len(keynums) < 3 and snap:
         # P12: 폴백은 "수치 + 의미 있는 lab + 발행처 sub"를 전부 만들 수 있을 때만 충원한다.
         # P10 폴백은 lab에 출처명(피드명), sub에 "수집 요약"을 넣어 깨진 keynums가
@@ -2835,7 +2916,7 @@ def main() -> int:
 # 닿아 ImportError가 나고 fallback(복합수 전개 없음)이 쓰인다. draft는
 # validate 이름을 함수 안에서만 쓰므로, 이 import를 파일 끝으로 옮겨
 # NUM_RE·normalize_num_text 정의가 먼저 끝나게 한다.
-from validate import KINDS, check, url_core, extract_domain, must_cover_findings
+from validate import KINDS, check, url_core, extract_domain, must_cover_findings, keynums_semantic_findings
 
 
 if __name__ == "__main__":
