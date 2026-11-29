@@ -244,6 +244,17 @@ def draft_with_retry(draft_cmd: list[str], issue, run_validate, max_attempts: in
             print(f"[run] issue file not created on attempt {attempt}", file=sys.stderr)
             rc = 1
         else:
+            # P46: attempt별 초안 스냅샷. 다음 attempt의 draft가 issue
+            # 파일을 덮어쓰므로, 전부 실패했을 때 가장 좋은 attempt를
+            # 되살리는 선택 단계(아래 try_best_attempt_selection)의 재료로
+            # attempt마다 복사해 둔다. validate는 issue를 바꾸지 않으므로
+            # 검증 직전 복사본이 곧 검증받은 본문이다.
+            if pipe_dir is not None and date:
+                try:
+                    _snap = Path(pipe_dir) / f"{date}.issue.attempt{attempt}.json"
+                    _snap.write_bytes(issue.read_bytes())
+                except Exception as e:  # fail-soft: 스냅샷 실패가 본작업을 막지 않는다
+                    print(f"[run] attempt snapshot skipped: {e}", file=sys.stderr)
             # P9: validate 에러 리포트를 sidecar로 저장 (다음 attempt의 --feedback 소스)
             sidecar = None
             if pipe_dir is not None and date:
@@ -274,6 +285,117 @@ def draft_with_retry(draft_cmd: list[str], issue, run_validate, max_attempts: in
             _sleep(10)
     print(f"[run] all {total} attempts failed — failing closed", file=sys.stderr)
     return rc
+
+
+# ---------------------------------------------------------------------------
+# P46 (발행 신뢰성 개선 건 1): 최고 attempt 유지 — 재작성 회귀 차단.
+#
+# 실측 (2026-11-29 run 46211373751): attempt 2가 hard 2건('11만' +
+# keynums 스키마)으로 아슬아슬하게 실패했는데, attempt 3의 새 초안이
+# 분석 7→5개로 줄며 QUOTA-001·DUP-001까지 딸려와 hard 4건으로 더
+# 나빠졌다. 기존 구조는 마지막 attempt 결과만 남으므로, 앞선 attempt가
+# 더 좋아도 버려진다.
+#
+# 대응: attempt마다 hard 에러 프로파일을 기록하고, 전부 실패하면 가장
+# 좋은 attempt의 스냅샷을 되살려 최종 수리(P38·P40·P44, draft.py
+# --repair-from)를 태운 뒤 validate로 다시 판정한다. 선택은 시작점을
+# 고르는 것뿐이다 — 게이트는 그대로고, 수리본도 validate를 통과해야
+# 발행된다. 최고가 마지막 attempt면 되살릴 이득이 없어(그 초안은 이미
+# 최종 수리를 받았다) 선택 단계를 건너뛴다.
+#
+# 비교 기준 (작을수록 좋다): ① hard 총건수 — 선택의 목적이 '남은
+# 게이트 실패를 최소화한 시작점'이라 총건수가 1차 기준이다. ② 스키마
+# hard 건수 — SCHEMA-*는 수리 3종의 주 대상이 아니라 구조 결함이라
+# 동률이면 적은 쪽이 낫다. ③ hard 게이트 종류 수 — 동률이면 결함이
+# 한곳에 몰린 쪽이 수리로 걷어내기 쉽다. ④ 최신 attempt — 완전
+# 동률이면 피드백을 가장 많이 반영한 최신 초안을 쓴다.
+# 주의: 프로파일은 각 attempt가 자기 맥락으로 받은 sidecar 기준이다
+# (최종 attempt의 BODY-TOTAL 완화 같은 맥락 차이가 섞인다). 순위는
+# 휴리스틱일 뿐이고, 최종 판정은 선택본을 최종 attempt 규칙으로
+# 재검증하는 validate가 한다.
+
+def attempt_profile(pipe_dir, date, entry) -> dict:
+    """attempt 1건의 hard 에러 프로파일. sidecar(validate 구조화 에러)가
+    단일 소스 — severity가 없거나 warn이 아닌 항목은 hard로 센다
+    (P39 규칙과 동일). sidecar가 없으면(draft 실패 등) hard_total=None."""
+    att = entry.get("attempt")
+    prof = {
+        "attempt": att,
+        "draft_rc": entry.get("draft_rc"),
+        "validate_rc": entry.get("validate_rc"),
+        "issue_created": bool(entry.get("issue_created")),
+        "snapshot": False,
+        "hard_total": None,
+        "hard_by_gate": {},
+        "warn_total": 0,
+        "schema_hard": 0,
+        "schema_ok": False,
+    }
+    if pipe_dir is not None and date and isinstance(att, int):
+        prof["snapshot"] = (
+            Path(pipe_dir) / f"{date}.issue.attempt{att}.json").exists()
+        sidecar = Path(pipe_dir) / f"{date}.validate-errors.attempt{att}.json"
+        if sidecar.exists():
+            try:
+                rep = json.loads(sidecar.read_text(encoding="utf-8"))
+                hard_by_gate: dict[str, int] = {}
+                warn = 0
+                schema_hard = 0
+                for e in rep.get("errors") or []:
+                    code = e.get("code")
+                    if not code:
+                        continue
+                    if e.get("severity") == "warn":
+                        warn += 1
+                        continue
+                    hard_by_gate[code] = hard_by_gate.get(code, 0) + 1
+                    if code.startswith("SCHEMA"):
+                        schema_hard += 1
+                prof["hard_by_gate"] = hard_by_gate
+                prof["hard_total"] = sum(hard_by_gate.values())
+                prof["warn_total"] = warn
+                prof["schema_hard"] = schema_hard
+            except Exception:
+                pass  # 깨진 sidecar는 판정 불가(None)로 남긴다
+    prof["schema_ok"] = bool(
+        prof["draft_rc"] == 0 and prof["hard_total"] is not None
+        and prof["schema_hard"] == 0)
+    return prof
+
+
+def collect_attempt_profiles(pipe_dir, date, attempt_log) -> list:
+    """전 attempt의 프로파일을 모아 <date>.attempt-profiles.json에
+    남긴다 (fail-soft). 선택 단계의 입력이자 사후 진단의 재료."""
+    profiles = [attempt_profile(pipe_dir, date, e) for e in attempt_log or []]
+    if pipe_dir is not None and date and profiles:
+        try:
+            p = Path(pipe_dir) / f"{date}.attempt-profiles.json"
+            p.write_text(json.dumps(profiles, ensure_ascii=False, indent=2)
+                         + "\n", encoding="utf-8")
+        except Exception as e:
+            print(f"[run] attempt profiles skipped: {e}", file=sys.stderr)
+    return profiles
+
+
+def _profile_rank_key(prof: dict) -> tuple:
+    """작을수록 좋은 attempt. 판정 불가(hard_total 없음)·스냅샷 없음은
+    후보 자격이 없어 맨 뒤로 보낸다."""
+    if prof.get("hard_total") is None or not prof.get("snapshot"):
+        return (1, 0, 0, 0, 0)
+    return (0, prof["hard_total"], prof.get("schema_hard") or 0,
+            len(prof.get("hard_by_gate") or {}), -(prof.get("attempt") or 0))
+
+
+def pick_best_attempt(profiles, last_attempt):
+    """되살릴 attempt 번호. 후보가 없거나 최고가 마지막 attempt면 None."""
+    cands = [p for p in profiles or []
+             if p.get("snapshot") and p.get("hard_total") is not None]
+    if not cands:
+        return None
+    best = min(cands, key=_profile_rank_key)
+    if best.get("attempt") == last_attempt:
+        return None
+    return best.get("attempt")
 
 
 def finalize_publish(issue: Path) -> bool:
@@ -360,7 +482,8 @@ def main() -> int:
     # 실패 줄은 hard, sidecar 코드는 validate가 실은 severity로 가른다.
     validate_gates: dict[int, dict] = {}
 
-    def run_validate(json_out: Path | None = None, attempt: int | None = None) -> int:
+    def run_validate(json_out: Path | None = None, attempt: int | None = None,
+                     gates_key=None) -> int:
         vcmd = [
             sys.executable,
             str(HERE / "validate.py"),
@@ -404,7 +527,10 @@ def main() -> int:
                             hard.append(c)
                 except Exception:
                     pass
-            validate_gates[attempt] = {"hard": hard, "warn": warn}
+            # P46: 선택 단계 재검증은 attempt 번호가 아니라 별도 키로
+            # 남긴다 (실제 최종 attempt의 게이트 기록을 덮지 않게).
+            validate_gates[gates_key if gates_key is not None else attempt] = \
+                {"hard": hard, "warn": warn}
         return proc.returncode
 
     # 재시도: 나쁜 LLM 샘플 한 번에 하루치가 날아가지 않게 최대 3회 시도.
@@ -417,6 +543,55 @@ def main() -> int:
     attempt_log: list = []
     rc = draft_with_retry(draft_cmd, issue, run_validate, max_attempts,
                           pipe_dir=pipe, date=date, attempt_log=attempt_log)
+    # P46: attempt별 hard 에러 프로파일 기록 (성공·실패 공통, fail-soft).
+    profiles = collect_attempt_profiles(pipe, date, attempt_log)
+
+    def try_best_attempt_selection():
+        """P46: 전부 실패했을 때 가장 좋은 attempt의 스냅샷을 되살려
+        수리(draft.py --repair-from: P44·P40·P38) + validate를 한 번 더
+        태운다. 성공하면 0, 대상이 없거나 실패하면 None (기존 rc 유지 —
+        fail-closed는 그대로)."""
+        last_att = attempt_log[-1].get("attempt") if attempt_log else None
+        best = pick_best_attempt(profiles, last_att)
+        if best is None:
+            return None
+        snap_path = pipe / f"{date}.issue.attempt{best}.json"
+        if not snap_path.exists():
+            return None
+        best_prof = next((p for p in profiles
+                          if p.get("attempt") == best), {})
+        print(f"[run] best-attempt selection: attempt {best} "
+              f"(hard={best_prof.get('hard_total')}) over last "
+              f"attempt {last_att} — repair + revalidate", file=sys.stderr)
+        try:
+            issue.write_bytes(snap_path.read_bytes())
+        except Exception as e:
+            print(f"[run] selection restore failed: {e}", file=sys.stderr)
+            return None
+        repair_cmd = list(draft_cmd) + ["--attempt", str(max_attempts),
+                                        "--repair-from", str(snap_path)]
+        rrc = sh(repair_cmd)
+        entry = {"attempt": f"select{best}", "draft_rc": rrc,
+                 "issue_created": bool(issue.exists()), "validate_rc": None}
+        attempt_log.append(entry)
+        if rrc != 0:
+            print(f"[run] selection repair failed (rc={rrc})", file=sys.stderr)
+            return None
+        sel_sidecar = pipe / f"{date}.validate-errors.selection.json"
+        v = run_validate(sel_sidecar, max_attempts,
+                         gates_key=f"select{best}")
+        entry["validate_rc"] = v
+        if v == 0:
+            print(f"[run] best-attempt selection succeeded: attempt {best}",
+                  file=sys.stderr)
+            return 0
+        print(f"[run] selection validate failed — failing closed",
+              file=sys.stderr)
+        return None
+
+    if rc != 0 and args.llm:
+        if try_best_attempt_selection() == 0:
+            rc = 0
     if rc == 0:
         # P19: validate 통과 = 발행 확정. 워크플로우 커밋 전에 draft를
         # false로 뒤집어, 발행본이 draft:true로 나가지 않게 한다.
