@@ -2368,6 +2368,7 @@ REPAIR_BODY_PROMPT = """당신은 '5분 AI 뉴스' 편집 보조입니다. 최�
 
 규칙:
 - 각 분석의 body를 합계 620자 이상으로 늘립니다. 문단은 2~3개, 한 문단은 80자 이상으로 쓰고, 모든 문단은 완전한 문장으로 끝냅니다.
+- 각 분석마다 target(목표 글자수)과 deficit(부족분)이 주어집니다. deficit은 현재 본문에 더해야 할 최소 글자수입니다. 조금만 늘리고 멈추지 말고, 한 번에 target을 넘기도록 충분히 늘리세요.
 - 없는 사실을 지어내지 않습니다. 숫자는 현재 본문·불릿에 이미 있는 표기만 그대로 쓰고, 새 숫자를 만들지 않습니다.
 - 덧붙이는 내용은 배경·맥락·측정 조건·비교처럼 근거에서 확인되는 것으로만 씁니다. 편집 메모 투("칸에 적으면" 등)는 쓰지 않습니다.
 - 출력은 JSON 객체 하나만: {"bodies": {"<id>": ["<문단1>", "<문단2>", ...], ...}}"""
@@ -2385,26 +2386,12 @@ def _body_total(a: dict) -> int:
     return len(" ".join(body)) if isinstance(body, list) else len(str(body))
 
 
-def _repair_short_bodies(issue: dict, snap: dict, chat_fn) -> int:
-    """P38: 최종 attempt 전용 본문 길이 수리. 채택한 분석 수를 돌려준다.
-
-    실측 (2026-11-26~28, 발행 실패 진단): 실패 9 attempt 중 8개가
-    BODY-TOTAL(본문 381~589자, 목표 600자)에서 걸렸고, 피드백이 주입돼도
-    attempt 2에서 악화되는 사례가 있었다. P27 불릿 병합(결정적 확장)이
-    최종 attempt에 이미 동작하지만 불릿이 소진되면 526~579자에서 멈춘다
-    (11/28 attempt 3 실측). 게이트를 낮추는 대신, 최종 attempt에서만
-    길이 미달 분석을 골라 근거 기반 LLM 수리 호출 1회로 본문을 늘린다 —
-    P18 summary 수리(버리기 전에 수리)와 같은 선례. 수리 결과는 결정적
-    가드(길이 증가·문단 80자 이상·완결 문장·신규 수치 금지)를 전부 통과한
-    분석만 채택하고, 발행 여부는 기존 validate 게이트가 그대로 판정한다.
-    수치 가드는 보수적으로 건다: 인용 출처 요약에만 있는 수치는 허용
-    집합에 넣지 않는다 — 게이트(P26/P27 확장)가 통과시킬 수치라도 수리
-    단계에서는 기존 본문·불릿·시사점에 있는 표기만 인정한다."""
-    targets = [a for a in _list(issue.get("analysis"))
-               if isinstance(a, dict) and isinstance(a.get("body"), list)
-               and 0 < _body_total(a) < 600]
-    if not targets:
-        return 0
+def _repair_bodies_round(issue: dict, snap: dict, chat_fn,
+                         targets: list, entries: dict) -> int:
+    """본문 수리 1회전: targets(현재 600자 미달 분석)에 수리 호출 1회를
+    적용한다. 채택된 분석 수를 돌려주고, entries[aid]에 회전 결과를
+    누적한다. 호출 자체가 실패하면 전 targets에 call-failed를 남기고
+    -1을 돌려준다 (호출측이 반복을 중단하는 신호)."""
     items = (snap or {}).get("items") or []
     by_core = {url_core(str(it.get("url") or "")): it
                for it in items if it.get("url")}
@@ -2423,7 +2410,10 @@ def _repair_short_bodies(issue: dict, snap: dict, chat_fn) -> int:
             "body": [_text(x) for x in _list(a.get("body")) if _text(x)],
             "bullets": [_text(x) for x in _list(a.get("bullets")) if _text(x)],
             "takeaway": _text(a.get("takeaway")),
-            "deficit": 600 - _body_total(a),
+            # P47: 목표 글자수와 부족분을 명시한다. 목표는 게이트(600)에
+            # 여유를 둔 620 — 문턱 바로 위에서 멈추는 수리를 막기 위해서다.
+            "target": 620,
+            "deficit": 620 - _body_total(a),
             "evidence": ev[:3],
         })
     try:
@@ -2431,34 +2421,44 @@ def _repair_short_bodies(issue: dict, snap: dict, chat_fn) -> int:
         obj = extract_json(raw)
     except Exception as e:
         print(f"[draft] body repair call failed: {e}", file=sys.stderr)
-        return 0
+        for a in targets:
+            entries[_text(a.get("id"))]["result"] = "call-failed"
+        return -1
     bodies = obj.get("bodies") if isinstance(obj, dict) else None
     if not isinstance(bodies, dict):
-        return 0
+        for a in targets:
+            entries[_text(a.get("id"))]["result"] = "call-failed"
+        return -1
     fixed = 0
     for a in targets:
         aid = _text(a.get("id"))
+        ent = entries[aid]
         cand = bodies.get(aid)
         if not isinstance(cand, list):
             # P45: 수리 거절 사유를 분석별로 로그에 남긴다. 2026-11-29호
             # run 46211373751에서 korea-post-breach 1건이 안 먹혔는데
             # "4/5 fixed" 집계만 남아 어느 가드에서 걸렸는지 알 수 없었다.
             print(f"[draft] body repair skip {aid}: no-candidate")
+            ent["result"] = "no-candidate"
             continue
         paras = [_text(x) for x in cand if _text(x)]
         if not paras or len(paras) > 6:
             print(f"[draft] body repair skip {aid}: too-many-paras")
+            ent["result"] = "too-many-paras"
             continue
         # 짧은 완결 문단은 thicken의 병합 규칙으로 정리한 뒤에 판정한다.
         paras = thicken_body(paras, [], final_attempt=False)
         if len(" ".join(paras)) <= _body_total(a):
             print(f"[draft] body repair skip {aid}: not-longer")
+            ent["result"] = "not-longer"
             continue
         if any(len(p) < 80 for p in paras):
             print(f"[draft] body repair skip {aid}: short-para")
+            ent["result"] = "short-para"
             continue
         if any(not _para_complete(p) for p in paras):
             print(f"[draft] body repair skip {aid}: incomplete-sentence")
+            ent["result"] = "incomplete-sentence"
             continue
         allowed: set[str] = set()
         for t in ([_text(a.get("takeaway"))]
@@ -2467,11 +2467,99 @@ def _repair_short_bodies(issue: dict, snap: dict, chat_fn) -> int:
             allowed |= _num_surfaces(t)
         if not _num_surfaces(" ".join(paras)) <= allowed:
             print(f"[draft] body repair skip {aid}: new-number")
+            ent["result"] = "new-number"
             continue
         a["body"] = paras
+        ent["result"] = "adopted"
+        ent["after"] = _body_total(a)
         fixed += 1
-    print(f"[draft] body repair: {fixed}/{len(targets)} fixed")
     return fixed
+
+
+def _repair_short_bodies(issue: dict, snap: dict, chat_fn,
+                         report_out: list | None = None) -> int:
+    """P38: 최종 attempt 전용 본문 길이 수리. 채택한 분석 수를 돌려준다.
+
+    실측 (2026-11-26~28, 발행 실패 진단): 실패 9 attempt 중 8개가
+    BODY-TOTAL(본문 381~589자, 목표 600자)에서 걸렸고, 피드백이 주입돼도
+    attempt 2에서 악화되는 사례가 있었다. P27 불릿 병합(결정적 확장)이
+    최종 attempt에 이미 동작하지만 불릿이 소진되면 526~579자에서 멈춘다
+    (11/28 attempt 3 실측). 게이트를 낮추는 대신, 최종 attempt에서만
+    길이 미달 분석을 골라 근거 기반 LLM 수리 호출 1회로 본문을 늘린다 —
+    P18 summary 수리(버리기 전에 수리)와 같은 선례. 수리 결과는 결정적
+    가드(길이 증가·문단 80자 이상·완결 문장·신규 수치 금지)를 전부 통과한
+    분석만 채택하고, 발행 여부는 기존 validate 게이트가 그대로 판정한다.
+    수치 가드는 보수적으로 건다: 인용 출처 요약에만 있는 수치는 허용
+    집합에 넣지 않는다 — 게이트(P26/P27 확장)가 통과시킬 수치라도 수리
+    단계에서는 기존 본문·불릿·시사점에 있는 표기만 인정한다.
+
+    P47 (2026-11-29 실측 후속): 수리가 돌았는데도 3개가 561~592자에서
+    멈췄다 — 채택 기준이 "더 길어짐"이라 문턱(600) 도달이 보장되지
+    않았다. 그래서 ① 프롬프트·요청에 목표(620)와 부족분을 명시하고,
+    ② 1회전 뒤에도 미달이 남으면 현재 본문 기준으로 한 번 더(최대
+    2회전) 수리한다. 호출 자체가 실패하면 반복하지 않는다 (타임아웃
+    재시도는 시간 예산만 먹는다). 가드는 회전마다 그대로 적용하고,
+    분석별 도달 여부는 report_out과 로그·sidecar에 남긴다."""
+    entries: dict[str, dict] = {}
+    adopted_ids: set[str] = set()
+    for round_no in (1, 2):
+        targets = [a for a in _list(issue.get("analysis"))
+                   if isinstance(a, dict) and isinstance(a.get("body"), list)
+                   and 0 < _body_total(a) < 600]
+        if not targets:
+            break
+        for a in targets:
+            aid = _text(a.get("id"))
+            entries.setdefault(aid, {
+                "id": aid, "before": _body_total(a), "after": _body_total(a),
+                "reached": False, "rounds": []})
+        fixed = _repair_bodies_round(issue, snap, chat_fn, targets, entries)
+        for a in targets:
+            aid = _text(a.get("id"))
+            ent = entries[aid]
+            ent["rounds"].append({"round": round_no,
+                                  "result": ent.pop("result", "unknown"),
+                                  "after": _body_total(a)})
+            ent["after"] = _body_total(a)
+            ent["reached"] = ent["after"] >= 600
+            if ent["rounds"][-1]["result"] == "adopted":
+                adopted_ids.add(aid)
+        if fixed < 0:
+            break  # 호출 실패 — 반복하지 않는다
+        print(f"[draft] body repair round {round_no}: "
+              f"{fixed}/{len(targets)} adopted")
+    if not entries:
+        return 0
+    reached = sum(1 for e in entries.values() if e["reached"])
+    for e in entries.values():
+        print(f"[draft] body repair result {e['id']}: "
+              f"{e['before']} -> {e['after']} "
+              f"({'reached 600' if e['reached'] else 'still short'})")
+    print(f"[draft] body repair: {len(adopted_ids)}/{len(entries)} fixed, "
+          f"{reached}/{len(entries)} reached 600")
+    if report_out is not None:
+        report_out.extend(entries.values())
+    return len(adopted_ids)
+
+
+def _write_body_repair_sidecar(pipe: Path, date: str, attempt: int,
+                               report: list) -> None:
+    """P47: 본문 수리 도달 여부를 구조화해 남긴다 (P45 거절 사유 로그의
+    구조화판). validate sidecar와 이름이 겹치지 않게 별도 파일로 둔다."""
+    try:
+        path = pipe / f"{date}.body-repair.attempt{attempt}.json"
+        rep = {
+            "date": date,
+            "attempt": attempt,
+            "targets": len(report),
+            "reached": sum(1 for r in report if r.get("reached")),
+            "analyses": report,
+        }
+        path.write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n",
+                        encoding="utf-8")
+        print(f"[draft] body repair sidecar written: {path}", flush=True)
+    except Exception as e:
+        print(f"[draft] body repair sidecar skipped: {e}", file=sys.stderr)
 
 
 def skeleton(snap: dict) -> dict:
@@ -2563,6 +2651,11 @@ def skeleton(snap: dict) -> dict:
 # P38: 최종 attempt에 본문 수리(_repair_short_bodies) 1회가 더해진다 —
 # 현실적 최악은 약 1,350초로 여전히 예산 안이고, 병리적 최악은 기존과
 # 같은 성격의 관찰 사항으로 남는다 (수리 호출도 min(_to, 120)초 상한).
+# P47: 본문 수리가 최대 2회전으로 늘었다 (2회전은 1회전 뒤에도 미달이
+# 남을 때만, 호출 실패 시에는 안 돈다). 최종 attempt의 현실적 최악은
+# 약 1,470초. P46 선택 단계가 붙으면 수리 패스가 한 번 더해질 수 있어
+# 전체 현실적 최악은 약 1,710초 — 여전히 1,800초(30분) 예산 안이다.
+# 병리적 최악은 기존 관찰 사항과 같은 성격으로 남는다.
 _ATTEMPT_TIMEOUTS = {1: 300, 2: 240, 3: 180, 4: 120}
 
 
@@ -2664,10 +2757,13 @@ def _repair_existing_issue(issue: dict, snap: dict, chat_fn) -> dict:
         issue.get("keynums") or [], _list(issue.get("analysis")), snap)
     attached = _attach_must_cover_sources(issue, snap)
     body_fixed = 0
+    body_report: list = []
     if chat_fn is not None:
-        body_fixed = _repair_short_bodies(issue, snap, chat_fn)
+        body_fixed = _repair_short_bodies(issue, snap, chat_fn,
+                                          report_out=body_report)
     return {"keynums": f"{kn_before}->{len(issue.get('keynums') or [])}",
-            "must_cover_attached": attached, "body_fixed": body_fixed}
+            "must_cover_attached": attached, "body_fixed": body_fixed,
+            "body_report": body_report}
 
 
 def main() -> int:
@@ -2712,7 +2808,13 @@ def main() -> int:
                 _rurl, _rkey, _rmodel, user, system=REPAIR_BODY_PROMPT,
                 temperature=args.temperature, timeout=min(_rto, 120))
         _applied = _repair_existing_issue(issue, snap, _chat_fn)
-        print(f"[draft] repair-from {args.repair_from.name}: {_applied}")
+        print(f"[draft] repair-from {args.repair_from.name}: "
+              f"keynums={_applied['keynums']} "
+              f"must_cover={_applied['must_cover_attached']} "
+              f"body_fixed={_applied['body_fixed']}")
+        if _applied.get("body_report"):
+            _write_body_repair_sidecar(pipe, snap["date"], args.attempt,
+                                       _applied["body_report"])
         issue["date"] = snap["date"]
         issue["draft"] = True
     elif creds:
@@ -2910,12 +3012,17 @@ def main() -> int:
         # 게이트 자체는 건드리지 않고, validate가 수리본을 그대로 판정한다.
         if _final:
             _attach_must_cover_sources(issue, snap)
+            _body_report: list = []
             _repair_short_bodies(
                 issue, snap,
                 lambda user: chat(url, key, model, user,
                                   system=REPAIR_BODY_PROMPT,
                                   temperature=args.temperature,
-                                  timeout=min(_to, 120)))
+                                  timeout=min(_to, 120)),
+                report_out=_body_report)
+            if _body_report:
+                _write_body_repair_sidecar(pipe, snap["date"], args.attempt,
+                                           _body_report)
         issue["draft"] = True
     else:
         print("no API key — writing skeleton for the editor")
