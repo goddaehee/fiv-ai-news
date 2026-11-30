@@ -1,0 +1,349 @@
+{
+  "date": "2026-11-30",
+  "title": "11월 30일 AI 브리핑: 칼리지보드 해킹 확인, 미 공군 클라우드 침해, 뉴발란스 일본 374만 건 유출",
+  "heroline": "교육·군사·리테일 3개 분야 동시 유출 보도",
+  "dek": "추수감사절 연휴를 전후해 입시·군사 클라우드·온라인 쇼핑몰에서 잇따른 침해 확인이 이어졌습니다. 정책 면에서는 '인공지능' 용어를 둘러싼 미국 정치권 갈등이 확대됐습니다.",
+  "tag": "AI 데일리 브리핑",
+  "briefMin": 3,
+  "readMin": 12,
+  "briefing": [
+    {
+      "id": "college-board-breach",
+      "headline": "추수감사절 비밀번호 무단 변경 신고 뒤 유출 확인",
+      "summary": "미국 입시기관 칼리지보드가 학생들의 비밀번호 무단 변경 신고를 받고 유출을 공식 인정했습니다. 계정 등록과 재정 지원 신청 시스템 접근이 확인됐습니다."
+    },
+    {
+      "id": "air-force-cloud-one",
+      "headline": "공군 주력 컴퓨팅 플랫폼 침해, 데이터 우려 보도",
+      "summary": "미 공군이 주력으로 쓰는 Cloud One 클라우드 컴퓨팅 플랫폼에 해커가 침입한 사실이 언론을 통해 알려졌습니다. 담긴 데이터의 노출 우려가 제기됩니다."
+    },
+    {
+      "id": "new-balance-japan-breach",
+      "headline": "KARTE 사이버공격 뒤 374만 건 노출",
+      "summary": "뉴발란스 일본 온라인 매장에서 제3자 공격으로 374만 건의 고객 기록이 노출됐다고 회사가 밝혔습니다. 공급망 쪽 마케팅 도구 KARTE가 침해 경로로 지목됐습니다."
+    },
+    {
+      "id": "trump-super-intelligence",
+      "headline": "용어 교체 정책 방침과 방송사 반발 동시 보도",
+      "summary": "트럼프 미국 대통령이 증권당국에 '수퍼 인텔리전스' 용어 사용을 의무화하겠다고 밝혔습니다. 폭스 뉴스 진행자는 'AI' 표기를 고수하며 갈등이 커졌습니다."
+    },
+    {
+      "id": "nvidia-ai-stocks",
+      "headline": "황젠슨 복귀 뒤에도 대안 종목 추천 논쟁",
+      "summary": "젠슨 황 CEO 복귀 이후에도 엔비디아 대신 살 만한 AI 종목을 묻는 투자 논쟁이 이어집니다. 50% 넘게 하락한 종목을 사야 한다는 주장이 나왔습니다."
+    },
+    {
+      "id": "jensen-huang-testimony",
+      "headline": "이번 주 상·하원 증언과 폐쇄 회의 예정",
+      "summary": "엔비디아 젠슨 황 최고경영자가 이번 주 상하 양원 증언에 나섭니다. 법률 자문 팀장도 하원 위원회 폐쇄 회의에 함께 섭니다."
+    },
+    {
+      "id": "anthropic-crypto-post",
+      "headline": "모호한 게시물에 확산된 보안 공포 진정 시도",
+      "summary": "앤스로닉 엔지니어가 올린 모호한 암호학 게시물이 큰 혼란을 일으키자, 본인이 암호 해독 발표가 아니라고 직접 해명했습니다. 확대 해석에 제동을 걸었습니다."
+    },
+    {
+      "id": "openai-apple-countersuit",
+      "headline": "협력업체 압박 주장하며 소송 대응",
+      "summary": "여름에 애플이 제기한 소송에 대해 오픈AI가 반소로 맞섰습니다. 오픈AI는 애플이 협력업체들에 부당한 압력을 넣었다고 주장합니다."
+    }
+  ],
+  "keywords": [
+    "칼리지보드",
+    "데이터 유출",
+    "미 공군 Cloud One",
+    "뉴발란스 일본",
+    "수퍼 인텔리전스",
+    "젠슨 황"
+  ],
+  "mainEvent": "추수감사절 연휴 전후 미국 교육·국방·리테일 분야 연쇄 데이터 유출",
+  "keynums": [
+    {
+      "val": "374만",
+      "lab": "뉴발란스 일본 유출 고객 기록",
+      "sub": "회사 발표, 온라인 매장 기준"
+    },
+    {
+      "val": "50%",
+      "lab": "추천 대상 AI 종목 하락 폭",
+      "sub": "투자 미디어 제시, 특정 종목 3개 조건"
+    },
+    {
+      "val": "3개",
+      "lab": "엔비디아 대신 추천된 AI 종목 수",
+      "sub": "투자 미디어 기준"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "11/29 02:45",
+      "d": "칼리지보드 유출 공식 확인 보도"
+    },
+    {
+      "t": "11/29 11:11",
+      "d": "미 공군 Cloud One 침해 보도"
+    },
+    {
+      "t": "11/29 19:34",
+      "d": "트럼프 '수퍼 인텔리전스' 의무화 발언 보도"
+    },
+    {
+      "t": "11/30 00:16",
+      "d": "뉴발란스 일본 유출 발표"
+    },
+    {
+      "t": "11/30 07:44",
+      "d": "AI 대안 종목 하락폭 제시 보도"
+    }
+  ],
+  "intro": "11월 30일 월요일 발행. 추수감사절 연휴를 전후해 미국 교육·국방·리테일 분야에서 데이터 유출 확인이 연달아 이어지고, '인공지능'이라는 말 자체를 둘러싼 용어 규제 논쟁이 확대된 하루입니다.",
+  "analysis": [
+    {
+      "id": "college-board-breach",
+      "n": 1,
+      "title": "1. 칼리지보드, 계정 등록·재정 지원 시스템 침해 확인",
+      "bullets": [
+        "추수감사절 학생 비밀번호 무단 변경 신고로 시작",
+        "침해 범위는 계정 등록과 재정 지원 신청 시스템",
+        "재정 지원 서비스가 일시 중단된 여파도 보도"
+      ],
+      "body": [
+        "칼리지보드가 데이터 유출을 겪었음을 공식 확인했습니다. 미국 대학 입시와 장학금 심사를 맡는 이 기관은 학생들이 추수감사절에 자신이 바꾸지 않은 비밀번호 변경 통지를 받았다고 신고하면서 문제가 드러났다고 밝혔습니다. 조사 결과 침입자가 계정 등록 시스템과 재정 지원 신청 시스템에 접근했고, 이 과정에서 이용자 데이터가 노출된 것으로 확인됐다고 회사 측은 전했습니다. 재정 지원 관련 서비스도 침해 여파로 흔들린 것으로 보도됐습니다.",
+        "이번 확인은 학생들이 먼저 이상을 알린 뒤에 이루어졌다는 점이 특징입니다. 칼리지보드가 먼저 이상 징후를 탐지해 공지한 것이 아니라, 명절 연휴 동안 쏟아진 비밀번호 무단 변경 신고가 계기가 되었습니다. 침해 경로와 유출된 데이터 항목의 구체적 범위는 아직 회사 발표로만 확인되며, 연휴 기간 대응이 늦어진 점은 이용자 쪽 불만으로 이어질 수 있습니다.",
+        "유출 규모를 나타내는 구체적 수치는 아직 공개되지 않았고, 외부 독립 분석 결과도 이번 보도 시점에는 확인되지 않았습니다. 계정 등록 시스템에는 이름·생년월일·연락처 같은 기본 정보가 담겨 있으므로, 이를 다른 서비스 비밀번호 재사용에 써온 학생은 추가 피해 위험이 있습니다. 입시를 앞둔 학생이라면 비밀번호를 바꾸고 이중 확인 절차를 켜는 조치부터 진행하는 것이 순서입니다. 재정 지원 신청 마감을 앞둔 학생은 서비스 복구 상태와 신청 기록 이상 여부도 함께 살펴야 합니다."
+      ],
+      "extra": "",
+      "takeaway": "이용자 신고가 침해 확인의 출발점이었다는 사실이 대면 서비스의 탐지 구조가 늦었다는 점에서 달라진 지점입니다. 입시생·학부모는 비밀번호와 이중 확인, 재정 지원 신청 기록의 이상 여부부터 확인하면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+          "kind": "news"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.gamereactor.eu/runescape-data-breach-jagex-password-change/",
+          "kind": "news",
+          "origin_url": "https://www.gamereactor.eu"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://mezha.net/eng/news/mezha-75fbece41b32289fe0466e38_jagex_confirms_runescape/",
+          "kind": "news",
+          "origin_url": "https://mezha.net"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://dosyahaber.com/post/runescape-developer-jagex-confirms-data-breach-urges-password-reset-17537384585941",
+          "kind": "news",
+          "origin_url": "https://dosyahaber.com"
+        }
+      ]
+    },
+    {
+      "id": "air-force-cloud-one",
+      "n": 2,
+      "title": "2. 미 공군 주력 클라우드 Cloud One, 해커 침해 확인",
+      "bullets": [
+        "공군 주력 컴퓨팅 플랫폼 Cloud One 침해 보도",
+        "플랫폼에 담긴 데이터의 노출 가능성 제기",
+        "침해 시점·규모는 보도 시점 미확정"
+      ],
+      "body": [
+        "미 공군이 운영하는 Cloud One 클라우드 컴퓨팅 플랫폼에 해커가 침입했다는 보도가 나왔습니다. Cloud One은 공군이 주력으로 삼는 통합 컴퓨팅 플랫폼으로, 사무 행정부터 실무 시스템까지 폭넓은 업무를 이 플랫폼 위에서 처리합니다. 지역 언론이 이 침해를 보도하면서 플랫폼에 담긴 데이터가 위험에 처할 수 있다는 우려가 함께 제기됐습니다.",
+        "보도들은 침해 사실 자체를 전하는 데 집중하고 있고, 침해 시점·침입 경로·영향 범위 같은 구체적 조건은 아직 확인되지 않았습니다. 군 관련 클라우드는 민간 클라우드와 달리 보안 심사와 운영 주체가 나뉘는 경우가 많아, 이번 침해가 플랫폼 자체의 허점에서 왔는지 특정 계정 탈취에서 왔는지에 따라 대응 수위가 달라집니다. 공군 측의 공식 발표 내용은 이번 보도 시점에 확인되지 않았고, 언론 보도에 근거한 정보라는 점을 구분해 읽어야 합니다.",
+        "다만 국방 분야 클라우드 침해가 알려졌다는 점에서 파급은 작지 않습니다. 국방 데이터는 유출 자체보다 왜곡·삭제 같은 무결성 피해가 더 큰 문제가 될 수 있고, 수사 기관의 개입 여부도 관건입니다. 군 납품이나 공공 클라우드를 다루는 국내 담당자는 이번 사안을 자기 환경의 위협 시나리오 목록에 반영해 두면 됩니다. 침해 범위가 확정되면 계정·데이터 단위의 격리 계획을 다시 점검하는 흐름이 뒤따를 전망입니다."
+      ],
+      "extra": "",
+      "takeaway": "국방 주력 클라우드 침해가 언론으로 먼저 알려졌다는 점에서 읽히는 의미는 공공 클라우드의 사고 공개 경로와 대응 속도가 여전히 불투명하다는 것입니다. 공공·군 납품 담당자는 위협 시나리오와 격리 계획 점검 항목에 이번 유형을 반영해 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://www.postandcourier.com/nation-world/news/hackers-breach-air-force-cloud-computing-platform-jeopardizing-data/article_091cbaa9-47be-42bf-8bea-bfa0eefcb931.html",
+          "kind": "news",
+          "origin_url": "https://www.postandcourier.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://gazette.com/2026/11/28/hackers-breach-air-force-flagship-cloud-one-computing-platform/",
+          "kind": "news",
+          "origin_url": "https://gazette.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.jordannews.jo/Section-129/Technology/Hackers-Breach-US-Air-Force-Cloud-Computing-Platform-59473",
+          "kind": "news",
+          "origin_url": "https://www.jordannews.jo"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.israeldefense.co.il/en/node/73358",
+          "kind": "news",
+          "origin_url": "https://www.israeldefense.co.il"
+        }
+      ]
+    },
+    {
+      "id": "new-balance-japan-breach",
+      "n": 3,
+      "title": "3. 뉴발란스 일본 온라인 매장, 374만 고객 기록 노출",
+      "bullets": [
+        "온라인 매장 고객 기록 374만 건 노출",
+        "침해 경로는 제3자 마케팅 도구 KARTE",
+        "일본 리테일 공급망 침해로 확대 해석 주의"
+      ],
+      "body": [
+        "뉴발란스 일본 법인이 온라인 매장을 통한 제3자 데이터 침해를 발표했습니다. 유출된 고객 기록은 374만 건으로, 회사가 밝힌 대상은 일본 온라인 매장 이용 고객입니다. 보도는 370만이라는 표기를 함께 쓰고 있어, 약 370만에서 374만 건 사이로 요약해 이해할 수 있습니다. 침해 경로로는 고객 분석·마케팅에 쓰이는 외부 도구 KARTE가 지목됐습니다.",
+        "이번 유출이 브랜드 자체 시스템이 아니라 제3자 도구에서 비롑됐다는 점이 구조적으로 중요합니다. KARTE 같은 고객 데이터 플랫폼은 온라인 매장 행동 정보를 모아 분석하는 도구로, 리테일 회사들이 스크립트 형태로 매장에 붙여 씁니다. 공급망 쪽에서 침해가 일어나면 매장 운영사의 자체 보안 수준과 무관하게 고객 데이터가 노출될 수 있습니다. 374만 건이라는 규모는 회사 발표에 근거한 값이고, 유출 항목의 세부 구성은 후속 공지에서 확인할 단계입니다.",
+        "유럽·일본 등 개인정보 보호 규제가 엄격한 지역에서는 규모가 클수록 신고와 통지 의무 절차가 무겁게 따라옵니다. 다만 국내 리테일 담당자 입장에서 직접 비교해야 할 값은 자사가 쓰는 외부 스크립트·마케팅 도구의 목록입니다. 이번 사안을 외부 도구별 데이터 접근 범위 점검의 비교 기준으로 삼으면 됩니다. 고객 통지 시점과 내용이 어떻게 정리되는지도 이후 소통 대응의 참고가 됩니다."
+      ],
+      "extra": "그 밖에: 같은 날 게임 업계에서도 룬스케이프 운영사 재gx가 데이터 침해를 인정하고 이용자에게 비밀번호 변경을 안내했습니다. 리테일과 게임 등 온라인 서비스 전반에서 유출 확인이 같은 주말에 겹친 흐름입니다.",
+      "takeaway": "374만 건이라는 대규모 유출이 자체 시스템이 아닌 제3자 마케팅 도구에서 비롑됐다는 점이 공급망 보안 관점에서 리테일 업계에 미칠 영향이 큽니다. 국내 쇼핑몰 운영·보안 담당자는 자사가 붙인 외부 스크립트와 도구별 데이터 접근 범위를 비교 기준으로 삼으면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+          "kind": "news"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://cybersecuritynews.com/new-balance-japan-data-breach/",
+          "kind": "news",
+          "origin_url": "https://cybersecuritynews.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://the420.in/cyberattack-on-new-balance-japan-may-have-exposed-up-to-3-74-million-customer-records/",
+          "kind": "news",
+          "origin_url": "https://the420.in"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://shiftdelete.net/en/new-balance-japan-data-breach-karte-plaid",
+          "kind": "news",
+          "origin_url": "https://shiftdelete.net"
+        }
+      ]
+    },
+    {
+      "id": "trump-super-intelligence",
+      "n": 4,
+      "title": "4. '인공지능' 용어 대신 '수퍼 인텔리전스' 의무화 주장",
+      "bullets": [
+        "트럼프, 증권당국에 용어 의무화 방침 언급",
+        "폭스 진행자 'AI' 표기 고수로 갈등 확대",
+        "용어 규제의 실제 집행 여부는 미확정"
+      ],
+      "body": [
+        "트럼프 미국 대통령이 '인공지능'이라는 표기 대신 '수퍼 인텔리전스'를 쓰도록 증권당국이 의무화하겠다고 밝혔다는 보도가 나왔습니다. 발언의 형식은 시장 뉴스를 통해 전해졌고, 증권당국의 공식 규칙 제안 문서가 확인된 것은 아닙니다. 같은 주말 트럼프는 폭스 뉴스 진행자가 '인공지능'이라는 말을 계속 쓰는 것을 공개히 비판했고, 해당 진행자는 자신의 표기를 바꾸지 않겠다는 뜻을 되풀이했습니다.",
+        "논쟁은 용어 자체보다 전파력에 있습니다. '수퍼 인텔리전스'는 기술적으로 인간을 넘어서는 수준의 지능을 가리키는 말로, 현재 상용 모델을 지칭하는 '인공지능'과는 범위가 다릅니다. 정치인이 특정 용어를 공적 문서·방송에 강제하겠다고 나서면, 공시와 언론 보도의 단어 선택이 규제 대상이 되는 셈이라 산업계와 방송사가 함께 반응하는 구조입니다. 의무화가 실제 규칙으로 성립할지, 발언에 그칠지는 이번 시점에 확정되지 않았습니다.",
+        "방송가에서는 진행자가 대통령의 비판을 물리치고 표기를 유지한 대목이 주목됩니다. 미국 시청률 상위 방송의 표기 관행이 바뀌지 않는다면, 용어 교체의 실질 효과는 공시 문서 쪽에 국한될 가능성이 있습니다. 국내 기업 홍보·공시 담당자는 미국 발 보도자료와 공시의 용어 변화를 추적하는 항목을 체크리스트에 넣어 두시면 됩니다. 규칙이 실제로 나오면 영문 표기 정책을 다시 정리하는 흐름이 따를 전망입니다."
+      ],
+      "extra": "그 밖에: 같은 주말 워싱턴포스트·월링턴엑스미너 등 여러 매체가 폭스 진행자의 'AI' 표기 고수를 각각 보도하며 논쟁이 확산됐습니다.",
+      "takeaway": "기술 범주가 다른 용어를 정치적으로 표준화하려는 흐름이 공시·보도 언어에 대한 개입이라는 점이 바뀐 대목입니다. 미국 시장과 소통하는 국내 공시·홍보 담당자는 영문 용어 사용 동향을 체크리스트에 넣어 두시면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News AI",
+          "url": "https://www.tradingview.com/news/seekingalpha:5834a8d3b094b:0-trump-says-sec-will-mandate-use-of-term-super-intelligence/?mobileapp_new=true",
+          "kind": "news",
+          "origin_url": "https://www.tradingview.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://seekingalpha.com/news/4677129-trump-says-sec-will-mandate-use-of-term-super-intelligence",
+          "kind": "news",
+          "origin_url": "https://seekingalpha.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://www.benzinga.com/news/politics/26/11/63689796/trump-says-secs-paul-atkins-will-make-super-intelligence-mandatory-replacing-ai",
+          "kind": "news",
+          "origin_url": "https://www.benzinga.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://www.nacionale.com/en/articles/who-is-paul-atkins-sec-chairman-trump-super-intelligence-mandatory",
+          "kind": "news",
+          "origin_url": "https://www.nacionale.com"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-ai-stocks",
+      "n": 5,
+      "title": "5. 황젠슨 복귀 뒤에도 엔비디아 대신 AI 종목 논쟁",
+      "bullets": [
+        "엔비디아 대신 살 종목 3개 제시 주장",
+        "50% 넘게 하락한 AI 종목 매수 관점",
+        "투자 미디어 의견, 독립 검증 아님"
+      ],
+      "body": [
+        "엔비디아의 젠슨 황 최고경영자가 복귀한 뒤에도, 그 대신 투자할 만한 인공지능 관련 종목을 찾으라는 목소리가 이어집니다. 한 투자 미디어는 엔비디아보다 먼저 사고 싶은 인공지능 종목 3개를 제시했고, 다른 투자 미디어는 급하게 엔비디아를 사기보다 50% 넘게 가격이 떨어진 인공지능 관련 종목 3개를 사는 쪽이 낫다는 관점을 내놨습니다. 두 주장 모두 의견 기반 칼럼이지 독립 분석 기관의 평가가 아닙니다.",
+        "50% 하락이라는 조건은 상당한 손실을 이미 겪은 종목을 대상으로 삼는다는 뜻입니다. 가격이 크게 빠진 종목을 사는 전략은 반등을 기대하는 것이지만, 하락 이유가 구조적인지 일시적인지에 따라 결과가 크게 갈립니다. 종목 3개라는 선정 자체도 매체별 기준이 다르고, 대상 기업의 실적·밸류에이션 조건은 이번 요약에서 확인되지 않았습니다. 황 최고경영자의 복귀가 엔비디아 주가에 미친 영향 수치 역시 이번 보도 시점에 제시되지 않았습니다.",
+        "이 흐름이 관심을 끄는 배경은 엔비디아 주변 환경이 흔들리고 있다는 인식입니다. 앤스로닉의 기록적 상장을 앞두고 시장이 움직였다는 전망 기사와, 엔비디아가 지원한 클라우드 회사들이 지수 편입에서 밀려날 수 있다는 보도가 같은 주말에 나왔습니다. 개인 투자자는 종목 3개·50% 하락 같은 조건이 매체별 의견임을 먼저 구분하고, 하락 원인과 실적 근거부터 확인하면 됩니다. 반등 기대와 구조적 하락의 구분 없이 조건만 따라가면 손실 폭이 커질 수 있다는 점을 유의해야 합니다."
+      ],
+      "extra": "그 밖에: 같은 주말 엔비디아 지원 클라우드업체들의 지수 편입 이슈와 앤스로닉 상장을 앞둔 지수 전망 기사가 함께 나오며 AI 관련 지수 구성 변화가 투자 화두로 올랐습니다.",
+      "takeaway": "엔비디아에 대한 확신이 약해진 상황에서 대안 종목의 하락 폭을 조건으로 제시하는 논쟁이 커지는 점이 중요해진 이유는 시장이 지도업체 하나가 아니라 분산된 수혜를 찾고 있다는 신호이기 때문입니다. 개인 투자자는 하락 원인과 실적 근거부터 확인하면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News AI",
+          "url": "https://www.fool.com/investing/2026/11/29/3-artificial-intelligence-stocks-id-buy-before-nvidia-even-after-jensen-huangs-return/",
+          "kind": "news",
+          "origin_url": "https://www.fool.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://finance.yahoo.com/technology/ai/articles/instead-rushing-buy-nvidia-3-224455349.html",
+          "kind": "news",
+          "origin_url": "https://finance.yahoo.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://finance.yahoo.com/technology/ai/articles/not-nvidia-not-amd-artificial-143202483.html",
+          "kind": "news",
+          "origin_url": "https://finance.yahoo.com"
+        }
+      ]
+    }
+  ],
+  "mood": {
+    "shift": "교육·국방·리테일 3개 분야 유출 확인이 같은 주말에 겹친 흐름",
+    "grow": "침해 사실 확인과 이용자 안내가 연휴 직후 속도를 붙임",
+    "caution": "칼리지보드·공군 사안은 규모와 경로가 아직 미확정",
+    "heat": "AI 용어 규제 논쟁이 방송·증권당국으로 확대"
+  },
+  "tips": [
+    {
+      "title": "명절·연휴 뒤 계정 알림 점검",
+      "body": "칼리지보드 사안은 이용자의 비밀번호 변경 통지 신고에서 시작됐습니다. 연휴가 끝난 첫날 아침에는 묻힌 보안 알림 이메일을 시간 순으로 다시 훑어보는 편이 안전합니다.",
+      "via": "BleepingComputer"
+    },
+    {
+      "title": "외부 마케팅 도구의 데이터 접근 범위 정리",
+      "body": "뉴발란스 일본 사안은 제3자 고객 분석 도구가 침해 경로였습니다. 온라인 매장에 붙인 외부 스크립트 목록과 도구별 접근 가능 데이터를 한 장으로 정리해 두면 사고 대응이 빨라집니다.",
+      "via": "CyberSecurityNews"
+    },
+    {
+      "title": "미국 공시 문서의 용어 변화 추적",
+      "body": "'수퍼 인텔리전스' 의무화 주장이 규칙으로 이어질지는 미확정입니다. 미국 시장에 공시하는 기업이라면 영문 용어 관련 후속 보도만 따로 모아 보는 필터를 만들어 두면 됩니다.",
+      "via": "Seeking Alpha"
+    },
+    {
+      "title": "하락 폭만 보고 AI 종목 사지 않기",
+      "body": "50% 하락 종목 매수 주장은 매체 의견입니다. 하락 원인이 일시적인지 구조적인지, 실적 근거가 무엇인지를 종목별로 적은 뒤 판단하는 순서를 지키는 편이 손실 폭을 줄입니다.",
+      "via": "Yahoo Finance"
+    },
+    {
+      "title": "모호한 보안 게시물은 원 출처 확인 후 공유",
+      "body": "앤스로닉 엔지니어의 암호학 게시물은 작성자가 직접 해독 발표가 아니라고 정리했습니다. 전문가 개인의 짧은 게시물이 큰 해석으로 자라나기 전에 원문과 후속 해명을 먼저 확인하는 습관이 필요합니다.",
+      "via": "Yahoo Tech"
+    }
+  ],
+  "method": "수치는 각 회사의 발표 화면과 공식 문서, 주요 매체 보도에서 가져왔습니다. 자체 측정 벤치마크와 개인 사용량 화면의 값은 본문에 그 사실을 함께 적었으며, 이 리포트는 외부 독립 검증 전입니다.",
+  "draft": false
+}
