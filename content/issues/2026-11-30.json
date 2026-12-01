@@ -139,6 +139,15 @@
           "kind": "news",
           "origin_url": "https://dosyahaber.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-11-30/college-board-breach-5994ca4c.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "디지털 금고 문 틈으로 빛나는 데이터가 흘러나오는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -183,6 +192,15 @@
           "kind": "news",
           "origin_url": "https://www.israeldefense.co.il"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-11-30/air-force-cloud-one-c431b980.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "기하학적 노드로 이루어진 구름에 균열이 난 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -225,6 +243,15 @@
           "url": "https://shiftdelete.net/en/new-balance-japan-data-breach-karte-plaid",
           "kind": "news",
           "origin_url": "https://shiftdelete.net"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-11-30/new-balance-japan-breach-f850cf4c.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "컨베이어 벨트 위로 상자와 리본이 흩어지는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -270,6 +297,15 @@
           "kind": "news",
           "origin_url": "https://www.nacionale.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-11-30/trump-super-intelligence-22ba17c7.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "두 개의 말풍선이 하나의 빛나는 구체로 합쳐지는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -307,6 +343,15 @@
           "url": "https://finance.yahoo.com/technology/ai/articles/not-nvidia-not-amd-artificial-143202483.html",
           "kind": "news",
           "origin_url": "https://finance.yahoo.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-11-30/nvidia-ai-stocks-3fe051b7.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "회로 가지에 빛나는 열매가 달린 나무를 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }

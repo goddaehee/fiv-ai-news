@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-30",
+  "analysis": "air-force-cloud-one",
+  "title": "2. 미 공군 주력 클라우드 Cloud One, 해커 침해 확인",
+  "src": "/img/2026-11-30/air-force-cloud-one-c431b980.webp",
+  "model": "media.generate_image",
+  "prompt": "Abstract flat illustration, wide 16:9 composition: a vast cloud made of geometric network nodes floating above a stylized runway, a single dark fissure running through the cloud, muted slate blue and grey palette, minimalist, clean geometric shapes, no text, no numbers, no people, no logos, no charts",
+  "prompt_hash": "c431b980",
+  "alt": "기하학적 노드로 이루어진 구름에 균열이 난 추상 일러스트"
+}
