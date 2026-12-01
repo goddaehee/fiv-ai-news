@@ -19,7 +19,8 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from cluster import cluster, rank_buckets, story_groups, _outlet_key, must_cover_stories, _story_tokens
+from cluster import (cluster, rank_buckets, story_groups, _outlet_key,
+                    must_cover_stories, _story_tokens, _SIG_STOPLIST)
 from select_items import select_buckets
 
 KST = timezone(timedelta(hours=9))
@@ -768,15 +769,46 @@ _FUNC_WORDS = {
 }
 
 
+# P48: 희귀 토큰 판정에서 제외할 일반어. _SIG_STOPLIST(서명 토큰용)에
+# 보도 동사·사건 일반어를 더한다. _sim_tokens는 어미 정규화를 안 하므로
+# 시제·수 변형도 함께 적는다.
+# 실측 (2026-11-30호): 칼리지보드 분석에 룬스케이프 침해 기사 3건이
+# 'confirms·data·breach·password' 공유만으로 희귀 토큰 판정을 통과해
+# 출처로 붙었다. 같은 종류의 사건(유출·비밀번호 변경)을 다룬 다른
+# 이야기는 이런 일반어를 공유하므로, 제품명·회사명 같은 식별 토큰만
+# 신호로 남긴다. 같은 이야기의 두 기사는 식별 토큰(회사·제품명)을
+# 공유하므로 이 제외가 정상 교차보도를 막지 않는다.
+_RARE_STOPLIST = _SIG_STOPLIST | {
+    "confirm", "confirms", "confirmed", "confirming",
+    "announce", "announces", "announced", "announcing",
+    "reveal", "reveals", "revealed", "revealing",
+    "unveil", "unveils", "unveiled",
+    "urge", "urges", "urged", "urging",
+    "say", "says",
+    "data", "password", "passwords", "change", "changes",
+    "leak", "leaks", "leaked", "leaking",
+    "records", "record", "customers", "customer",
+    "users", "user", "exposed", "exposes", "exposure",
+    "suffers", "suffer", "suffered", "stolen", "compromised",
+    "incident", "incidents", "affected", "victims", "victim",
+    "launch", "launches", "launched", "introduce", "introduces",
+    "introduced", "hit", "hits", "target", "targets", "targeted",
+}
+
+
 def _shares_rare_token(item: dict, first: dict,
                        df: dict[str, int], n_snap: int) -> bool:
     """두 아이템 제목이 희귀 토큰(제품명 등)을 공유하는가.
 
     P16b: 같은 이야기의 다른 매체 기사는 제목 문구가 크게 달라도 제품명
     같은 희귀 토큰은 공유한다. 흔한 단어(회사명 등)만 겹치면 같은
-    이야기로 보지 않는다. 기능어(for 등) 공유는 신호로 치지 않는다."""
+    이야기로 보지 않는다. 기능어(for 등) 공유는 신호로 치지 않는다.
+    P48: 보도 동사·사건 일반어(confirms·data·password 등) 공유도 신호로
+    치지 않는다 — 다른 사건의 기사끼리도 공유하는 단어라, 희귀 토큰
+    판정이 무관한 출처를 살려낸다 (2026-11-30호 실측)."""
     shared = (_src_title_tokens(item.get("title"))
-              & _src_title_tokens(first.get("title"))) - _FUNC_WORDS
+              & _src_title_tokens(first.get("title"))) \
+        - _FUNC_WORDS - _RARE_STOPLIST
     if not shared:
         return False
     thresh = max(3, int(0.05 * n_snap))

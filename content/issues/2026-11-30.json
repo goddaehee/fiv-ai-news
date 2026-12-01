@@ -120,24 +120,6 @@
           "handle": "BleepingComputer",
           "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
           "kind": "news"
-        },
-        {
-          "handle": "Google News Security",
-          "url": "https://www.gamereactor.eu/runescape-data-breach-jagex-password-change/",
-          "kind": "news",
-          "origin_url": "https://www.gamereactor.eu"
-        },
-        {
-          "handle": "Google News Security",
-          "url": "https://mezha.net/eng/news/mezha-75fbece41b32289fe0466e38_jagex_confirms_runescape/",
-          "kind": "news",
-          "origin_url": "https://mezha.net"
-        },
-        {
-          "handle": "Google News Security",
-          "url": "https://dosyahaber.com/post/runescape-developer-jagex-confirms-data-breach-urges-password-reset-17537384585941",
-          "kind": "news",
-          "origin_url": "https://dosyahaber.com"
         }
       ],
       "images": [
