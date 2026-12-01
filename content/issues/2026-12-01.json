@@ -139,6 +139,15 @@
           "kind": "news",
           "origin_url": "https://www.wrdw.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-01/anthropic-ipo-aac60478.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "빛나는 문이 열린 기하학적 스카이라인을 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -183,6 +192,15 @@
           "kind": "news",
           "origin_url": "https://www.coindesk.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-01/anthropic-crypto-492b3176.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "투명한 결정 격자 속에 숨은 황금 열쇠를 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -212,6 +230,15 @@
           "handle": "BleepingComputer",
           "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-01/wp-rocket-cve-8a103d05.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "금이 간 방패에 붉은 빛이 스며드는 모습을 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -245,6 +272,15 @@
           "kind": "news",
           "origin_url": "https://beinsure.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-01/caris-lawsuit-0d14f3fe.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "기둥 위에 흩날리는 종이와 끊어진 사슬을 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -275,6 +311,15 @@
           "url": "https://finance.yahoo.com/markets/article/anthropic-and-openai-both-want-limits-on-ai--heres-what-that-means-for-investors-204914458.html",
           "kind": "news",
           "origin_url": "https://finance.yahoo.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-01/openai-pace-89b5df5b.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "파란 빛과 복숭아빛 흐름이 지평선에서 하나로 합쳐지는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -312,6 +357,15 @@
           "kind": "news",
           "origin_url": "https://www.fool.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-01/israel-nvidia-cd4afc20.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "사막 평원에 늘어선 빛나는 서버 타워와 떠오르는 해를 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -337,6 +391,15 @@
           "url": "https://www.marktechpost.com/2026/11/30/doordash-decoupled-search-grounding-mcp-gateway/",
           "kind": "news",
           "origin_url": "https://www.marktechpost.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-01/doordash-mcp-1a0be98a.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "얽힌 경로가 하나의 빛나는 직선으로 정리되는 모습을 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }
