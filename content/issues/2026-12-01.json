@@ -1,0 +1,374 @@
+{
+  "date": "2026-12-01",
+  "title": "앤스로픽 역대급 상장 첫 거래, AI가 찾은 암호 취약점",
+  "heroline": "앤스로픽이 사상 최대 규모로 꼽히는 기업공개 첫 거래를 시작했고, 같은 날 자사 AI가 양자 내성 암호 표준의 수학적 결함을 찾았다고 발표했습니다.",
+  "dek": "앤스로픽 IPO 첫날, AI 발견 암호 취약점, WP Rocket 취약점 실제 공격, 이스라엘 AI 인프라 투자까지.",
+  "tag": "AI 데일리",
+  "briefMin": 3,
+  "readMin": 14,
+  "briefing": [
+    {
+      "id": "anthropic-ipo",
+      "headline": "앤스로픽, 역대 최대 규모 IPO 첫 거래 시작",
+      "summary": "AI 과열 우려 속에 앤스로픽이 사상 최대로 불리는 기업공개의 첫 거래에 들어갔습니다."
+    },
+    {
+      "id": "anthropic-crypto",
+      "headline": "앤스로픽 AI, 양자 내성 암호 표준의 수학적 취약점 발견",
+      "summary": "AI가 포스트 양자 암호 표준에서 약점을 찾았지만 회사는 당장의 위협은 아니라고 밝혔습니다."
+    },
+    {
+      "id": "wp-rocket-cve",
+      "headline": "WP Rocket 취약점, 인증 없는 원격 코드 실행 실제 공격",
+      "summary": "WordPress 캐싱 플러그인 WP Rocket의 긴급 취약점이 이미 악용되고 있습니다."
+    },
+    {
+      "id": "caris-lawsuit",
+      "headline": "Caris 데이터 유출, 두 번째 집단소송",
+      "summary": "랜섬웨어 공격과 관련한 데이터 유출로 Caris가 두 번째 집단소송에 직면했습니다."
+    },
+    {
+      "id": "openai-pace",
+      "headline": "OpenAI, AI 속도 조절 주장 동참, 세부 내용은 빠져",
+      "summary": "OpenAI 경영진이 초지능에 대한 제한을 촉구했으나 정부 역할이나 시행 방안은 제시하지 않았습니다."
+    },
+    {
+      "id": "israel-nvidia",
+      "headline": "이스라엘, 2030년까지 엔비디아 GPU 20만 개 설치 계획",
+      "summary": "엔비디아 등이 이스라엘의 AI 팩토리 구축 계획을 발표했습니다."
+    },
+    {
+      "id": "doordash-mcp",
+      "headline": "DoorDash, MCP 검색 게이트웨이로 LLM 검색 비용 98% 절감",
+      "summary": "DoorDash AI 팀이 검색 그라운딩을 분리해 LLM 검색 비용을 98% 줄였다고 밝혔습니다."
+    }
+  ],
+  "keywords": [
+    "앤스로픽 IPO",
+    "포스트 양자 암호",
+    "WP Rocket",
+    "AI 인프라",
+    "MCP"
+  ],
+  "mainEvent": "앤스로픽 사상 최대 IPO 첫 거래",
+  "keynums": [
+    {
+      "val": "98%",
+      "lab": "LLM 검색 비용 절감",
+      "sub": "DoorDash MCP 게이트웨이"
+    },
+    {
+      "val": "9.8점",
+      "lab": "WP Rocket 취약점 CVSS",
+      "sub": "CVE-2026-125812"
+    },
+    {
+      "val": "20만 개",
+      "lab": "이스라엘 GPU 설치 목표",
+      "sub": "2030년까지"
+    },
+    {
+      "val": "200억 달러",
+      "lab": "이스라엘 AI 인프라 투자",
+      "sub": "엔비디아 발표"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "12/01 00:01",
+      "d": "로이터, 앤스로픽 포스트 양자 암호 발표 예고"
+    },
+    {
+      "t": "12/01 09:56",
+      "d": "WSJ, 앤스로픽 AI의 암호 표준 결함 보도"
+    },
+    {
+      "t": "12/01 15:20",
+      "d": "WP Rocket 취약점 악용 보도"
+    },
+    {
+      "t": "12/01 16:26",
+      "d": "앤스로픽 IPO 첫 거래"
+    },
+    {
+      "t": "12/01 17:00",
+      "d": "Aries Global 5억 달러 자금 조달"
+    }
+  ],
+  "intro": "12월 1일 화요일 발행. 앤스로픽의 기업공개 첫 거래와 AI가 찾아낸 암호 표준 취약점이 같은 날 겹치면서, AI 기업의 시장 진입과 AI의 보안 역할이 하루에 함께 조명됐습니다.",
+  "analysis": [
+    {
+      "id": "anthropic-ipo",
+      "n": 1,
+      "title": "1. 앤스로픽, 사상 최대 규모 IPO 첫 거래",
+      "bullets": [
+        "AI 과열 우려 속에서 상장 첫 거래 시작",
+        "역대 기업공개 가운데 최대 규모로 보도",
+        "같은 날 암호학 연구 결과 발표와 겹침"
+      ],
+      "body": [
+        "앤스로픽이 사상 최대 규모로 꼽히는 기업공개의 첫 거래에 들어갔습니다. 여러 매체가 이번 거래를 역대 기업공개 기록 가운데 가장 큰 규모로 전했고, 거래 첫날부터 AI 버블에 대한 우려가 함께 제기됐습니다. 회사는 AI 안전성을 내세워 온 기업이고, 상장은 투자자들이 그 전략에 시장 값을 매기는 첫 자리였습니다.",
+        "규모가 역대 최대라는 평가는 보도 매체들의 표현이고, 공개된 구체적 시가총액이나 첫날 주가 움직임 수치는 이번 입력에 담겨 있지 않습니다. 다만 다른 소식과 겹치는 점은 분명합니다. 상장 첫날 회사 쪽에서는 AI가 양자 내성 암호 표준의 수학적 취약점을 찾았다는 연구 결과도 나왔고, 회사는 이것이 당장 위협은 아니라고 설명했습니다. 투자자 입장에서는 기술 역량과 수익 전망을 함께 저울질하게 되는 날이었습니다. 또 OpenAI도 같은 주에 AI 속도 조절을 촉구하면서, 경쟁사 양쪽이 모두 규제 프레임에 동참하는 흐름이 상장 국면과 맞물렸습니다.",
+        "맥락을 보면, AI 섹터는 최근 과열 논란과 수요 입증 논란이 번갈아 나오는 국면이었습니다. 앤스로픽과 OpenAI가 모두 AI에 한계를 두자고 말하는 가운데 최대 규모 상장이 이뤄졌다는 점은, 안전 담론이 투자 심리를 꺾지 않았다는 뜻으로도 읽힙니다. 다만 첫날 거래가 장기 실적으로 이어질지는 아직 미확정이고, 규모 비교의 기준도 매체마다 다를 수 있습니다. 다만 상장 이후 실적 공시와 공급 계약 발표가 실질적인 판단 재료가 될 것입니다."
+      ],
+      "extra": "",
+      "takeaway": "AI 안전을 앞세운 회사가 최대 규모로 시장에 들어왔다는 점이 섹터 전체의 자금 흐름에 미칠 영향이 큽니다. 관련 ETF와 경쟁사 실적 발표 일정을 비교 기준으로 삼으면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News AI",
+          "url": "https://www.wymt.com/video/2026/12/01/anthropic-begins-trading-biggest-ipo-record-despite-fears-surrounding-ai/",
+          "kind": "news",
+          "origin_url": "https://www.wymt.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://www.wtvy.com/video/2026/12/01/anthropic-begins-trading-biggest-ipo-record-despite-fears-surrounding-ai/",
+          "kind": "news",
+          "origin_url": "https://www.wtvy.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://www.kolotv.com/video/2026/12/01/anthropic-begins-trading-biggest-ipo-record-despite-fears-surrounding-ai/",
+          "kind": "news",
+          "origin_url": "https://www.kolotv.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://www.wrdw.com/video/2026/12/01/anthropic-begins-trading-biggest-ipo-record-despite-fears-surrounding-ai/",
+          "kind": "news",
+          "origin_url": "https://www.wrdw.com"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-crypto",
+      "n": 2,
+      "title": "2. AI가 찾은 양자 내성 암호의 금, 당장의 위협은 아니라고 회사 설명",
+      "bullets": [
+        "포스트 양자 암호 표준에서 수학적 취약점 발견",
+        "회사는 즉각 위협은 아니라고 밝힘",
+        "CNBC·WSJ·로이터 등 여러 매체 보도"
+      ],
+      "body": [
+        "앤스로픽은 자사 AI가 포스트 양자 암호 표준의 수학적 취약점을 찾아냈다고 밝혔습니다. 포스트 양자 암호는 미래의 양자 컴퓨터가 기존 암호를 깨는 것에 대비해 새로 표준화한 암호 방식입니다. 회사는 이 발견이 암호 표준의 일부 형태에 의문을 제기하는 것이지만, 당장 시스템을 위협하지는 않는다고 설명했습니다. CNBC, WSJ, 로이터 등 여러 매체가 같은 내용을 전했습니다.",
+        "주의할 점은 이번 발견이 수학적 관찰이지 실제 공격 성공이 아니라는 사실입니다. 회사 자체 평가로는 즉각적 위협이 없고, 실제로 양자 컴퓨터가 이 경로를 이용해 암호를 깨는 시나리오는 이번 발표에 포함되지 않았습니다. 취약점이 어느 표준 알고리즘에 정확히 해당하는지, 교체 주기가 어떻게 되는지 같은 운영 세부사항도 이번 입력에는 나타나지 않았습니다. 즉 발견의 무게는 학문적 의문 제기 수준으로 읽는 것이 정확하고, 배포된 시스템의 즉시 교체를 요구하는 근거는 아직 아닙니다.",
+        "배경을 보면, 업계는 이미 양자 컴퓨터 시대를 대비해 새 암호 표준으로 이전하는 작업을 진행 중이었습니다. 이 전환기에 AI가 표준의 수학적 기반을 문제 삼았다는 점이 이번 소식의 실질적 의미입니다. 다만 외부 독립 검증 결과는 아직 공개되지 않았고, 표준화 기구의 공식 대응도 이번 입력에서는 확인되지 않았습니다. 기관 정보보안 담당자는 향후 표준 기구의 공식 입장을 지켜보고, 암호 이전 로드맵을 서두르지 않고 순서대로 조정하면 됩니다."
+      ],
+      "extra": "",
+      "takeaway": "AI가 암호 표준의 수학적 취약점을 찾아냈다는 점에서 읽히는 의미는 AI가 보안 연구 도구로 쓰이는 폭이 넓어지고 있다는 것입니다. 표준화 기구의 후속 입장이 나오기 전까지는 기존 이전 계획을 유지하고 발표 원문의 적용 범위를 먼저 확인하면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.cnbc.com/2026/12/01/anthropic-ai-math-security-shortcut.html",
+          "kind": "news",
+          "origin_url": "https://www.cnbc.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.wsj.com/tech/cybersecurity/anthropics-ai-finds-crack-in-quantum-proof-encryption-standards-2089f97e",
+          "kind": "news",
+          "origin_url": "https://www.wsj.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-30/anthropic-says-cryptography-findings-don-t-threaten-systems",
+          "kind": "news",
+          "origin_url": "https://www.bloomberg.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.coindesk.com/tech/2026/11/30/anthropic-s-ai-finds-new-way-to-attack-encryption-but-poses-no-real-world-consequences",
+          "kind": "news",
+          "origin_url": "https://www.coindesk.com"
+        }
+      ]
+    },
+    {
+      "id": "wp-rocket-cve",
+      "n": 3,
+      "title": "3. WP Rocket 취약점 실제 공격 개시, 최신 버전 업데이트 필수",
+      "bullets": [
+        "CVSS 9.8점의 긴급 취약점이 이미 악용 중",
+        "CVE-2026-125812은 인증 없는 원격 코드 실행 허용",
+        "3.24.2 버전이 수정판"
+      ],
+      "body": [
+        "WordPress 캐싱 플러그인 WP Rocket의 치명적 취약점이 위협 행위자들에 의해 실제로 악용되고 있습니다. 이 취약점은 CVE-2026-125812로 추적되며, CVSS 점수 기준 9.8점의 최고 위험 등급입니다. WP Rocket은 사이트 속도를 높이는 유료 캐싱 플러그인이고, 취약점은 인증 없이도 원격 코드 실행, 즉 로그인 없이 서버에서 공격자의 명령이 돌아가게 만드는 것입니다.",
+        "영향 범위는 명확합니다. 취약점은 3.24.2 버전 이전의 모든 버전에 해당하고, 수정판인 3.24.2는 2026년 11월 19일에 나왔습니다. 즉 약 열두 해보름 전에 수정 코드가 이미 배포됐는데, 그때부터 업데이트하지 않은 사이트가 공격 대상이 됩니다. 유료 플러그인 특성상 활성 설치 수가 많다는 점을 보도가 함께 전했습니다. 공격이 실제로 관측됐다는 보도는 있지만, 침해 사건 규모나 피해 사이트 수는 이번 입력에 담겨 있지 않아 확인할 수 없습니다.",
+        "맥락을 보면, WordPress 생태계는 플러그인 하나의 취약점이 수많은 사이트에 동시에 적용되는 구조라 개별 대응 속도가 항상 관건이었습니다. 이번 사안도 취약점 자체보다 패치 배포와 실제 적용 사이의 간극이 문제인 케이스입니다. 다만 캐싱 플러그인은 사이트 전면에서 돌아가므로 노출면이 넓다는 점은 분명합니다. WordPress 사이트를 운영하는 담당자는 지금 WP Rocket 버전을 확인해 3.24.2 미만이면 즉시 업데이트하고, 서버 접속 기록에서 비정상 요청 흔적을 함께 점검하면 됩니다."
+      ],
+      "extra": "그 밖에: 같은 날 보도에서 중국의 보안업체 위협북이 오픈소스 침투 테스트 도구 사이버스트라이크AI를 공격자들이 악용하자 즉시 중단하고 깃허브 등에서 영구 삭제했다고 밝혔습니다.",
+      "takeaway": "이미 수정판이 나온 취약점이 여전히 공격 도구로 쓰인다는 점이 중요해진 이유는 패치 적용 지연이 곧 침해로 이어지는 구조 때문입니다. 운영 중인 WordPress 사이트의 플러그인 버전 점검을 오늘 안에 체크리스트에 넣어 두시면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
+          "kind": "news"
+        },
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "id": "caris-lawsuit",
+      "n": 4,
+      "title": "4. Caris 데이터 유출 사태, 두 번째 집단소송 제기",
+      "bullets": [
+        "랜섬웨어 공격 관련 데이터 유출 후속 소송",
+        "동일 사안에 대한 두 번째 집단소송",
+        "유출 범위 수치는 이번 보도에 미확정"
+      ],
+      "body": [
+        "Caris가 랜섬웨어 공격과 관련한 데이터 유출로 두 번째 집단소송에 직면했습니다. GenomeWeb의 보도에 따르면 이번 소송은 같은 사안을 둘러싼 후속 집단소송으로, 유출된 고객 데이터를 배경으로 합니다. 첫 소송에 이어 두 번째라는 점에서 법적 다툼이 확대되는 흐름으로 읽힙니다. Caris는 분자 진단 관련 사업을 하는 기업이고, 진단 업계는 환자 데이터를 다루는 특성상 유출 사태의 파급이 큽니다.",
+        "소송의 쟁점은 유출된 데이터의 보호 의무 위반 여부로 보이지만, 이번 입력에는 소장에 담긴 구체적 주장, 배상 액수, 제기 주체에 대한 세부 내용이 담겨 있지 않습니다. 피해자 수나 유출 기록 수 같은 규모 수치도 확인되지 않으므로 사건의 실제 크기는 미확정으로 두어야 합니다. 다만 동일 사안에서 집단소송이 두 개로 늘었다는 사실 자체는 확인된 보도입니다. 랜섬웨어 공격이 전제된 사안인 만큼 데이터 암호화와 외부 유출이 함께 문제될 가능성이 있지만, 이 역시 본문 추정입니다.",
+        "배경을 보면, 랜섬웨어 사태 이후 집단소송이 잇달아 붙는 것은 미국에서 흔한 패턴입니다. 데이터 유출과 관련해 유사한 사건들에서 소송이 추가되는 국면이 이번에도 반복되고 있습니다. 다만 소송 결과나 합의 여부는 앞으로의 진행에 달려 있고, 이번 보도만으로 배상 전망을 단정할 수 없습니다. 같은 업종의 정보보안·법무 담당자는 자사 침해 대응 문서의 기록 관리를 다시 점검해 두면 됩니다."
+      ],
+      "extra": "",
+      "takeaway": "유출 사태의 법적 후폭풍이 한 건으로 끝나지 않는 구조가 바뀐 대목입니다. 침해 사고 대응 문서화를 소송 증거 기준으로 다듬어 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://www.genomeweb.com/business-news/legal/lawsuit/gnw-caris-second-ransomware-lawsuit-20261130/",
+          "kind": "news",
+          "origin_url": "https://www.genomeweb.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://beinsure.com/news/walgreens-class-action-over-alleged-data-breach/",
+          "kind": "news",
+          "origin_url": "https://beinsure.com"
+        }
+      ]
+    },
+    {
+      "id": "openai-pace",
+      "n": 5,
+      "title": "5. OpenAI, 초지능 제한 촉구하되 실행 방안은 미제시",
+      "bullets": [
+        "앤스로픽 제안 몇 시간 뒤 같은 방향 성명",
+        "정부 역할과 시행 장치는 담기지 않음",
+        "투자자 관점 해석도 함께 나옴"
+      ],
+      "body": [
+        "OpenAI의 샘 알트만과 그렉 브록먼이 초지능에 대한 제한을 촉구했습니다. 테크크런치 보도에 따르면 이 발언은 앤스로픽의 다리오 아모디가 AI 속도를 조절하는 법안을 제안한 지 몇 시간 만에 나왔습니다. 다만 OpenAI 쪽은 정부의 역할이나 시행 방안을 제시하지 않았고, 원칙적 주장에 그쳤다는 것이 보도의 핵심입니다. 즉 두 회사가 모두 '거대 AI에는 한계가 필요하다'는 방향을 공유하게 된 대목입니다.",
+        "발언의 성격을 구분해 볼 필요가 있습니다. 앤스로픽은 구체적 법안 제안을 내놓았고, OpenAI는 방향성 공감만 표명했습니다. 시행 주체, 검증 방법, 위반 시 조치 같은 내용이 빠져 있으므로, 이 발언이 규제 논의를 실질적으로 앞당길지는 미확정입니다. 야후 파이낸스는 이 흐름을 투자자 관점에서 해석하는 기사를 함께 실었고, 두 회사가 모두 한계를 수용하는 자세를 보이는 것이 시장에 어떤 의미인지를 다뤘습니다. 회사의 영업이익이나 규제 비용 같은 수치는 이번 입력에 나타나지 않았습니다.",
+        "맥락을 보면, AI 기업들이 규제 대신 자율 가드레일을 먼저 제시하는 흐름이 최근 이어지고 있었습니다. 안전 담론을 주도하던 앤스로픽과 후발로 동참한 OpenAI의 입장 차이는 결국 실행 장치 유무로 갈리는 문제입니다. 다만 입장 표명만으로 법안 통과나 정책 변화가 이뤄지지는 않고, 구체적 문안은 앞으로 공개돼야 확인할 수 있습니다. 정책 담당자와 투자자는 두 회사가 제시하는 제안의 조항 수준 차이를 비교해 두면 방향을 가늠할 수 있습니다."
+      ],
+      "extra": "",
+      "takeaway": "경쟁 양사가 같은 날 AI 한계에 대한 입장을 낸 것은 규제 논의의 판이 달라진 지점입니다. 이후 나올 구체적 법안 문안을 비교 기준으로 삼으면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
+          "kind": "news"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://finance.yahoo.com/markets/article/anthropic-and-openai-both-want-limits-on-ai--heres-what-that-means-for-investors-204914458.html",
+          "kind": "news",
+          "origin_url": "https://finance.yahoo.com"
+        }
+      ]
+    },
+    {
+      "id": "israel-nvidia",
+      "n": 6,
+      "title": "6. 엔비디아 등 이스라엘 AI 팩토리 구축, 20만 개 GPU 계획",
+      "bullets": [
+        "2030년까지 엔비디아 GPU 20만 개 데이터센터 설치",
+        "200억 달러 규모 AI 인프라 투자로 보도",
+        "AI 팩토리 구축 계획 다수 매체 보도"
+      ],
+      "body": [
+        "엔비디아와 협력사들이 이스라엘에 AI 팩토리를 짓는 계획을 공개했습니다. 여러 매체가 같은 내용을 전했으며, 핵심 수치는 2030년까지 데이터센터에 엔비디아 GPU 20만 개를 설치한다는 것입니다. 칼칼리스테크의 보도는 이를 200억 달러 규모의 AI 인프라 투자로 표현했습니다. AI 팩토리는 AI 모델 학습과 추론을 전담하는 대규모 컴퓨팅 시설을 가리키는 말입니다.",
+        "수치의 출처를 구분하면, GPU 20만 개와 2030년 시점, 200억 달러 규모는 보도에서 제시된 값입니다. 두 수치가 어떤 조건으로 산출됐는지, 예를 들어 GPU 단가와 설치 비용의 내역은 이번 입력에 나타나지 않아 확인할 수 없습니다. 다만 GPU 20만 개라는 물량은 국가 단위 데이터센터 계획으로는 큰 규모에 해당하고, 설치 시점이 2030년이라는 점에서 완성까지 몇 해가 남은 계획입니다. 참여 업체 목록과 부지 같은 세부 사항도 보도에 나타나지 않았습니다.",
+        "배경을 보면, 엔비디아는 여러 지역에서 국가 단위 AI 인프라 구축 사업을 잇달아 발표해 왔고, 이번 이스라엘 계획도 그 흐름의 하나입니다. 다만 계획 발표와 실제 설치 사이에는 전력·부지·공급망 변수가 있고, 2030년 목표가 지켜질지는 미확정입니다. 데이터센터 운영자와 AI 인프라 조달 담당자는 같은 기간의 다른 지역 계획들과 물량·투자 규모를 나란히 비교해 두면 그리드와 공급망 영향을 가늠할 수 있습니다."
+      ],
+      "extra": "",
+      "takeaway": "20만 개 GPU라는 물량이 국가 단위 AI 컴퓨팅 경쟁의 규모 감각을 보여 준다는 점에서 영향이 큽니다. 유사 지역 계획들과의 규모 비교표를 만들어 반영해 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "finance.yahoo.com",
+          "url": "https://finance.yahoo.com/technology/ai/articles/israel-install-200-000-nvidia-170000871.html",
+          "kind": "news"
+        },
+        {
+          "handle": "calcalistech.com",
+          "url": "https://www.calcalistech.com/ctechnews/article/dxjgchqry",
+          "kind": "news"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://www.fool.com/investing/2026/11/30/amd-vs-nvidia-which-artificial-intelligence-ai-chip-stock-is-a-better-buy-through-2030/",
+          "kind": "news",
+          "origin_url": "https://www.fool.com"
+        }
+      ]
+    },
+    {
+      "id": "doordash-mcp",
+      "n": 7,
+      "title": "7. DoorDash, MCP 검색 게이트웨이로 LLM 검색 비용 98% 절감",
+      "bullets": [
+        "검색 그라운딩을 분리하는 구조 설계",
+        "LLM 검색 비용 98% 절감 주장",
+        "MCP 게이트웨이 방식 채택"
+      ],
+      "body": [
+        "DoorDash의 AI 팀이 LLM 검색 비용을 98% 절감했다고 밝혔습니다. 마크테크포스트의 보도에 따르면 핵심은 MCP 검색 게이트웨이입니다. MCP는 모델이 외부 도구와 데이터를 호출할 때 쓰는 연결 규격이고, 게이트웨이는 검색 그라운딩, 즉 모델 답변을 근거 문서에 붙이는 작업을 별도 경로로 분리해 처리합니다. 검색 요청을 매번 대형 모델 호출에 묶지 않고, 그라운딩을 독립시킨 것이 설계의 뼈대입니다.",
+        "98%라는 수치는 DoorDash 팀이 제시한 값입니다. 절감 기준이 되는 이전 구조의 비용, 측정 기간, 쿼리량 분모는 이번 보도 요약에 나타나지 않아 확인할 수 없습니다. 즉 98%는 해당 팀의 자체 비교 결과이고, 다른 회사의 검색 워크로드에 그대로 적용되는 수치가 아닙니다. 다만 검색 그라운딩을 분리한다는 구조 자체는 일반적인 아키텍처 선택으로, 비용 절감 방향성은 타당하게 읽힙니다. 검색 품질 지표가 함께 절감과 어떤 관계인지도 이번 입력에는 없습니다.",
+        "맥락을 보면, 에이전트 서비스가 늘면서 검색 호출 비용이 구조적 부담으로 자리 잡았고, MCP 같은 표준 연결 규격을 활용한 비용 재설계 사례가 늘고 있습니다. 이번 사례는 그 흐름에 배달 플랫폼의 대규모 트래픽 경험이 더해진 것입니다. 다만 98%는 자체 측정이고 외부 검증은 아직 없다는 점은 유지해야 합니다. 에이전트를 운영하는 팀은 자사 검색 호출량과 비용 구조를 먼저 측정한 뒤 그라운딩 분리 구조를 시험 범위에 정해 보면 됩니다."
+      ],
+      "extra": "",
+      "takeaway": "검색 비용을 아키텍처 구조로 줄였다는 점이 에이전트 서비스 수익 구조에 미칠 영향이 큽니다. 자사 검색 호출량 기준선을 먼저 재는 것부터 시작해 보면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News AI",
+          "url": "https://www.marktechpost.com/2026/11/30/doordash-decoupled-search-grounding-mcp-gateway/",
+          "kind": "news",
+          "origin_url": "https://www.marktechpost.com"
+        }
+      ]
+    }
+  ],
+  "mood": {
+    "shift": "AI 기업 최대 규모 상장으로 섹터 자금 흐름의 축이 시장으로 옮겨갔습니다.",
+    "grow": "AI가 암호 표준 결함을 찾는 등 연구 도구로서의 역할이 확장되고 있습니다.",
+    "caution": "WP Rocket 취약점 악용처럼 이미 나온 패치가 적용되지 않은 구간이 여전히 공격 통로입니다.",
+    "heat": "양사의 AI 속도 조절 발언과 이스라엘 인프라 계획이 하루에 겹쳐 규제·투자 논의가 동시에 달아올랐습니다."
+  },
+  "tips": [
+    {
+      "title": "WP Rocket 버전 점검",
+      "body": "WordPress 사이트라면 WP Rocket이 3.24.2 이상인지 오늘 확인하고, 이하라면 즉시 업데이트한 뒤 비정상 요청 기록을 살핍니다.",
+      "via": "The Hacker News"
+    },
+    {
+      "title": "포스트 양자 암호 발표 원문 읽기",
+      "body": "앤스로픽의 암호학 발표는 당장 위협이 아니라는 회사 설명이므로, 표준화 기구의 공식 입장이 나오기 전 이전 계획을 급하게 바꾸지 않습니다.",
+      "via": "CNBC"
+    },
+    {
+      "title": "검색 비용 기준선 만들기",
+      "body": "에이전트에 검색 그라운딩이 붙어 있다면 호출량과 비용을 한 주치 측정해 두면, 게이트웨이 분리 구조 도입 판단의 비교 기준이 됩니다.",
+      "via": "MarkTechPost"
+    },
+    {
+      "title": "규제 발언 기록 남기기",
+      "body": "앤스로픽과 OpenAI의 AI 한계 발언은 방향만 있고 실행 장치가 없으므로, 구체적 법안 문안이 나올 때까지 각사 제안을 표로 비교해 둡니다.",
+      "via": "TechCrunch"
+    }
+  ],
+  "method": "수치는 각 회사의 발표 화면과 공식 문서, 주요 매체 보도에서 가져왔습니다. 자체 측정 벤치마크와 개인 사용량 화면의 값은 본문에 그 사실을 함께 적었으며, 이 리포트는 외부 독립 검증 전입니다.",
+  "draft": false
+}
