@@ -467,6 +467,18 @@ def main() -> int:
         write_failure_report(pipe, date, started_at, "collect", 2,
                              detail="collected snapshot missing (--skip-collect)")
         return 2
+    # The snapshot date controls the draft body and output. Never relabel a
+    # snapshot from another day merely to make a pinned workflow pass.
+    if args.date:
+        try:
+            snapshot_date = json.loads(collected.read_text(encoding="utf-8")).get("date")
+        except (OSError, ValueError, AttributeError):
+            snapshot_date = None
+        if snapshot_date != date:
+            detail = f"snapshot date {snapshot_date!r} does not match issue date {date}"
+            print(f"collect: {detail} — failing closed")
+            write_failure_report(pipe, date, started_at, "collect", 3, detail=detail)
+            return 3
     if args.collect_only:
         return 0
 
