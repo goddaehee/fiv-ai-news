@@ -15,6 +15,7 @@ import ssl
 import sys
 import urllib.error
 import urllib.request
+from urllib.parse import urlparse
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -905,6 +906,52 @@ def source_entry(it: dict) -> dict:
     return entry
 
 
+def _story_path(url: str) -> str:
+    """P49: 신디케이션 판정용 URL 경로 키 (호스트 제외).
+
+    경로는 소문자·끝 슬래시 제거로 정규화하고, 짧은 경로(홈·섹션
+    페이지, 10자 미만)는 키로 쓰지 않는다 — 서로 다른 이야기가
+    짧은 경로를 공유할 수 있기 때문이다.
+    """
+    try:
+        path = (urlparse(str(url or "")).path or "").lower().rstrip("/")
+    except Exception:
+        return ""
+    return path if len(path) >= 10 else ""
+
+
+def _is_syndication_copy(cand: dict, picked_items: list[dict]) -> bool:
+    """P49: cand가 이미 고른 출처 중 하나의 신디케이션 복사본인가.
+
+    같은 AP 통신 기사가 Gray TV 계열 지역 방송사(wymt·wtvy·kolotv·
+    wrdw)처럼 여러 도메인에 동일 경로로 퍼지면, url_core(호스트+경로)
+    기준 중복 제거는 복사본 4개를 서로 다른 출처로 본다. 2026-12-01호
+    anthropic-ipo 실측: 출처 4개가 전부 같은 이야기라 실질 출처
+    평균이 2.57 → 2.14로 떨어졌다.
+    경로만 같은 경우는 복사본으로 보지 않는다 — 서로 다른 매체가
+    같은 슬러그로 자사 기사를 쓸 수 있다 (test_p31 픽스처:
+    techcrunch/theverge가 같은 /nebulacore-quantumleap 경로이나
+    제목이 달라 서로 다른 기사). 제목 토큰 Jaccard 0.8 이상일 때만
+    같은 기사의 복사본으로 본다. 제목이 없으면 판정하지 않는다
+    (fail-open — 함부로 버리지 않는다).
+    """
+    path = _story_path(str(cand.get("url") or ""))
+    if not path:
+        return False
+    cand_toks = _story_tokens(str(cand.get("title") or ""))
+    if not cand_toks:
+        return False
+    for it in picked_items:
+        if _story_path(str(it.get("url") or "")) != path:
+            continue
+        toks = _story_tokens(str(it.get("title") or ""))
+        if not toks:
+            continue
+        if len(cand_toks & toks) / len(cand_toks | toks) >= 0.8:
+            return True
+    return False
+
+
 def attach_sources(issue: dict, snap: dict,
                    ref_table: list[dict] | None = None) -> dict:
     """P10: 결정적 소스 조립.
@@ -954,6 +1001,12 @@ def attach_sources(issue: dict, snap: dict,
                 continue
             used.add(ref)
             it = table[ref]
+            # P49: 신디케이션 중복 제거 — 같은 이야기가 여러 도메인에
+            # 동일 경로·동일 제목으로 퍼진 경우 첫 1건만 남긴다.
+            if _is_syndication_copy(it, picked_items):
+                print(f"attach_sources: '{a.get('id')}' 신디케이션 중복 제외: "
+                      f"{str(it.get('url') or '')[:80]}")
+                continue
             picked.append(source_entry(it))
             picked_items.append(it)
             if len(picked) >= 4:
@@ -999,7 +1052,12 @@ def attach_sources(issue: dict, snap: dict,
                 cands = [it for it in group_items
                          if _source_overlap(a, it) >= 1]
                 cands.sort(key=lambda it: -_source_overlap(a, it))
-                for it in cands[:2]:
+                for it in cands:
+                    if len(picked) >= 2:
+                        break
+                    # P49: 복구도 신디케이션 복사본을 2건으로 채우지 않는다.
+                    if _is_syndication_copy(it, picked_items):
+                        continue
                     picked.append(source_entry(it))
                     picked_items.append(it)
                 if picked:
@@ -1046,6 +1104,10 @@ def attach_sources(issue: dict, snap: dict,
                 core = url_core(str(cand.get("url") or ""))
                 if not core or core in have:
                     continue
+                # P49: 보충이 같은 이야기의 신디케이션 복사본을
+                # '교차보도'로 채우지 않게 거른다.
+                if _is_syndication_copy(cand, picked_items):
+                    continue
                 if not (_source_overlap(a, cand) > 0
                         or _shares_rare_token(cand, picked_items[0], title_df, n_snap)):
                     continue
@@ -1082,6 +1144,9 @@ def attach_sources(issue: dict, snap: dict,
                     break
                 core = url_core(str(cand.get("url") or ""))
                 if not core or core in have:
+                    continue
+                # P49: 2차 보충도 신디케이션 복사본을 채우지 않는다.
+                if _is_syndication_copy(cand, picked_items):
                     continue
                 if not (_source_overlap(a, cand) > 0
                         and _shares_rare_token(cand, picked_items[0], title_df, n_snap)):
@@ -1154,6 +1219,14 @@ def attach_sources(issue: dict, snap: dict,
         for _neg_ov, _neg_tov, a, it in pairs:
             picked = a.get("sources") or []
             if len(picked) >= 4:
+                continue
+            # P49: MUST-COVER 보강도 이미 붙은 이야기의 신디케이션
+            # 복사본을 덧붙이지 않는다 (제목은 테이블에서 찾는다).
+            _picked_cores = {url_core(str(s.get("url") or ""))
+                             for s in picked if isinstance(s, dict)}
+            _picked_items = [x for x in table
+                             if url_core(str(x.get("url") or "")) in _picked_cores]
+            if _is_syndication_copy(it, _picked_items):
                 continue
             cand_dom = _item_domain(it)
             if cand_dom:
