@@ -139,6 +139,15 @@
           "kind": "news",
           "origin_url": "https://www.fool.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-04/anthropic-stock-high-26ec7262.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "청록색 빛나는 선들이 가파르게 솟아오르는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -175,6 +184,15 @@
           "url": "https://www.linkedin.com/pulse/uk-ban-ransomware-payments-made-public-sector-critical-mdqoe",
           "kind": "news",
           "origin_url": "https://www.linkedin.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-04/uk-ransom-ban-4f9fe5df.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "기하학적 방패가 붉은 파도를 막아서는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -220,6 +238,15 @@
           "kind": "news",
           "origin_url": "https://beinsure.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-04/foxconn-ransom-810e0d35.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "금빛 회로 생산라인에 금이 가고 자물쇠가 떠 있는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -263,6 +290,15 @@
           "kind": "news",
           "origin_url": "https://www.linkedin.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-04/osaic-breach-b607009a.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "열린 금고에서 서류와 봉투가 흩날리는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -304,6 +340,15 @@
           "url": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
           "kind": "news"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-04/nvidia-senate-hearing-3989fa76.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "칩 탑들을 잇는 공급망 실타래 위의 돋보기 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -328,6 +373,15 @@
           "handle": "The Hacker News",
           "url": "https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-04/tzrat-android-8cdf1645.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "스마트폰 화면의 빛나는 렌즈가 어두운 벽에 빛을 비추는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }

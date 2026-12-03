@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-04",
+  "analysis": "foxconn-ransom",
+  "title": "3. 폭스콘 침해 확인, 1,500만 달러 몸금과 55GB 주장",
+  "src": "/img/2026-12-04/foxconn-ransom-810e0d35.webp",
+  "model": "media.generate_image",
+  "prompt": "Abstract flat vector illustration, 16:9 wide composition: a factory assembly line of glowing circuit-board shapes with a crack running through the middle and a large padlock hovering above it, dark navy background with amber accents. No text, no numbers, no people, no logos, no charts.",
+  "prompt_hash": "810e0d35",
+  "alt": "금빛 회로 생산라인에 금이 가고 자물쇠가 떠 있는 추상 일러스트"
+}

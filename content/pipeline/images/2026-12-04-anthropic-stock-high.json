@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-04",
+  "analysis": "anthropic-stock-high",
+  "title": "1. 앤스로픽 주가 사상 최고가, 메타 시가총액 근접 보도",
+  "src": "/img/2026-12-04/anthropic-stock-high-26ec7262.webp",
+  "model": "media.generate_image",
+  "prompt": "Abstract flat vector illustration, 16:9 wide composition: a steep upward-rising mountain ridge made of glowing teal and blue lines and soft bars, climbing toward a bright horizon, sense of record-breaking upward momentum. No text, no numbers, no people, no logos, no charts.",
+  "prompt_hash": "26ec7262",
+  "alt": "청록색 빛나는 선들이 가파르게 솟아오르는 추상 일러스트"
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-04",
+  "analysis": "nvidia-senate-hearing",
+  "title": "5. 엔비디아 황 상원 청문회 증언, 칩 밀수 추적 한계 설명",
+  "src": "/img/2026-12-04/nvidia-senate-hearing-3989fa76.webp",
+  "model": "media.generate_image",
+  "prompt": "Abstract flat vector illustration, 16:9 wide composition: tall microchip towers connected by a tangled glowing supply-chain web of lines, a large magnifying-glass shape hovering over one knot in the web, deep blue and teal palette. No text, no numbers, no people, no logos, no charts.",
+  "prompt_hash": "3989fa76",
+  "alt": "칩 탑들을 잇는 공급망 실타래 위의 돋보기 추상 일러스트"
+}

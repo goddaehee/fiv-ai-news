@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-04",
+  "analysis": "osaic-breach",
+  "title": "4. Osaic Wealth 유출, 330만 명 개인정보 노출",
+  "src": "/img/2026-12-04/osaic-breach-b607009a.webp",
+  "model": "media.generate_image",
+  "prompt": "Abstract flat vector illustration, 16:9 wide composition: scattered paper document and envelope shapes drifting out of a slightly open safe door into the air, soft blue-grey palette, sense of a large-scale data leak. No text, no numbers, no people, no logos, no charts.",
+  "prompt_hash": "b607009a",
+  "alt": "열린 금고에서 서류와 봉투가 흩날리는 추상 일러스트"
+}
