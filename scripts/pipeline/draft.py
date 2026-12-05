@@ -43,7 +43,7 @@ PROMPT = """당신은 '5분 AI 뉴스' 편집장입니다. 영어 RSS 묶음을 
 - mainEvent는 사람이 읽는 이벤트명 (내부 ID 금지).
 - tips의 title과 body는 서로 다르게 씁니다. via는 실제 출처명 (디버그 값 금지).
 - 같은 시사점을 여러 칸에 복붙하지 않습니다.
-- sources.url 은 입력 buckets에 있는 실제 http(s) 링크를 그대로 복사. URL을 지어내거나 ref 번호 등으로 바꾸지 않는다. **sources는 그 기사가 다루는 바로 그 이야기의 아이템에서만** 고른다. 다른 이야기의 아이템을 넣으면 출처 오염으로 호 전체가 폐기된다. **같은 이야기를 다룬 다른 매체의 아이템은 교차보도 출처이므로 함께 넣어도 되고, 가능하면 2~3개를 넣는다.** 그 이야기의 아이템이 1개뿐이면 1개만 넣는다. 비어 있으면 호 전체가 폐기된다. example.com 금지.
+- sources.url 은 입력 buckets 또는 해당 must_cover 항목의 evidence에 있는 실제 http(s) 링크를 그대로 복사. URL을 지어내거나 ref 번호 등으로 바꾸지 않는다. **sources는 그 기사가 다루는 바로 그 이야기의 아이템에서만** 고른다. 다른 이야기의 아이템을 넣으면 출처 오염으로 호 전체가 폐기된다. **같은 이야기를 다룬 다른 매체의 아이템은 교차보도 출처이므로 함께 넣어도 되고, 가능하면 2~3개를 넣는다.** 그 이야기의 아이템이 1개뿐이면 1개만 넣는다. 비어 있으면 호 전체가 폐기된다. example.com 금지.
 - 검증에서 무관 출처로 지적된 출처는 다음 시도에서 같은 이야기의 아이템으로 교체합니다. 교체할 아이템이 입력에 없으면 그 출처를 빼고, 다른 이야기의 아이템으로 채우지 않습니다. 회사명만 겹치고 사건이 다른 아이템은 같은 이야기가 아닙니다.
 - 금액·규모 단위는 한국어 독자 표기로 환산해 씁니다. $7.5B, 40 billion, 350 million 같은 영어 단위를 그대로 옮기지 말고 75억 달러, 400억, 3억 5,000만처럼 씁니다. 크기는 원문과 정확히 같아야 합니다 (1 billion = 10억, 1 million = 100만). 통화가 없는 규모(사용자 수·파라미터)는 숫자 단위만 환산합니다.
 - briefing.id 는 영문 소문자 슬러그 (jev, claude-docs). 숫자 금지.
@@ -67,7 +67,7 @@ PROMPT = """당신은 '5분 AI 뉴스' 편집장입니다. 영어 RSS 묶음을 
   5. why: takeaway 60자 이상(두 문장), 입니다/됩니다 종결, 그리고 중요, 의미, 영향, 바뀐, 달라진 중 1개 이상 포함.
 - 선별 점수제: 각 기사를 영향도(0~2: 다룬 매체 수)·새로움(0~2: 24시간 이내=2)·관련성(0~2: 수치·고유명사)·근거(0~2: 공식 출처 URL) 로 채점, 총 8점 중 5점 미만은 제외.
 - 입력 아이템의 coverage는 같은 이야기를 다룬 매체 수다. coverage가 3 이상이면 여러 매체가 동시에 다룬 당일 주요 뉴스라는 뜻이므로 briefing 선정과 analysis 우선순위에서 먼저 고려한다. coverage 높은 이야기를 빼고 단독 보도만으로 호를 채우지 않는다.
-- **must_cover 강제 편입 (P17)**: 입력 JSON의 must_cover 목록은 그날 반드시 analysis로 다뤄야 할 톱뉴스다. 각 항목을 빠짐없이 analysis로 작성하고, sources에는 그 이야기의 아이템 URL을 넣는다. 하나라도 빠지면 호 전체가 폐기된다. must_cover 항목이 analysis 개수 하한과 겹치면 그 항목부터 채운다.
+- **must_cover 강제 편입 (P17)**: 입력 JSON의 must_cover 목록은 그날 반드시 analysis로 다뤄야 할 톱뉴스다. 각 항목을 빠짐없이 analysis로 작성하고, 해당 항목의 evidence를 읽어 그 이야기의 실제 URL을 sources에 넣는다. 제목만으로 세부 사실을 추정하지 않는다. 하나라도 빠지면 호 전체가 폐기된다. must_cover 항목이 analysis 개수 하한과 겹치면 그 항목부터 채운다.
 - 소스 쿼터: 단일 출처가 당일 전체 기사 수의 25%를 넘지 않게. 메인 기사는 출처당 1개까지. analysis 선정 시 출처 도메인이 서로 다른 기사를 우선하고, 같은 도메인이 과반을 차지하면 다른 출처의 대체 기사로 교체하라.
 - 수치·주장·인용은 입력에 제공된 원문 요약(summary)과 URL 정보에서 확인된 사실만 씁니다. 해석·전망은 허용하되 사실과 구분하고, 확인 안 된 것은 '추정'·'미확정'으로 명시합니다. 이 규칙은 body뿐 아니라 intro·bullets·extra·tips·keynums·timeline 전체에 적용됩니다.
 - 각 analysis는 extra 필드를 가질 수 있습니다: '그 밖에: '로 시작하는 한 문단. 본문에서 못 다룬 관련 소식이 해당 항목의 sources에 있을 때만 2~3문장으로 짧게 쓰고, 없으면 빈 문자열로 둡니다. 본문·다른 항목과 겹치지 않게.
@@ -79,7 +79,7 @@ body: "A사가 새 모델을 공개했다. 응답은 2배 빨라지고 가격은
 takeaway: "응답 속도와 가격이 함께 바뀐 점이 도입 비용 판단에 중요하다. 다음 분기 적용 전에 영어 외 과제 점수도 확인하면 됩니다."
 timeline: [{"t": "<그 item의 published_ko 그대로>", "d": "모델 공개"}]
 keynums: [{"val": "2배", "lab": "응답 속도", "sub": "A사 발표"}]
-sources: [{"url": "<입력 buckets의 실제 링크 그대로>"}, {"url": "<입력 buckets의 실제 링크 그대로>"}]  # 그 이야기의 아이템만. 다른 이야기 아이템으로 채우면 폐기. 비우면 호 폐기.
+sources: [{"url": "<입력 buckets 또는 해당 must_cover evidence의 실제 링크 그대로>"}, {"url": "<입력 buckets 또는 해당 must_cover evidence의 실제 링크 그대로>"}]  # 그 이야기의 아이템만. 다른 이야기 아이템으로 채우면 폐기. 비우면 호 폐기.
 - 전체 분량: briefMin 5, readMin은 실제 분량 기준이며 normalize에서 글자 수로 계산합니다.
 - 확인 안 된 인수는 미확정이라고 밝힙니다. 회사 자체 측정은 본문에 그 사실을 적습니다.
 - 과장 형용사(혁명, 폭발) 금지. 숫자로 강도를 전합니다.
@@ -383,7 +383,7 @@ def render_feedback(sidecar) -> str:
             blocks.append(
                 f"- 당일 톱뉴스 '{e.get('title') or ''}' (coverage {e.get('coverage')})가 "
                 "analysis에 없습니다. 빠지면 호 전체가 폐기됩니다.\n"
-                "  입력 buckets에서 이 이야기의 아이템을 찾아 analysis로 작성하고, "
+                "  해당 must_cover의 evidence에서 이 이야기의 아이템을 찾아 analysis로 작성하고, "
                 "sources에는 그 이야기의 아이템 URL을 넣으세요. briefing에만 있고 "
                 "analysis가 없으면 analysis로 승격하세요."
             )
@@ -962,6 +962,38 @@ def _is_syndication_copy(cand: dict, picked_items: list[dict]) -> bool:
         elif jac >= 0.9 and min(len(cand_toks), len(toks)) >= 6:
             return True
     return False
+
+
+def must_cover_payload(items: list[dict], item_payload) -> list[dict]:
+    """Give every required story a bounded, real source excerpt.
+
+    The ordinary per-bucket cap can omit a required story altogether. Use the
+    representative group (not the expanded match set used by validation).
+    Keep at most two distinct, non-syndicated outlets. The existing validator
+    still makes the final publication decision.
+    """
+    by_url = {str(it["url"]): it for it in items if it.get("url")}
+    result = []
+    for story in must_cover_stories(items):
+        picks = []
+        outlets = set()
+        for url in story["rep_urls"]:
+            it = by_url.get(url)
+            if it is None:
+                continue
+            outlet = _outlet_key(it)
+            if outlet in outlets or _is_syndication_copy(it, picks):
+                continue
+            picks.append(it)
+            outlets.add(outlet)
+            if len(picks) == 2:
+                break
+        result.append({
+            "title": story["title"], "coverage": story["coverage"],
+            "bucket": story["bucket"], "signal": story["signal"],
+            "evidence": [item_payload(it, story["coverage"]) for it in picks],
+        })
+    return result
 
 
 def attach_sources(issue: dict, snap: dict,
@@ -2990,11 +3022,7 @@ def main() -> int:
             "main_topics": [topic for topic, _items, _s in main_buckets],
             # P17: 톱뉴스 강제 편입 목록. validate의 MUST-COVER 게이트와
             # 같은 함수(cluster.must_cover_stories)로 계산한다.
-            "must_cover": [
-                {"title": mc["title"], "coverage": mc["coverage"],
-                 "bucket": mc["bucket"], "signal": mc["signal"]}
-                for mc in must_cover_stories(snap["items"])
-            ],
+            "must_cover": must_cover_payload(snap["items"], _item_payload),
             "buckets": [
                 {
                     "topic": topic,
