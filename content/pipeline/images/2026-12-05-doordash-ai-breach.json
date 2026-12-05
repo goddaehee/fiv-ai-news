@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-05",
+  "analysis": "doordash-ai-breach",
+  "title": "1. 자동화 AI 도구로 뚫린 배달 플랫폼의 고객 정보",
+  "src": "/img/2026-12-05/doordash-ai-breach-343d463a.webp",
+  "model": "media.generate_image",
+  "prompt": "Abstract flat vector illustration, 16:9 wide composition: a delivery network of glowing routes and small parcel shapes spread over a dark map-like grid, one route cracking open with abstract data shards drifting out, a shield outline hovering nearby, muted teal and amber palette. No text, no numbers, no people, no logos, no charts.",
+  "prompt_hash": "343d463a",
+  "alt": "배달 경로 지도 위에서 갈라진 틈으로 데이터 조각이 새어 나오는 추상 일러스트"
+}

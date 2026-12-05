@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-05",
+  "analysis": "nvidia-sec-late",
+  "title": "3. 분기 보고서 기한을 놓친 엔비디아의 자체 진단",
+  "src": "/img/2026-12-05/nvidia-sec-late-06d2965b.webp",
+  "model": "media.generate_image",
+  "prompt": "Abstract flat vector illustration, 16:9 wide composition: a tall stack of abstract blank report pages beside a large blank clock face without numerals, a magnifying glass motif hovering over the pages, muted slate blue and soft orange palette. No text, no numbers, no people, no logos, no charts.",
+  "prompt_hash": "06d2965b",
+  "alt": "보고서 더미와 숫자 없는 시계, 돋보기가 있는 추상 일러스트"
+}
