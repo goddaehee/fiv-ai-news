@@ -281,6 +281,7 @@ def must_cover_stories(items: list[dict], min_coverage: int = MUST_COVERAGE,
                 "bucket": bucket,
                 "signal": signal,
                 "rep": g["items"][0],
+                "rep_urls": tuple(dict.fromkeys(str(it["url"]) for it in g["items"] if it.get("url"))),
             })
 
     # 2) 같은 이야기 후보 중복 제거 (서명 토큰 공유 시 합집합)
@@ -337,6 +338,9 @@ def must_cover_stories(items: list[dict], min_coverage: int = MUST_COVERAGE,
         "bucket": m["bucket"],
         "signal": m["signal"],
         "urls": m["urls"],
+        # Draft context uses only the representative group, not the broader
+        # signature-expanded URL set used by the existing validation gate.
+        "rep_urls": m["rep_urls"],
     } for m in chosen]
 
 
