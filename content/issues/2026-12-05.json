@@ -1,0 +1,328 @@
+{
+  "date": "2026-12-05",
+  "title": "12월 5일 AI 브리핑 — DoorDash AI 침해, 엔비디아 이중 악재",
+  "heroline": "AI가 공격 도구로 쓰인 침해 사고가 하루에 여러 건 겹친 날",
+  "dek": "DoorDash 고객 정보 유출, 엔비디아 보안·공시 이중 악재, 파라마운트 집단 소송, 안스로픽 주가 동향까지",
+  "tag": "AI 데일리",
+  "briefMin": 3,
+  "readMin": 11,
+  "briefing": [
+    {
+      "id": "doordash-ai-breach",
+      "headline": "DoorDash, AI 자동화 도구 침해로 고객 정보 유출",
+      "summary": "공격자가 자동화 AI 도구로 시스템을 뚫고 고객 정보를 훔친 사건으로, 업체가 이용자 통지에 들어갔습니다."
+    },
+    {
+      "id": "paramount-lawsuit",
+      "headline": "파라마운트, 직원 9만 9,000명 정보 유출로 소송",
+      "summary": "전 CBS 뉴스 관리자가 직원 개인정보 보호 실패를 이유로 손해배상 소송을 제기했습니다."
+    },
+    {
+      "id": "nvidia-sec-late",
+      "headline": "엔비디아, CEO 조사 중 분기 보고서 제출 기한 놓침",
+      "summary": "젠슨 황 최고경영자 관련 내부 조사가 길어지면서 증권 신고 마감을 넘겼고, 회사는 지배층 문제를 스스로 인정했습니다."
+    },
+    {
+      "id": "nvidia-data-breach",
+      "headline": "엔비디아, 재침해 보도…경영진 대응 논란",
+      "summary": "랜섬웨어 그룹이 또다른 침해를 주장했고, 경영진이 대수롭지 않게 반응했다는 주장이 함께 나왔습니다."
+    },
+    {
+      "id": "anthropic-stock",
+      "headline": "안스로픽 주가, 121달러 선에서 흔들림",
+      "summary": "장중 하락세 속에 12월 21일 나스닥 100 조기 편입 소식이 나란히 보도됐습니다."
+    },
+    {
+      "id": "china-ai-hackers",
+      "headline": "중국 발 해커, AI 도구로 미국 정부기관 침투 추정",
+      "summary": "미국 언론 보도를 인용한 외신들이 여러 기관 침투 가능성을 전했습니다. 아직 추정 단계입니다."
+    }
+  ],
+  "keywords": [
+    "DoorDash",
+    "데이터 유출",
+    "엔비디아",
+    "파라마운트",
+    "안스로픽"
+  ],
+  "mainEvent": "DoorDash 고객 정보 유출 사건",
+  "keynums": [
+    {
+      "val": "9만 9,000명",
+      "lab": "파라마운트 소송 대상 직원 수",
+      "sub": "소장에 담긴 규모"
+    },
+    {
+      "val": "121달러",
+      "lab": "안스로픽 주가 매수 검토 기준선",
+      "sub": "야후 파이낸스 보도"
+    },
+    {
+      "val": "12월 21일",
+      "lab": "안스로픽 나스닥 100 편입일",
+      "sub": "조기 편입 확정"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "12/04 10:08",
+      "d": "DoorDash AI 침해 사실 공개 보도"
+    },
+    {
+      "t": "12/04 22:54",
+      "d": "안스로픽 나스닥 100 편입일 보도"
+    },
+    {
+      "t": "12/05 03:10",
+      "d": "엔비디아 추가 침해 보도"
+    },
+    {
+      "t": "12/05 05:32",
+      "d": "파라마운트 직원 정보 소송 보도"
+    },
+    {
+      "t": "12/05 10:03",
+      "d": "엔비디아 보고서 기한 초과 보도"
+    },
+    {
+      "t": "12/05 10:06",
+      "d": "AI 이용 정부기관 침투 보도"
+    }
+  ],
+  "intro": "12월 5일 토요일 발행. AI가 공격 무기로 쓰였다는 보도가 배달·반도체·방송 업종에서 같은 주말에 겹치면서, 기업 보안 태세 점검이 시급해진 하루입니다. 이번 호는 DoorDash 침해 사건을 비롯해 모두 여섯 건을 다룹니다.",
+  "analysis": [
+    {
+      "id": "doordash-ai-breach",
+      "n": 1,
+      "title": "1. 자동화 AI 도구로 뚫린 배달 플랫폼의 고객 정보",
+      "bullets": [
+        "공격자가 자동화 AI 도구로 DoorDash 시스템 침투",
+        "고객 개인정보가 유출 대상으로 확인돼 이용자 통보 진행",
+        "워싱턴포스트·CNN 등 주요 매체가 같은 사실을 보도"
+      ],
+      "body": [
+        "DoorDash가 자동화 AI 도구를 쓴 사이버 공격으로 시스템을 뚫려 고객 정보가 유출됐다고 밝혔고, 이용자 안내 절차에 들어간 상태입니다. 공격자가 자동화 도구로 침투부터 정보 탈취까지 진행했다는 것이 회사 측 설명의 핵심이며, 유출 범위는 고객 개인정보로 확인됐습니다. 배달 플랫폼은 주소·연락처 같은 결제·수거 정보를 대량 보관하는 특성이 있어, 이번 침해의 실제 피해 규모에 관심이 쏠립니다. 미국 현지에서는 사흘 넘게 후속 보도가 이어지며 영향 범위를 좁히는 작업이 진행 중입니다.",
+        "이번 사건이 주목받는 지점은 유출 자체보다 공격 방식입니다. 공격자가 사람 손으로 하나씩 뚫는 게 아니라 자동화 AI 도구를 활용해 침해를 수행했다는 점이, 종전 침해 사고와 구별되는 대목입니다. 다만 어느 단계에서 AI가 쓰였고 도구가 무엇인지는 공개된 요약에서 확인되지 않으므로 미확정으로 두고 지켜봐야 합니다. 회사가 공개한 내용은 이용자 통지 사실과 침투 수단의 개괄이며, 계정별 영향 범위는 아직 세부 공표가 이어지는 상황입니다.",
+        "배경을 보면, AI를 활용한 침해 시도가 개별 사건이 아니라 흐름으로 자리 잡고 있다는 우려가 보안 업계에서 반복적으로 제기돼 왔습니다. 같은 날 보도된 '바이브 해킹' 관련 분석도 기술 장벽이 낮아지면서 공격자 층이 넓어진 상황을 짚고 있어, 이번 DoorDash 사건은 그 흐름의 실제 사례로 읽힙니다. 다만 피해 규모와 재발 방지 대책은 회사 후속 발표를 기다려야 하므로, 이용자 측에서는 지금 단계에서 지나친 확정보다 공지 채널 확인과 비밀번호 갱신 같은 기본 조치가 우선입니다."
+      ],
+      "extra": "그 밖에: 같은 이야기를 다룬 현지 방송 보도가 이어지며 유출 정보 항목을 재확인하고 있습니다. 후속 발표에서 침해 경로 세부가 공개되면 별도로 짚겠습니다.",
+      "takeaway": "AI가 침해 수단으로 실제 활용됐다는 점이 이번 사고에서 읽히는 의미는 보 복자 아니라 공격 자동화의 도래입니다. DoorDash 공지 채널과 본인 계정 알림부터 확인하면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+          "kind": "news"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.newsday.com/business/doordash-ai-customer-data-breach-jddswyiy",
+          "kind": "news",
+          "origin_url": "https://www.newsday.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.cnn.com/2026/12/04/business/doordash-customer-data-breach-ai-hnk",
+          "kind": "news",
+          "origin_url": "https://www.cnn.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.news8000.com/news/doordash-customer-data-exposed-in-ai-data-breach/video_3106000c-38c4-5890-b65e-04bebd583d35.html",
+          "kind": "news",
+          "origin_url": "https://www.news8000.com"
+        }
+      ]
+    },
+    {
+      "id": "paramount-lawsuit",
+      "n": 2,
+      "title": "2. 직원 9만 9,000명 정보 노출을 둘러싼 회사 책임 다툼",
+      "bullets": [
+        "전 CBS 뉴스 관리자가 파라마운트를 상대로 소송 제기",
+        "소장은 직원 9만 9,000명의 개인정보 침해 주장",
+        "직원 보호 의무 위반이 소송의 핵심 쟁점"
+      ],
+      "body": [
+        "전 CBS 뉴스 관리자가 파라마운트를 상대로 소송을 냈다는 보도가 나왔습니다. 소장에는 직원 9만 9,000명의 개인정보가 침해됐다는 주장이 담겼고, 회사가 직원 정보를 침해로부터 보호하지 못했다는 내용이 소송의 뼈대입니다. 방송사 내부 인사까지 원고로 나섰다는 점에서, 단순 외부 피해자의 배상 청구와 결이 다른 다툼으로 읽힙니다. 미국 연예·통신 매체들이 같은 날 소송 사실을 전하며 주요 쟁점을 정리하고 있습니다.",
+        "법적 쟁점은 침해 사실 자체보다 회사의 보호 의무 수행 여부입니다. 원고 측은 회사가 직원 개인정보를 지키지 못했다고 주장하고, 회사가 그 의무를 다했는지는 재판에서 가려질 부분입니다. 다만 이는 소장에 적힌 주장일 뿐 아직 법원 판단이 내려지기 전이고, 침해 경위와 보호 조치 내용은 공개된 요약에서 확인되지 않습니다. 소송 대상 규모인 직원 9만 9,000명은 원고가 제출한 소장에 담긴 수치라는 점을 구분해 볼 필요가 있습니다.",
+        "배경을 보면, 기업 직원 데이터에 대한 임직원 자신의 소송이 잇달아 제기되는 흐름 속에 이번 사건도 놓입니다. 데이터 유출 이후 고객뿐 아니라 내부 인력이 원고가 되는 사례가 늘면, 기업은 외부 대응과 함께 내부 신뢰 회복까지 책임지는 범위가 넓어집니다. 다만 현재로선 소제기 사실과 주장 규모만 확인되는 만큼, 인사·보안 담당자는 재판 경과와 유사 업종 판례 흐름을 함께 지켜보는 것이 순서입니다."
+      ],
+      "extra": "",
+      "takeaway": "임직원 9만 9,000명 규모의 주장이 담긴 소송이라는 점에서 직원 데이터 보호 책임이 새로운 쟁점으로 떠올랐습니다. 인사·보안 담당자는 재판 경과를 비교 기준으로 삼으면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://variety.com/2026/tv/news/paramount-sued-data-breach-99000-employees-1236966088/",
+          "kind": "news",
+          "origin_url": "https://variety.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.engadget.com/2336894/paramount-sued-for-allegedly-failing-to-protect-employees-from-a-data-breach/",
+          "kind": "news",
+          "origin_url": "https://www.engadget.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.hollywoodreporter.com/business/business-news/paramount-hit-class-action-employee-data-breach-1236769728/",
+          "kind": "news",
+          "origin_url": "https://www.hollywoodreporter.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://news.bloomberglaw.com/privacy-and-data-security/skydance-sued-by-former-cbs-it-worker-after-payroll-data-breach",
+          "kind": "news",
+          "origin_url": "https://news.bloomberglaw.com"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-sec-late",
+      "n": 3,
+      "title": "3. 분기 보고서 기한을 놓친 엔비디아의 자체 진단",
+      "bullets": [
+        "CEO 관련 내부 조사가 이어지며 증권 신고 기한 초과",
+        "새 제출 문서에서 회사가 지배층 문제를 지목",
+        "황 의회 증언이 논란을 줄이기는커녕 키웠다는 평가"
+      ],
+      "body": [
+        "엔비디아가 젠슨 황 최고경영자 관련 내부 조사가 진행되는 가운데 분기 보고서 제출 기한을 넘겼다는 보도가 나왔습니다. 기한을 넘긴 이유를 설명하는 새 문서에서 회사는 문제를 경영진, 즉 지배층의 태도에서 찾는다는 내용을 담았다는 것이 외신 보도의 요지입니다. AI 반도체 수요로 시장 지배력을 유지하던 기업이 공시 일정과 지배 구조라는 두 가지 신뢰 문제에 동시에 직면한 상황입니다. 의회 증언과 공시 지연이 하루 간격으로 이어지며 악재가 누적되는 모습새입니다.",
+        "흐름을 짚으면, 황 최고경영자는 의회에서 엔비디아와 중국, AI 반도체 수출 통제를 놓고 증언했고, 기자들은 이 자리가 논란을 잠재우기는커녕 오히려 키웠다고 평가했습니다. 그 뒤를 이어 분기 보고서 기한 초과 사실과 자체 진단 문서가 보도되면서, 반도체 밀수 의혹 논란 위에 경영 책임 문제가 겹쳤습니다. 다만 현재 확인되는 것은 기한 초과 사실과 문서의 골자이고, 조사 결과와 황 본인의 책임 여부는 아직 결론나지 않았습니다.",
+        "맥락상 이 일은 기업 지배구조 관점에서 주목할 대목입니다. 기한 내 보고서 제출은 상장 기업 신뢰의 기본 전제인데, 내부 조사가 이를 밀어낼 만큼 무거운 사안으로 번졌다는 뜻으로 읽히기 때문입니다. 다만 위반에 따른 규제 조치 여부는 공개된 요약에서 확인되지 않는 미확정 사항이므로 단정하지 않습니다. 투자자와 AI 인프라 조달 담당자는 다음 공시 일정과 조사 관련 공식 발표를 캘린더에 올려 두는 편이 안전합니다."
+      ],
+      "extra": "그 밖에: 같은 조류 보도로 의회 증언 전문이 공개돼 있고, 테크 전문 매체는 증언이 오히려 논란을 키웠다는 평가를 실었습니다.",
+      "takeaway": "공시 기한과 지배층 문제가 동시에 도마에 오른 것이 이번 사안에서 중요해진 이유는 신뢰 충격이 실적으로 이어질 수 있기 때문입니다. 다음 공시와 조사 발표 일정을 캘린더에 반영해 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+          "kind": "news"
+        },
+        {
+          "handle": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/",
+          "kind": "news"
+        },
+        {
+          "handle": "scribd.com",
+          "url": "https://www.scribd.com/document/1104073539/jensenhuangtranscript-pdf",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-data-breach",
+      "n": 4,
+      "title": "4. 랜섬웨어 그룹의 재침해 주장과 경영진 무관심 논란",
+      "bullets": [
+        "랜섬웨어 그룹이 엔비디아 추가 침해 주장",
+        "경영진이 심각하게 받아들이지 않았다는 주장 병행",
+        "보도 단계라 침해 사실 여부는 미확정"
+      ],
+      "body": [
+        "엔비디아가 또다른 데이터 침해를 당했다는 보도가 나왔습니다. 내용을 보면 랜섬웨어 그룹이 추가 침해를 주장했고, 회사 경영진이 이를 대수롭지 않게 넘겼다는 취지의 주장까지 언론에 흘러나온 상황입니다. 공시 지연 논란과 같은 날 보도가 겹치면서, 엔비디아는 보안과 경영 신뢰라는 두 축에서 하루에 두 번 도마에 올랐습니다. 다만 제목과 요약만 공개된 상태로 침해 범위나 유출 데이터 종류는 확인되지 않습니다.",
+        "핵심을 이루는 건 침해 사실보다 태도 문제입니다. 외신 보도들은 경영진이 랜섬 요구나 침해 주장을 심각하게 다루지 않은 것처럼 행동했다는 그룹 측 주장에 초점을 맞추고, 업체의 공식 입장이 아닌 소문을 짚는 취재가 진행되고 있습니다. 즉 지금 확인되는 것은 그룹의 주장과 이를 보도한 언론이며, 실제 침해 여부와 영향 범위는 미확정입니다. 과거에도 업계에서는 침해 주장 자체가 협상 수단이나 허위 과장으로 판명된 사례가 있었습니다.",
+        "맥락을 보면, 반도체 설계 데이터는 국가 안보와 직결되는 자산이라 관련 침해 주장은 시장과 정책 양쪽에서 예민하게 받아들여집니다. 이날 하필 황 최고경영자의 의회 증언과 공시 지연 보도가 겹치는 시점이어서, 이 재침해 주장이 신뢰 하락에 더 얹히는 효과가 있을 수 있습니다. 다만 주장의 진위를 다투기 위한 실물 근거는 아직 공개되지 않았으므로, 결론은 회사 공식 답변을 기다려 보아야 합니다. 취급은 사실 확인 전 단계라는 전제를 유지하는 편입니다."
+      ],
+      "extra": "",
+      "takeaway": "침해 주장보다 경영진 태도 논란이 커진 것이 이번 보도에서 바뀐 대목입니다. 회사 공식 입장과 후속 보도가 나오기 전까지는 사실 확인 전 단계로 보면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://www.techradar.com/pro/security/nvidia-reportedly-hit-by-another-data-breach-but-its-bosses-apparently-arent-that-bothered",
+          "kind": "news",
+          "origin_url": "https://www.techradar.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://cryptobriefing.com/nvidia-data-breach-inc-ransom-claim/",
+          "kind": "news",
+          "origin_url": "https://cryptobriefing.com"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-stock",
+      "n": 5,
+      "title": "121달러 안스로픽, 나스닥 100 조기 편입 소식 속 하락",
+      "bullets": [
+        "야후 파이낸스가 121달러 매수 검토 기사 게시",
+        "장중 하락세를 묻는 매체 보도 병행",
+        "나스닥 100 편입이 12월 21일로 앞당겨짐"
+      ],
+      "body": [
+        "안스로픽 주가가 121달러를 놓고 매수 여부를 묻는 기사가 야후 파이낸스에 게시됐고, 같은 날 장중 하락세를 짚는 투자 매체 보도가 이어졌습니다. 야후 파이낸스와 배런스는 안스로픽 주식이 나스닥 100에 12월 21일 편입되며 일정이 예정보다 앞당겨졌다는 소식을 전했습니다. 나스닥 100은 미국 나스닥 시장의 대형 주가 지수로, 이 편입은 지수 추종 상품을 통한 수요 변화로 이어지기 쉽습니다. 편입 확정과 주가 흔들림이 같은 주말에 겹쳐 보도된 형국입니다.",
+        "주가 수치를 보면, 121달러라는 값은 매체가 매수 검토 기준선으로 제시한 것이고, 하락세는 장중 흐름을 보도한 다른 매체의 관찰입니다. 두 보도가 같은 날 나왔지만 각각 다른 질문을 다루고 있어, 하나의 결론으로 합치기는 어렵습니다. 편입일인 12월 21일은 매체들이 보도한 확정 일정이지만, 그날 주가가 어떻게 움직일지는 예측 범위 밖의 미확정 사항입니다. 투자 판단은 이 세 갈래 정보를 분리해 읽는 데서 시작합니다.",
+        "배경을 보면, 안스로픽은 AI 모델 사업 확장과 자본 시장 진입이라는 흐름 위에 있고, 나스닥 100 편입은 그 다음 단계로 읽힙니다. 다만 주가 논의가 늘어난 시점에 하락 보도가 나왔다는 건, 기대와 조정이 함께 오가는 국면임을 보여줍니다. 편입은 지수 수요라는 숫자로 환산되지 않는 불확실 요소를 포함하고, 지금 보도는 단편적 관찰이라는 한계가 있습니다. 개인 투자자는 편입일 전후 거래량 변화와 매체별 수치 출처를 분리해 확인해 두는 편이 혼란을 줄입니다."
+      ],
+      "extra": "그 밖에: 같은 주말 안스로픽과 오픈AI 모델의 해커 취약성을 다룬 보도가 나왔지만, 주가 움직임과 직접 연결된다는 근거는 공개되지 않았습니다.",
+      "takeaway": "121달러 논의와 12월 21일 나스닥 100 편입이 동시에 보도된 것에서 읽히는 의미는 시장 접근성 확대와 단기 변동성 공존입니다. 편입일 전후 거래량 흐름부터 확인하면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-stock-buy-121-185101177.html",
+          "kind": "news",
+          "origin_url": "https://finance.yahoo.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://finance.yahoo.com/markets/article/anthropic-stock-to-join-nasdaq-100-on-dec-21-135413339.html",
+          "kind": "news",
+          "origin_url": "https://finance.yahoo.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.barrons.com/articles/anthropic-stock-nasdaq-100-1fed5592",
+          "kind": "news",
+          "origin_url": "https://www.barrons.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.nasdaq.com/articles/anthropic-set-join-nasdaq-100-heres-what-it-means-stock",
+          "kind": "news",
+          "origin_url": "https://www.nasdaq.com"
+        }
+      ]
+    }
+  ],
+  "mood": {
+    "shift": "AI가 공격 도구로 확인된 침해가 잇달아 보도된 날",
+    "grow": "안스로픽의 나스닥 100 조기 편입이 시장 접근 확대로 이어질 가능성",
+    "caution": "엔비디아의 공시 지연과 재침해 주장은 모두 결론 전 단계",
+    "heat": "DoorDash 침해 사건을 여러 매체가 동시에 다룸"
+  },
+  "tips": [
+    {
+      "title": "AI 시대 유출 대응 기본기",
+      "body": "이용자 안내를 받은 플랫폼이 있다면 비밀번호 갱신과 결제 수단 점검을 우선하세요.",
+      "via": "BleepingComputer"
+    },
+    {
+      "title": "공시 지연 기업 확인법",
+      "body": "기한 초과 사실이 보도된 기업이라면 다음 공시 일정과 조사 관련 발표를 기업 홈페이지 공지에서 확인하세요.",
+      "via": "TechCrunch"
+    },
+    {
+      "title": "나스닥 100 편입주 관찰 포인트",
+      "body": "12월 21일 편입 예정 기업이라면 편입 전후 거래량과 지수 추종 상품 자료를 같이 보세요.",
+      "via": "Yahoo Finance"
+    },
+    {
+      "title": "침해 주장 검증 요령",
+      "body": "랜섬 그룹의 침해 주장은 회사 공식 입장이 나오기 전까지 소문 단계로 구분해 두세요.",
+      "via": "TechRadar"
+    },
+    {
+      "title": "직원 정보 소송의 관찰점",
+      "body": "임직원 정보 침해 소송은 재판 경과와 담당 부서 대응 공지를 통해 근황을 확인하세요.",
+      "via": "Variety"
+    }
+  ],
+  "method": "수치는 각 회사의 발표 화면과 공식 문서, 주요 매체 보도에서 가져왔습니다. 자체 측정 벤치마크와 개인 사용량 화면의 값은 본문에 그 사실을 함께 적었으며, 이 리포트는 외부 독립 검증 전입니다.",
+  "draft": false
+}
