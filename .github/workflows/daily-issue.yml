@@ -32,7 +32,10 @@ jobs:
       - name: Resolve Seoul issue date once
         env:
           TRIGGER: ${{ github.event_name }}
-        run: python3 scripts/pipeline/workflow_date.py publish "$TRIGGER" >> "$GITHUB_ENV"
+          TRIGGER_CRON: ${{ github.event.schedule }}
+        run: |
+          printf "trigger=%s cron=%s runner_utc=%s\n" "$TRIGGER" "${TRIGGER_CRON:-none}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          python3 scripts/pipeline/workflow_date.py publish "$TRIGGER" >> "$GITHUB_ENV"
       - name: Guard the scheduled slot and preserve existing editions
         run: |
           if [ "$BEFORE_PRIMARY" = true ]; then
