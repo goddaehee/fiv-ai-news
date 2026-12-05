@@ -1210,84 +1210,11 @@ def attach_sources(issue: dict, snap: dict,
         # QUOTA 카운트 갱신: 보충으로 새로 들어온 도메인만 반영 (1차분은 시드済)
         for d in {_item_domain(it) for it in picked_items if _item_domain(it)} - counted:
             domain_counts[d] = domain_counts.get(d, 0) + 1
-    # P26: MUST-COVER 보강 — validate MUST-COVER 게이트와 같은 기준
-    # (must_cover_stories의 urls 집합)으로, 어느 analysis도 그 이야기의
-    # 아이템을 출처로 안 갖고 있으면 이야기와 가장 겹치는 analysis에
-    # 대표 아이템을 붙인다. MUST-COVER와 수치 오탐이 같은 근원이다:
-    # 톱스토리 수치가 든 아이템이 출처에서 빠지면 그 수치가 본문에서
-    # 미근거로 차단된다 (2026-11-19호 $81.3B → 813억).
-    # - 이야기와 겹치는 analysis가 없으면 붙이지 않는다 (무관 패딩 금지 —
-    #   그 경우 MUST-COVER 게이트가 재시도를 부른다).
-    # - 이미 4개 출처면 붙이지 않는다 (기존 출처를 밀어내지 않음).
-    # - QUOTA-001의 marginal 원인이 되면 붙이지 않는다 (P17b/c와 동일 기준).
-    try:
-        _mc = must_cover_stories(snap.get("items") or [])
-    except Exception:
-        _mc = []
-    for st in _mc:
-        st_cores = {url_core(u) for u in (st.get("urls") or [])}
-        if not st_cores:
-            continue
-        covered = any(
-            url_core(str(s.get("url") or "")) in st_cores
-            for a in analyses
-            for s in (a.get("sources") or [])
-            if isinstance(s, dict)
-        )
-        if covered:
-            continue
-        st_items = [it for it in table
-                    if url_core(str(it.get("url") or "")) in st_cores]
-        if not st_items:
-            continue
-        # P26b (재리뷰 지적): 부착 bar 상향 + 차순위 순회.
-        # - _source_overlap은 제목에 영문 토큰이 없으면 판정 불가를 1로
-        #   반환(fail-open)한다. 그런 아이템은 후보에서 제외한다 — 아니면
-        #   무관한 첫 analysis에 무조건 붙고, MUST-COVER 게이트가 출처
-        #   URL만 보기 때문에 본문에 없는 톱뉴스도 통과해 버린다.
-        # - bar: 본문 겹침 2개 이상, 또는 본문 1개 + 제목 토큰 공유.
-        #   회사명 1개만 겹치는 경우(Google 등)는 제목 공유가 없으면 제외.
-        # - 후보 쌍을 겹침 순으로 정렬해 상한·쿼터에 걸리면 차순위를 시도한다.
-        pairs: list[tuple[int, int, dict, dict]] = []
-        for a in analyses:
-            a_title_toks = _src_title_tokens(a.get("title"))
-            for it in st_items:
-                it_toks = _src_title_tokens(it.get("title"))
-                if not it_toks:
-                    continue
-                ov = _source_overlap(a, it)
-                title_ov = len(a_title_toks & it_toks)
-                if ov >= 2 or (ov >= 1 and title_ov >= 1):
-                    pairs.append((-ov, -title_ov, a, it))
-        pairs.sort(key=lambda p: (p[0], p[1]))
-        for _neg_ov, _neg_tov, a, it in pairs:
-            picked = a.get("sources") or []
-            if len(picked) >= 4:
-                continue
-            # P49: MUST-COVER 보강도 이미 붙은 이야기의 신디케이션
-            # 복사본을 덧붙이지 않는다 (제목은 테이블에서 찾는다).
-            _picked_cores = {url_core(str(s.get("url") or ""))
-                             for s in picked if isinstance(s, dict)}
-            _picked_items = [x for x in table
-                             if url_core(str(x.get("url") or "")) in _picked_cores]
-            if _is_syndication_copy(it, _picked_items):
-                continue
-            cand_dom = _item_domain(it)
-            if cand_dom:
-                _have = {url_core(str(s.get("url") or ""))
-                         for s in picked if isinstance(s, dict)}
-                _cur_doms = {_item_domain(x) for x in table
-                             if url_core(str(x.get("url") or "")) in _have
-                             and _item_domain(x)}
-                if (cand_dom not in _cur_doms
-                        and domain_counts.get(cand_dom, 0) >= quota_cap):
-                    continue
-            a["sources"] = picked + [source_entry(it)]
-            if cand_dom:
-                domain_counts[cand_dom] = domain_counts.get(cand_dom, 0) + 1
-            print(f"attach_sources: '{a.get('id')}' MUST-COVER 보강: "
-                  f"{str(it.get('title') or '')[:50]}")
-            break
+    # A required story is now supplied explicitly in must_cover[].evidence.
+    # Do not append a citation to an analysis that already cites other stories:
+    # a URL-only coverage gate would count it as coverage even if the body
+    # actually discusses something else. Leave that mismatch to the existing
+    # MUST-COVER retry. Only the separate empty-source repair paths may help.
     return issue
 
 

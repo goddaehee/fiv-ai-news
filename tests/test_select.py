@@ -31,13 +31,27 @@ def test_quota_one_per_source():
     ranked = [
         ("openai", [item("OpenAI A 50% faster", "OpenAI News", "https://openai.com/a")]),
         ("openai2", [item("OpenAI B safety 90%", "OpenAI News", "https://openai.com/b")]),
-        ("anthropic", [item("Anthropic Claude 200 dollar", "Anthropic News", "https://anthropic.com/a")]),
+        ("anthropic", [item("Anthropic Claude model 50% faster", "Anthropic News", "https://anthropic.com/a")]),
         ("chips", [item("NVIDIA H200 95 points", "NVIDIA Blog", "https://blogs.nvidia.com/a")]),
     ]
     main, rest = select_buckets(ranked)
     sources = [it[0]["source"] for _, it, _ in main]
-    assert len(sources) == len(set(sources)), f"duplicate source in main: {sources}"
-    print("ok: quota one per source")
+    # P15 documented fallback relaxes the representative source quota only
+    # when the pool cannot reach TARGET_MAIN. This is input selection, not the
+    # separate publication quota. Check both branches rather than expecting
+    # unconditional uniqueness from a deliberately thin pool.
+    assert len(sources) > len(set(sources)), sources
+    assert all(score["total"] >= 5 for _, _, score in main)
+    sufficient = ranked + [
+        ("gemini", [item("Google Gemini model 50% faster", "Google Blog", "https://blog.google/a")]),
+        ("meta", [item("Meta AI model 50% faster", "Meta News", "https://about.fb.com/a")]),
+        ("nvidia-extra", [item("NVIDIA GPU efficiency 50% faster", "NVIDIA Blog", "https://blogs.nvidia.com/b")]),
+    ]
+    main, _ = select_buckets(sufficient)
+    sources = [it[0]["source"] for _, it, _ in main]
+    assert len(sources) >= 5, sources
+    assert len(sources) == len(set(sources)), f"duplicate source with sufficient pool: {sources}"
+    print("ok: source uniqueness with sufficient pool; score floor on fallback")
 
 
 def test_quota_report():

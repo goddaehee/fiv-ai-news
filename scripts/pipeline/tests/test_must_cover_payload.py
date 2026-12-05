@@ -6,7 +6,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from cluster import must_cover_stories
-from draft import must_cover_payload, payload_items
+from draft import attach_sources, must_cover_payload, payload_items
+from validate import must_cover_findings
 
 
 def item(source, title, slug, day):
@@ -59,6 +60,25 @@ class RequiredStoryPayload(unittest.TestCase):
         with patch("draft.must_cover_stories", return_value=[story]):
             out = must_cover_payload([a, copy, b, unrelated], serialize)[0]
         self.assertEqual([x["url"] for x in out["evidence"]], [a["url"], b["url"]])
+
+    def test_coverage_not_created_by_citation_padding(self):
+        base = "OpenAI Maplewriter university research document editor launches"
+        required = [item(source, base + suffix, "maple-" + source, 1)
+                    for source, suffix in (("journal", " worldwide"), ("reporter", " overview"),
+                                           ("daily", " update"), ("review", " explained"))]
+        other = item("other", "OpenAI Birchreader publishes pricing update", "birch", 1)
+        items = required + [other]
+        self.assertEqual(len(must_cover_stories(items)), 1)
+        issue = {"analysis": [{"id": "birchreader", "title": "OpenAI Birchreader 가격 안내",
+                  "body": ["OpenAI Birchreader의 가격을 비교합니다. Maplewriter university 연구용 도구와는 다른 제품입니다."],
+                  "sources": [{"url": other["url"]}]}]}
+        result = attach_sources(issue, {"items": items})
+        self.assertEqual([x["url"] for x in result["analysis"][0]["sources"]], [other["url"]])
+        self.assertEqual(len(must_cover_findings(result, items)), 1)
+        correct = {"analysis": [{"id": "maplewriter", "title": "OpenAI Maplewriter 대학 연구 도구",
+                    "body": ["OpenAI Maplewriter university research document editor 출시."],
+                    "sources": [{"url": required[0]["url"]}]}]}
+        self.assertEqual(must_cover_findings(attach_sources(correct, {"items": items}), items), [])
 
 
 if __name__ == "__main__":

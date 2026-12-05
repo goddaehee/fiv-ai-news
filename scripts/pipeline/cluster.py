@@ -208,6 +208,9 @@ MUST_MAX_STORIES = 4
 # 서명 토큰에서 제외할 일반어. 이야기 이름(제품명·사건명)은 살아남고
 # 서술어·일반 명사('work', 'race', 'critical' 등)는 걸러진다.
 _SIG_STOPLIST = {
+    # Company names alone identify an organization, not a specific story.
+    # On thin feed snapshots they may look rare enough to expand unrelated URLs.
+    "openai", "anthropic", "google", "microsoft", "meta", "nvidia",
     "work", "works", "working", "race", "life", "great", "this", "that",
     "will", "says", "news", "first", "more", "than", "then", "over",
     "under", "after", "before", "about", "into", "their", "there",
