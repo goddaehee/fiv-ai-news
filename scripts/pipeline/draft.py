@@ -921,33 +921,45 @@ def _story_path(url: str) -> str:
 
 
 def _is_syndication_copy(cand: dict, picked_items: list[dict]) -> bool:
-    """P49: cand가 이미 고른 출처 중 하나의 신디케이션 복사본인가.
+    """P49/P50: cand가 이미 고른 출처 중 하나의 신디케이션 복사본인가.
 
-    같은 AP 통신 기사가 Gray TV 계열 지역 방송사(wymt·wtvy·kolotv·
-    wrdw)처럼 여러 도메인에 동일 경로로 퍼지면, url_core(호스트+경로)
-    기준 중복 제거는 복사본 4개를 서로 다른 출처로 본다. 2026-12-01호
-    anthropic-ipo 실측: 출처 4개가 전부 같은 이야기라 실질 출처
-    평균이 2.57 → 2.14로 떨어졌다.
+    P49 — 같은 AP 통신 기사가 Gray TV 계열 지역 방송사(wymt·wtvy·
+    kolotv·wrdw)처럼 여러 도메인에 동일 경로로 퍼지면, url_core(호스트+
+    경로) 기준 중복 제거는 복사본 4개를 서로 다른 출처로 본다.
+    2026-12-01호 anthropic-ipo 실측: 출처 4개가 전부 같은 이야기라
+    실질 출처 평균이 2.57 → 2.14로 떨어졌다.
     경로만 같은 경우는 복사본으로 보지 않는다 — 서로 다른 매체가
     같은 슬러그로 자사 기사를 쓸 수 있다 (test_p31 픽스처:
     techcrunch/theverge가 같은 /nebulacore-quantumleap 경로이나
     제목이 달라 서로 다른 기사). 제목 토큰 Jaccard 0.8 이상일 때만
-    같은 기사의 복사본으로 본다. 제목이 없으면 판정하지 않는다
-    (fail-open — 함부로 버리지 않는다).
+    같은 기사의 복사본으로 본다.
+
+    P50 — 경로가 달라도 제목이 사실상 같으면 같은 기사다. 2026-12-04호
+    anthropic-stock-high 실측: 야후파이낸스 재게시본이 모틀리풀 원문과
+    제목이 토큰까지 동일하나("Prediction: Anthropic Stock Will Be Worth
+    This Much by Year-End 2027", 바이라인 Adam Spatacco, The Motley
+    Fool — 라이브 확인) 경로가 달라(/markets/stocks/articles/... 대
+    /investing/2026/12/03/...) P49가 못 잡아 출처 4개 중 1개가 부풀려
+    졌다. 경로 무관 제목 판정은 Jaccard 0.9 이상 + 양쪽 6토큰 이상일
+    때만 적용한다 — 2026-10-23 수집본 223건과 2026-11-28 수집본 300건
+    전수 대조에서 이 기준을 넘는 도메인 간 쌍은 19건이었고 전부 진짜
+    복사본(야후↔모틀리풀·블룸버그↔야후·Gray TV 계열 등, 오탐 0건).
+    제목 접두사만 같은 경우(로이터/AP, Jaccard 0.667)는 걸리지 않는다.
+    제목이 없으면 판정하지 않는다 (fail-open — 함부로 버리지 않는다).
     """
-    path = _story_path(str(cand.get("url") or ""))
-    if not path:
-        return False
     cand_toks = _story_tokens(str(cand.get("title") or ""))
     if not cand_toks:
         return False
+    path = _story_path(str(cand.get("url") or ""))
     for it in picked_items:
-        if _story_path(str(it.get("url") or "")) != path:
-            continue
         toks = _story_tokens(str(it.get("title") or ""))
         if not toks:
             continue
-        if len(cand_toks & toks) / len(cand_toks | toks) >= 0.8:
+        jac = len(cand_toks & toks) / len(cand_toks | toks)
+        if path and _story_path(str(it.get("url") or "")) == path:
+            if jac >= 0.8:
+                return True
+        elif jac >= 0.9 and min(len(cand_toks), len(toks)) >= 6:
             return True
     return False
 
