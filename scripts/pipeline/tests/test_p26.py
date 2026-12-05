@@ -11,7 +11,9 @@
    정확히 번역돼도 차단됐다 ($81.3 Billion → 813억, $400 Billion →
    4000억). MUST-COVER 톱스토리 아이템이 출처에서 빠진 것이 근원이다.
    → 허용 집합을 같은 스토리 그룹의 수집 아이템까지 넓히고,
-   attach_sources가 MUST-COVER 아이템을 반드시 붙이도록 보강한다.
+   과거에는 MUST-COVER 출처 자동 보강도 적용했다. 12/05부터는 해당
+   기사 출처를 프롬프트에 직접 제공하고, 무관한 본문에 출처만 덧붙이는
+   자동 보강은 제거했다.
 3. 복원력 — JSON 파싱 실패가 attempt를 rc=1 크래시로 통째로 소모했고,
    LLM 타임아웃은 마지막 attempt에서 여유 없이 끝났다.
    → 같은 attempt 내 JSON 재수리 + 타임아웃 시 보너스 1 attempt.
@@ -290,8 +292,8 @@ _MC_ISSUE = {"analysis": [{
 }]}
 _mc_out = attach_sources(_MC_ISSUE, _MC_SNAP)
 _mc_srcs = [s["url"] for s in _mc_out["analysis"][0]["sources"]]
-ok("MUST-COVER: 미편입 이야기 아이템이 출처에 붙음",
-   "https://bleepingcomputer.com/acme-vpn-zero-day" in _mc_srcs)
+ok("MUST-COVER: unrelated existing citation cannot be padded into coverage",
+   "https://bleepingcomputer.com/acme-vpn-zero-day" not in _mc_srcs)
 ok("MUST-COVER: 기존 출처는 유지됨",
    "https://openai.com/new-model" in _mc_srcs)
 
@@ -349,7 +351,7 @@ ok("MUST-COVER: 회사명만 겹치는 무관 분석에는 부착 안 함",
    and "https://thehackernews.com/gemini-patch" not in _mc_at_srcs
    and _mc_at_srcs == ["https://openai.com/new-model"])
 
-# P26b: 진짜 분석 + 무관 분석이 함께 있으면 진짜 분석에만 붙음
+# 12/05: 실제 분석과 무관 분석이 함께 있어도 이미 잘못 연결된 출처는 재작성 대상이다.
 _MC_BOTH = {"analysis": [
     {
         "id": "gemini-zero-day",
@@ -371,8 +373,8 @@ _MC_BOTH = {"analysis": [
 _mc_both = attach_sources(_MC_BOTH, _MC_GOOGLE_SNAP)
 _mc_genuine = [s["url"] for s in _mc_both["analysis"][0]["sources"]]
 _mc_unrel = [s["url"] for s in _mc_both["analysis"][1]["sources"]]
-ok("MUST-COVER: 진짜 분석에만 부착, 무관 분석에는 부착 안 함",
-   "https://bleepingcomputer.com/gemini-zero-day" in _mc_genuine
+ok("MUST-COVER: both sourced analyses require real citation correction",
+   "https://bleepingcomputer.com/gemini-zero-day" not in _mc_genuine
    and "https://bleepingcomputer.com/gemini-zero-day" not in _mc_unrel)
 
 # P26b: 차순위 순회 — 최적 쌍이 4개 상한에 걸리면 차순위 analysis에 붙음.
@@ -419,9 +421,9 @@ _MC_RANK = {"analysis": [
 _mc_rank = attach_sources(_MC_RANK, _MC_RANK_SNAP)
 _mc_r1 = [s["url"] for s in _mc_rank["analysis"][0]["sources"]]
 _mc_r2 = [s["url"] for s in _mc_rank["analysis"][1]["sources"]]
-ok("MUST-COVER: 차순위 순회 — 상한에 걸린 최적 분석은 건너뛰고 차순위에 부착",
+ok("MUST-COVER: 상한 초과나 차순위 분석에 출처를 억지로 부착하지 않음",
    "https://bleepingcomputer.com/acme-vpn-zero-day" not in _mc_r1
-   and "https://bleepingcomputer.com/acme-vpn-zero-day" in _mc_r2)
+   and "https://bleepingcomputer.com/acme-vpn-zero-day" not in _mc_r2)
 
 # ============================================================
 # 4a. 같은 attempt 내 JSON 재수리
