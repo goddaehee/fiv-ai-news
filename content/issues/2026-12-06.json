@@ -152,6 +152,15 @@
           "kind": "news",
           "origin_url": "https://beinsure.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-06/quantum-migration-79161aba.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "빛나는 자물쇠 격자가 빛의 실타래로 풀려나가는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -200,6 +209,15 @@
           "kind": "news",
           "origin_url": "https://freepresskashmir.news"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-06/anthropic-warning-9cffd2f7.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "얇은 실에 매달린 빛나는 구체가 어둠 위에서 균형을 잡는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -234,6 +252,15 @@
           "url": "https://shiftdelete.net/en/uk-ransomware-payment-ban-public-sector",
           "kind": "news",
           "origin_url": "https://shiftdelete.net"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-06/uk-ransom-ban-7c6d7a3d.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "투명한 돔 안에 들어간 기하학적 건물들을 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -274,6 +301,15 @@
           "url": "https://www.axios.com/2026/12/05/openai-anthropic-odni-ai-encryption-fears",
           "kind": "news",
           "origin_url": "https://www.axios.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-06/nvidia-huang-523b1aac.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "빈 종이 더미가 안개 속으로 스러져가는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -323,6 +359,15 @@
           "kind": "news",
           "origin_url": "https://www.portal.hr"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-06/mi6-ai-risk-b51af32f.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "휘어진 빛의 파도와 바둑판 무늬가 안개로 흩어지는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -357,6 +402,15 @@
           "url": "https://finance.yahoo.com/markets/stocks/articles/got-10-000-2-unstoppable-123502856.html",
           "kind": "news",
           "origin_url": "https://finance.yahoo.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-06/deepmind-lean-eedfb162.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "빛나는 선으로 이어진 삼각형 격자를 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }
