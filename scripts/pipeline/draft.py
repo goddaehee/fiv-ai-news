@@ -732,9 +732,39 @@ def _prefix_ref(url: str, table: list[dict]) -> int | None:
     return None
 
 
+_FUNC_WORDS = {
+    "for", "with", "from", "into", "over", "after", "about", "says",
+    "how", "why", "what", "will", "can", "are", "was", "has", "its",
+    "the", "and", "new",
+    # P51: 닫힌 부류 기능어 — 본문 겹침·희귀 토큰 판정의 식별 신호가
+    # 될 수 없다. "not"이 빠진 탓에 12-06호 황 증언 분석의 Axios 암호화
+    # 기사가 첫 출처와 "not" 공유만으로 희귀 토큰 판정을 통과했다.
+    "not", "is", "were", "be", "been", "being", "do", "does", "did",
+    "have", "had", "a", "an", "of", "to", "in", "on", "at", "by", "as",
+    "it", "this", "that", "than", "then", "but", "or", "if", "so", "no",
+    "nor", "up", "out", "off", "per", "via", "vs", "he", "she", "we",
+    "they", "you", "his", "her", "their", "our", "your", "my", "me",
+    "him", "us", "them", "who", "whom", "which", "when", "where",
+    "while", "also", "more", "most", "other", "some", "any", "all",
+}
+
+
 def _src_title_tokens(title) -> set[str]:
-    """출처 아이템 제목의 핵심 토큰 (영문 3자+). 판정 불가한 제목은 빈 집합."""
-    return {t for t in _sim_tokens(title) if len(t) >= 3 and t.isascii()}
+    """출처 아이템 제목의 핵심 토큰 (영문 3자+). 판정 불가한 제목은 빈 집합.
+
+    P51: 기능어와 '000' 같은 0뿐인 숫자 토큰은 핵심 토큰에서 제외한다.
+    12-06호 실측 — (1) Axios 암호화 기사가 본문 인용구 '(tone at the top)'
+    속 'the'와 겹쳐 황 증언 분석에 살았고, (2) 야후 주식 기사가 '$10,000'의
+    '000'과 본문 '28,000건'의 '000' 부분 문자열 겹침으로 딥마인드 Lean
+    분석에 붙었다. 12-07호 초안에서는 울워스 기사가 같은 '000' 구멍으로
+    맨리프 분석에 섞였다. 기능어·0뿐인 토큰은 어떤 제목에도 나올 수 있어
+    식별 신호가 안 된다. 단, '100'(나스닥 100) 같은 실제 숫자는 식별
+    신호가 될 수 있어 남긴다 — 12-05호 배런스·나스닥 기사는 본문
+    '나스닥 100'과의 '100' 겹침으로 붙은 정상 출처다."""
+    return {t for t in _sim_tokens(title)
+            if len(t) >= 3 and t.isascii()
+            and t not in _FUNC_WORDS
+            and not (t.isdigit() and set(t) == {"0"})}
 
 
 def _source_overlap(a: dict, item: dict) -> int:
@@ -761,13 +791,6 @@ def _title_df(snap: dict) -> tuple[dict[str, int], int]:
         for t in _src_title_tokens(it.get("title")):
             df[t] = df.get(t, 0) + 1
     return df, len(items)
-
-
-_FUNC_WORDS = {
-    "for", "with", "from", "into", "over", "after", "about", "says",
-    "how", "why", "what", "will", "can", "are", "was", "has", "its",
-    "the", "and", "new",
-}
 
 
 # P48: 희귀 토큰 판정에서 제외할 일반어. _SIG_STOPLIST(서명 토큰용)에
