@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-08",
+  "analysis": "doordash-breach",
+  "title": "1. DoorDash 유출, 2억 7,300만 명 주소 노출 의심 사건",
+  "src": "/img/2026-12-08/doordash-breach-354c5f71.webp",
+  "model": "media.generate_image",
+  "prompt": "Abstract flat illustration of many small delivery parcels and map pins dissolving into scattered fragments over a muted city grid, soft blue and amber palette, wide 16:9 composition, no people, no text, no numbers, no logos, no charts",
+  "prompt_hash": "354c5f71",
+  "alt": "배달 상자와 위치 핀이 흩어지는 추상 일러스트"
+}

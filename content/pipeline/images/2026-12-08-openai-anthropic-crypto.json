@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-08",
+  "analysis": "openai-anthropic-crypto",
+  "title": "2. OpenAI·Anthropic, AI가 찾은 암호 취약점 확인",
+  "src": "/img/2026-12-08/openai-anthropic-crypto-0a26eddf.webp",
+  "model": "media.generate_image",
+  "prompt": "Abstract illustration of glowing interlocking elliptical rings and a large padlock coming apart into geometric shards, deep teal and violet palette, wide 16:9 composition, no people, no text, no numbers, no logos, no charts",
+  "prompt_hash": "0a26eddf",
+  "alt": "타원 고리와 깨지는 자물쇠의 추상 일러스트"
+}

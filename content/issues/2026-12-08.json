@@ -139,6 +139,15 @@
           "kind": "news",
           "origin_url": "https://programbusiness.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-08/doordash-breach-354c5f71.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "배달 상자와 위치 핀이 흩어지는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -177,6 +186,15 @@
           "kind": "news",
           "origin_url": "https://www.meritalk.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-08/openai-anthropic-crypto-0a26eddf.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "타원 고리와 깨지는 자물쇠의 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -214,6 +232,15 @@
           "url": "https://www.foxbusiness.com/fox-news-tech/anthropic-ceo-backs-ai-pause-one-condition",
           "kind": "news",
           "origin_url": "https://www.foxbusiness.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-08/anthropic-ceo-pause-6cf308c5.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "멈춤 기둥과 갈라지는 길의 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -259,6 +286,15 @@
           "kind": "news",
           "origin_url": "https://www.claimdepot.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-08/legacy-settlement-f1bf96ec.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "기하학적 저울과 서류 더미의 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -288,6 +324,15 @@
           "handle": "BleepingComputer",
           "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-08/cisa-azure-apim-763f3381.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "구름 위의 방패와 연결된 노드의 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }
