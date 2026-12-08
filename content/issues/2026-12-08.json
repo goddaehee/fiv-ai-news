@@ -1,0 +1,325 @@
+{
+  "date": "2026-12-08",
+  "title": "12월 8일 화요일 AI·보안 데일리: DoorDash 유출 2억 7,300만 명, AI가 찾은 암호 취약점",
+  "heroline": "배달 주소 대량 유출과 AI 발견 암호약점, 캘리포니아 AI 규제 법안이 하루를 지배",
+  "dek": "DoorDash 유출 사태에 검증기 프롬프트 악성화 공격 가담, Legacy Professionals 합의 330만 달러, OpenAI·Anthropic의 타원곡선 취약점 확인이 이어진 날입니다.",
+  "tag": "AI 뉴스",
+  "briefMin": 3,
+  "readMin": 10,
+  "briefing": [
+    {
+      "id": "doordash-breach",
+      "headline": "DoorDash 유출, 2억 7,300만 명 주소·전화 노출 의심 사건",
+      "summary": "배달 플랫폼 DoorDash에서 고객 주소·전화번호·이메일이 노출된 사건이 알려졌습니다."
+    },
+    {
+      "id": "openai-anthropic-crypto",
+      "headline": "OpenAI·Anthropic, AI가 찾은 암호 취약점 확인",
+      "summary": "양사가 AI로 발견한 타원곡선 암호의 취약점을 확인했다고 밝혔습니다."
+    },
+    {
+      "id": "anthropic-ceo-pause",
+      "headline": "Anthropic CEO, 미국 단독 AI 중단 반대 입장",
+      "summary": "중국이 함께 멈추지 않으면 미국도 AI 개발을 멈추지 말아야 한다는 주장입니다."
+    },
+    {
+      "id": "legacy-settlement",
+      "headline": "Legacy Professionals 유출 집단소송, 330만 달러 합의",
+      "summary": "데이터 유출 집단소송이 330만 달러 규모 합의로 정리됩니다."
+    },
+    {
+      "id": "cisa-azure-apim",
+      "headline": "CISA, 악용 중인 Azure APIM 취약점 주의 경고",
+      "summary": "정부 기관에 조치를 지시한 CVE-2026-139934 관련 소식입니다."
+    },
+    {
+      "id": "california-ai-bill",
+      "headline": "캘리포니아, AI 가드레일 법안 새 회기 상정",
+      "summary": "스스로 발전하는 AI 개발 속도를 늦추는 내용의 법안이 새로 나왔습니다."
+    },
+    {
+      "id": "openai-agent-context",
+      "headline": "OpenAI·Microsoft·Nvidia 등 AI 에이전트 상호운용 규격 합의",
+      "summary": "에이전트 간 문맥·기능을 주고받는 상호운용 규격 채택을 약속했습니다."
+    },
+    {
+      "id": "nvidia-agentconnect",
+      "headline": "NVIDIA, 공개 모델로 연구자 지원 및 에이전트 연결 참여",
+      "summary": "NeurIPS에서 공개 모델을 연구자에게 제공하고 에이전트 연결 이니셔티브에 참여합니다."
+    }
+  ],
+  "keywords": [
+    "DoorDash 유출",
+    "타원곡선 암호",
+    "AI 규제",
+    "데이터 유출",
+    "에이전트 상호운용"
+  ],
+  "mainEvent": "DoorDash 2억 7,300만 명 개인정보 유출 사태",
+  "keynums": [
+    {
+      "val": "2억 7,300만",
+      "lab": "유출 영향 사용자",
+      "sub": "DoorDash 유출 보도 기준"
+    },
+    {
+      "val": "330만 달러",
+      "lab": "집단소송 합의금",
+      "sub": "Legacy Professionals 사건"
+    },
+    {
+      "val": "273000000 명",
+      "lab": "DoorDash 유출, 2억 7,300만 명 주소 노출 의심 사건",
+      "sub": "techcrunch.com"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "12/07 23:33",
+      "d": "DoorDash 유출 보도(TechCrunch)"
+    },
+    {
+      "t": "12/08 03:05",
+      "d": "Legacy Professionals 합의 안내"
+    },
+    {
+      "t": "12/08 08:21",
+      "d": "Instinct·DoorDash 에이전트 배달 제휴 보도"
+    },
+    {
+      "t": "12/08 14:13",
+      "d": "OpenAI·Anthropic 암호 취약점 보도(The Block)"
+    },
+    {
+      "t": "12/08 15:18",
+      "d": "캘리포니아 AI 가드레일 법안 보도"
+    }
+  ],
+  "intro": "12월 8일 화요일 발행. DoorDash 대량 유출과 AI가 발견한 암호 취약점, 캘리포니아 AI 규제 법안이 오늘 호의 큰 축입니다.",
+  "analysis": [
+    {
+      "id": "doordash-breach",
+      "n": 1,
+      "title": "1. DoorDash 유출, 2억 7,300만 명 주소 노출 의심 사건",
+      "bullets": [
+        "배달 주소·전화번호·이메일 등 고객 정보가 대량으로 노출됐다는 보도입니다.",
+        "유출 규모는 2억 7,300만 명을 넘는 것으로 알려졌습니다.",
+        "교차 보도가 여러 매체에서 이어지고 있습니다."
+      ],
+      "body": [
+        "배달 플랫폼 DoorDash에서 고객의 배달 주소와 전화번호, 이메일 계정이 노출된 사건이 알려졌습니다. 미국 매체들이 이틀 연속 보도하며 사건의 규모를 전하고 있고, 문제의 유출 경로는 아직 발표 단계의 정보로만 확인됩니다. 악성화된 검증기 프롬프트가 AI 처리 흐름에 섞여 들어갔다는 관측이 일부 보도에서 언급되지만, 확정된 결론은 아닙니다. 노출 항목이 주소·연락처 중심이라는 점에서 금융 정보 직접 노출과는 결이 다른 사건으로 읽히는 대목입니다.",
+        "유출 규모로 보도된 숫자는 2억 7,300만 명을 넘는다는 것이며, 이는 TechCrunch 보도를 출발점으로 여러 지역 매체가 같은 사실을 전했습니다. 다만 이 수치는 각 매체가 받아 쓴 보도 값이고, DoorDash가 공식적으로 확정한 최종 집계인지는 아직 미확정입니다. 개인정보 유출 통지와 기업 공식 발표가 나오기 전이라 항목별 상세 내역도 계속 정리 중입니다. 관련 매체들은 고객 통지 절차와 원인 조사가 진행 중이라고 전하고 있습니다.",
+        "개인정보 유출 사고는 통지·조사·합의 단계로 이어지는 게 일반적인 흐름인데, 이번 사건은 규모가 커서 그 각 단계가 길어질 수 있습니다. 다만 보도 값이 아직 기업 확정 수치로 교체되지 않은 만큼, 최종 피해 범위는 공식 발표를 기다려야 판단할 수 있습니다. DoorDash와 비슷한 플랫폼을 쓰는 쪽에서도 주소·전화 정보 노출의 실제 영향을 함께 살펴볼 시점입니다."
+      ],
+      "extra": "그 밖에: 같은 날 Instinct와 DoorDash가 에이전트 기반 배달 자동화 제휴를 발표했다는 보도가 나왔습니다. 유출 사고와 별개의 사업 소식이지만, 같은 회사의 이름이 하루 안에 사고와 제휴 양쪽에 오른 점은 주목할 만합니다.",
+      "takeaway": "주소·연락처 중심의 대규모 노출이라는 점이 통지 대응의 우선순위를 정하는 기준이 됩니다. 개인정보 보호 담당자는 이용자 통지 문구와 노출 항목 목록을 먼저 정리해 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/",
+          "kind": "news",
+          "origin_url": "https://techcrunch.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.nhregister.com/news/article/doordash-data-breach-email-address-ct-22568375.php",
+          "kind": "news",
+          "origin_url": "https://www.nhregister.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://beinsure.com/news/doordash-data-breach-leaked-274mn-email-addresses-in-ai-cyberattack/",
+          "kind": "news",
+          "origin_url": "https://beinsure.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://programbusiness.com/news/doordash-discloses-ai-enabled-data-breach/",
+          "kind": "news",
+          "origin_url": "https://programbusiness.com"
+        }
+      ]
+    },
+    {
+      "id": "openai-anthropic-crypto",
+      "n": 2,
+      "title": "2. OpenAI·Anthropic, AI가 찾은 암호 취약점 확인",
+      "bullets": [
+        "OpenAI와 Anthropic이 AI로 발견한 타원곡선 암호의 취약성을 확인했습니다.",
+        "브라우저들이 P-256 곡선 사용을 줄이는 방향으로 움직이고 있다는 맥락이 함께 보도됐습니다.",
+        "뉴욕타임스 보도를 인용한 후속 보도가 이어지고 있습니다."
+      ],
+      "body": [
+        "OpenAI와 Anthropic이 AI로 발견한 암호학적 취약점을 확인했다고 밝혔다는 보도가 나왔습니다. 타원곡선 암호에서 찾아낸 심각한 수준의 약점이 핵심이며, 뉴욕타임스의 원 보도를 여러 보안 매체가 인용해 전하고 있습니다. 취약점의 실제 공격 가능성과 영향 범위에 대해서는 아직 구체적 수치가 공개되지 않은 상태입니다. 브라우저 업계가 P-256이라는 곡선 방식에서 벗어나는 움직임을 이미 보이고 있다는 배경도 함께 전해졌습니다.",
+        "타원곡선 암호는 지금 쓰이는 온라인 통신 보안의 기본 재료 중 하나로, 브라우저의 연결 보호 등에 널리 쓰입니다. 양사의 확인은 취약점의 존재를 인정한 단계이고, 실제 공격 도구나 사례가 등장했다는 발표는 아직 아닙니다. 다만 AI가 찾아낸 약점을 두 회사가 독립적으로 확인했다는 점은 후속 연구의 출발점으로 읽힙니다. 또 하나의 흐름으로, 양사는 앞서 수학 난제 관련 성과에서도 AI 지원 결과를 주장한 바 있습니다.",
+        "이번 확인이 즉각적인 위험으로 이어진다는 단정은 이르고, 학계·업계의 검증이 더 필요한 단계입니다. 그럼에도 암호 방식 선택을 장기 계획으로 다루는 조직이라면 대안 곡선 검토의 계기로 삼을 수 있습니다. 암호 전환은 규모가 큰 작업이라 조급한 판단보다 표준 기관의 권고 흐름을 따르는 편이 안전합니다."
+      ],
+      "extra": "그 밖에: 같은 날 OpenAI가 스무스 4차원 푸앵카레 추측의 반례를 AI로 찾았다는 보도와, Anthropic 소속 수학자가 Claude 도움으로 비슷한 결과에 도달했다는 소식도 함께 전해졌습니다. AI의 수학·암호 연구 기여가 하루에 여러 방향에서 보도된 날입니다.",
+      "takeaway": "AI가 암호 약점을 찾아내고 양사가 확인했다는 점이 암호학 연구 도구의 변화를 보여주는 사례입니다. 보안 담당자는 자체 시스템의 곡선 방식 목록을 정리해 대안 검토 기준으로 삼으면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/",
+          "kind": "news",
+          "origin_url": "https://www.securityweek.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.theblock.co/news/web3/2026-12-08-anthropic-openai-weakness-elliptic-curve-cryptography-nyt-451185",
+          "kind": "news",
+          "origin_url": "https://www.theblock.co"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.meritalk.com/articles/openai-anthropic-confirm-ai-discovered-cryptographic-weaknesses/",
+          "kind": "news",
+          "origin_url": "https://www.meritalk.com"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-ceo-pause",
+      "n": 3,
+      "title": "3. Anthropic CEO, 미국 단독 AI 개발 중단 반대 입장",
+      "bullets": [
+        "Anthropic 최고경영자가 AI 개발 중단에 대한 조건부 반대 입장을 밝혔습니다.",
+        "중국이 함께 멈추지 않는 한 미국의 단독 중단은 적절하지 않다는 취지입니다.",
+        "로이터 등 주요 통신사가 보도했습니다."
+      ],
+      "body": [
+        "Anthropic 최고경영자가 미국이 AI 개발을 중단하는 문제에 대한 입장을 공개적으로 밝혔습니다. 중국 역시 개발을 멈추지 않는다면 미국이 단독으로 멈추는 것은 바람직하지 않다는 것이 핵심 내용이며, 로이터와 야후파이낸스가 보도했습니다. AI 안전 논의에서 '일시 중단'은 오래된 논쟁 주제이고, 이번 발언은 그 논쟁에 국가 간 경쟁 구도를 얹은 발언으로 읽힙니다. 발언 시점은 회사 주가가 하락세를 보이던 날과 겹쳐, 회사를 둘러싼 시장의 관심이 커진 상황에서 나왔습니다.",
+        "이 입장은 회사의 공식 정책 문서라기보다 최고경영자의 공개 발언으로 제시된 것입니다. 미중 기술 경쟁이 심화되는 가운데 나온 발언이라, 안전 대 경쟁의 균형을 둘러싼 논쟁을 다시 환기시킬 수 있습니다. 다만 이 발언이 곧바로 정책이나 법안으로 이어지는 것은 아니며, 입법부와 행정부의 선택은 별개로 움직입니다. 같은 날 캘리포니아에서는 오히려 AI 개발에 가드레일을 씌우는 방향의 법안이 소개돼, 규제 강도를 둘러싼 스펙트럼이 넓게 벌어져 있습니다.",
+        "경쟁 논리와 안전 논리가 부딪히는 지점에서 기업 최고경영자의 공개 발언이 갖는 무게는 커지고 있습니다. 다만 이는 개인의 입장 표명이고, 실제 개발 속도는 투자·규제·수요가 함께 결정합니다. 정책을 다루는 쪽은 이 발언을 안전 논의의 한 축으로만 참고하고, 입법 흐름은 따로 추적하는 편이 정확합니다."
+      ],
+      "extra": "",
+      "takeaway": "AI 중단 논의가 국가 간 경쟁 조건과 묶이며 논쟁의 구도가 달라진 지점입니다. 정책 검토 담당자는 캘리포니아 법안 흐름과 이 발언을 따로 정리해 비교 기준으로 삼으면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.reuters.com/world/china/anthropic-ceo-says-us-should-only-pause-ai-development-if-china-does-too-2026-12-07/",
+          "kind": "news",
+          "origin_url": "https://www.reuters.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-ceo-says-us-shouldn-083750200.html",
+          "kind": "news",
+          "origin_url": "https://finance.yahoo.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.foxbusiness.com/fox-news-tech/anthropic-ceo-backs-ai-pause-one-condition",
+          "kind": "news",
+          "origin_url": "https://www.foxbusiness.com"
+        }
+      ]
+    },
+    {
+      "id": "legacy-settlement",
+      "n": 4,
+      "title": "4. Legacy Professionals 데이터 유출 집단소송 330만 달러 합의",
+      "bullets": [
+        "Legacy Professionals 데이터 유출 집단소송이 330만 달러 규모로 합의됐습니다.",
+        "데이터 유출 사고의 후속 법적 책임 정리 사례로 주목됩니다.",
+        "같은 날 뉴욕 로펌에도 유출 관련 집단소송이 동시에 제기됐습니다."
+      ],
+      "body": [
+        "Legacy Professionals의 데이터 유출 사고를 둘러싼 집단소송이 330만 달러 규모의 합의로 정리된다는 안내가 나왔습니다. 유출 사고 후 소송으로 이어지고 합의로 마무리되는 전형적인 흐름의 사례로, 피해자 배상 절차가 곧 진행될 예정입니다. 합의 금액의 구성이 배상 지급과 조사·행정 비용 중 어느 쪽에 얼마나 배분되는지는 안내 문서에서 확인할 수 있습니다. 같은 날 뉴욕의 한 로펌에는 유출 사고 관련 집단소송이 동시에 제기됐다는 보도도 나왔습니다.",
+        "데이터 유출 집단소송은 피해 규모와 합의 금액의 관계가 사건마다 다르게 성립합니다. 이번 합의액 330만 달러는 최종 확정 전 안내 단계의 금액이고, 법원 승인 절차를 거쳐야 확정됩니다. 신청 기한과 지급 조건 같은 세부 사항은 합의 안내 문서를 따라야 하며, 배상 대상자는 별도 확인 절차를 거칩니다. 로펌·회계법인 같은 전문 서비스 업종에서 유출 사고가 잇따르는 만큼 이런 합의 사례가 계속 축적되고 있습니다.",
+        "합의금 규모가 곧 사고의 심각도를 직접 보여주는 지표는 아니라는 점은 유의해야 합니다. 소송 진행 정도와 합의 시점, 피해자 수에 따라 금액이 달라지기 때문입니다. 데이터 유출 대응을 준비하는 조직은 사고 후 법적 비용이 합의 형태로 얼마나 정리되는지 이런 사례를 기준으로 참고할 수 있습니다."
+      ],
+      "extra": "그 밖에: 같은 날 뉴욕의 한 로펌에 유출 관련 집단소송이 동시 제기됐다는 Law.com 보도가 나왔습니다. 유출 후 법적 대응이 이어지는 흐름이 하루 안에 여러 건 겹친 날입니다.",
+      "takeaway": "유출 사고의 법적 비용이 합의로 정리되는 과정을 보여주는 사례라는 점이 의미가 큽니다. 기업 법무 담당자는 사고 대응 예산 산정 시 이런 합의 선례를 비교 기준에 넣어 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://topclassactions.com/lawsuit-settlements/open-lawsuit-settlements/3-3m-legacy-professionals-data-breach-class-action-settlement/",
+          "kind": "news",
+          "origin_url": "https://topclassactions.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.law.com/newyorklawjournal/2026/12/07/new-york-law-firm-hit-with-simultaneous-data-breach-class-actions/",
+          "kind": "news",
+          "origin_url": "https://www.law.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://tvnewscheck.com/business/article/paramount-hit-with-class-action-over-employee-data-breach/",
+          "kind": "news",
+          "origin_url": "https://tvnewscheck.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.claimdepot.com/settlements/vna-of-texas-data-settlement",
+          "kind": "news",
+          "origin_url": "https://www.claimdepot.com"
+        }
+      ]
+    },
+    {
+      "id": "cisa-azure-apim",
+      "n": 5,
+      "title": "5. CISA, 악용 중인 Azure APIM 취약점 주의 경고",
+      "bullets": [
+        "미국 CISA가 Microsoft Azure API Management의 결함 조치를 정부 기관에 지시했습니다.",
+        "결함 번호는 CVE-2026-139934로, API 자격 증명 탈취에 악용된 것으로 알려졌습니다.",
+        "BleepingComputer가 보도했습니다."
+      ],
+      "body": [
+        "미국 사이버보안인프라보안국(CISA)이 Microsoft Azure API Management의 결함에 대한 조치를 정부 기관에 지시했다는 보도가 나왔습니다. 문제의 결함은 CVE-2026-139934로 번호가 붙어 있고, 이미 실제 공격에서 악용돼 API 자격 증명이 탈취된 것으로 전해졌습니다. BleepingComputer 보도에 따르면 이 지시는 정부 기관을 대상으로 한 것으로, 일반 기업과 개인은 지시 대상은 아니지만 취약점 자체는 같은 제품을 쓰는 곳에 모두 해당될 수 있습니다.",
+        "API Management(APIM)는 Azure에서 API를 게시하고 관리하는 서비스로, API 자격 증명은 서비스끼리 서로를 확인하는 열쇠 역할을 합니다. 이 열쇠가 탈취되면 정상 서비스처럼 위장해 내부 시스템에 접근할 수 있게 됩니다. 다만 현재 공개된 정보는 보도 내용 기준이고, 마이크로소프트의 공식 권고와 CISA 지시 원문을 함께 확인하는 편이 정확합니다. 악용이 이미 확인된 결함이라는 점에서 패치나 설정 조치를 늦추는 것은 위험할 수 있습니다.",
+        "CISA가 특정 결함을 지시 목록에 올리는 것은 실제 공격 관측이 있었다는 신호로 읽는 게 일반적입니다. Azure API Management를 운영하는 조직이라면 버전 확인과 조치 여부를 빠르게 점검할 시점입니다. 다만 구체적 영향 범위는 아직 보도 수준의 정보이므로, 공식 공지를 기준으로 대응 범위를 정하는 것이 안전합니다."
+      ],
+      "extra": "",
+      "takeaway": "이미 악용이 관측된 취약점에 정부 차원 지시가 내려왔다는 점이 대응 시급성을 알려주는 신호입니다. Azure API Management 운영자는 자기 환경의 버전과 조치 상태부터 확인하면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/",
+          "kind": "news"
+        },
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
+          "kind": "news"
+        }
+      ]
+    }
+  ],
+  "mood": {
+    "shift": "DoorDash 유출과 AI 발견 암호 취약점이 보안 이슈의 무게를 키웠습니다.",
+    "grow": "에이전트 상호운용 규격 합의가 생태계 확장 방향을 보여줍니다.",
+    "caution": "유출 규모 수치는 아직 보도 값이라 최종 확정 발표를 기다려야 합니다.",
+    "heat": "규제 법안과 개발 중단 논쟁이 같은 날 겹쳐 정책 논의 열기가 높습니다."
+  },
+  "tips": [
+    {
+      "title": "유출 통지 대비 문구",
+      "body": "주소·전화·이메일 노출형 사고 대비 통지 문구를 미리 만들어 두면 대응이 빨라집니다.",
+      "via": "TechCrunch DoorDash 유출 보도"
+    },
+    {
+      "title": "APIM 조치 점검",
+      "body": "Azure API Management를 쓴다면 CVE-2026-139934 해당 여부를 조직 내 인스턴스에서 확인하면 좋습니다.",
+      "via": "BleepingComputer CISA 보도"
+    },
+    {
+      "title": "곡선 방식 목록 정리",
+      "body": "타원곡선 방식 사용 현황을 정리해 두면 암호 전환 논의가 생겼을 때 출발점이 됩니다.",
+      "via": "SecurityWeek 암호 취약점 보도"
+    },
+    {
+      "title": "유출 합의 선례 수집",
+      "body": "데이터 유출 집단소송 합의 사례를 업종별로 모아 두면 사고 대응 예산 근거로 쓸 수 있습니다.",
+      "via": "Top Class Actions 합의 안내"
+    }
+  ],
+  "method": "수치는 각 회사의 발표 화면과 공식 문서, 주요 매체 보도에서 가져왔습니다. 자체 측정 벤치마크와 개인 사용량 화면의 값은 본문에 그 사실을 함께 적었으며, 이 리포트는 외부 독립 검증 전입니다.",
+  "draft": false
+}
