@@ -1,0 +1,368 @@
+{
+  "date": "2026-12-09",
+  "title": "12월 9일 AI·보안 데일리: 클로드 암호 해독 금지, 호주우정 500만 명 유출",
+  "heroline": "AI 사용 정책과 대규모 데이터 유출이 같은 날 겹친 하루",
+  "dek": "앤스로픽이 암호 해독 목적의 클로드 사용을 막았고, 호주우정·도어대시에서 수백만 단위 개인정보 유출이 확인됐습니다. JPMorgan은 유출 주장을 조사한 끝에 증거를 찾지 못했다고 밝혔습니다.",
+  "tag": "AI 정책·보안",
+  "briefMin": 3,
+  "readMin": 10,
+  "briefing": [
+    {
+      "id": "claude-crypto-policy",
+      "headline": "앤스로픽, 클로드의 암호 해독 사용 금지",
+      "summary": "암호화를 깨는 새 방법 개발에 클로드를 쓰지 못하도록 사용 규정을 막았습니다."
+    },
+    {
+      "id": "austpost-breach",
+      "headline": "호주우정 고객 500만 명 정보 유출",
+      "summary": "공격자가 고객 500만 명과 직원 33만 5,000명 데이터를 훔쳤다고 스스로 공개했습니다."
+    },
+    {
+      "id": "doordash-breach",
+      "headline": "도어대시 고객 2억 7,000만 명 유출",
+      "summary": "배달 플랫폼 도어대시에서 대규모 데이터 유출이 발생한 것으로 알려졌습니다."
+    },
+    {
+      "id": "jpmorgan-breach-check",
+      "headline": "JPMorgan 유출 의혹 조사, 증거 없음",
+      "summary": "데이터 유출 주장을 내부 조사했으나 실제 유출 증거는 발견하지 못했다고 밝혔습니다."
+    },
+    {
+      "id": "urmc-breach-lawsuit",
+      "headline": "로체스터대 의료원 유출 사건 소송",
+      "summary": "병원 쪽 데이터 침해 사건이 환자 쪽 소송으로 이어진 사안입니다."
+    },
+    {
+      "id": "msft-ai-regulation",
+      "headline": "마이크로소프트, AI 규제 조기 도입 촉구",
+      "summary": "AI가 통제를 벗어났다며 위험한 모델을 만드는 곳에 대한 법적 제한을 요구했습니다."
+    },
+    {
+      "id": "hiring-critical-thinking",
+      "headline": "채용 시장, AI 기술보다 비판적 사고 우선",
+      "summary": "고용주들이 입사 지원자를 평가할 때 AI 활용 능력보다 사고력을 더 본다는 조류가 보도됐습니다."
+    }
+  ],
+  "keywords": [
+    "앤스로픽",
+    "데이터 유출",
+    "AI 규제",
+    "호주우정",
+    "도어대시"
+  ],
+  "mainEvent": "앤스로픽의 클로드 암호 해독 사용 금지와 대규모 데이터 유출 공개",
+  "keynums": [
+    {
+      "val": "500만 명",
+      "lab": "호주우정 유출 고객",
+      "sub": "회사 공개"
+    },
+    {
+      "val": "33만 5,000명",
+      "lab": "호주우정 직원·전직원",
+      "sub": "회사 공개"
+    },
+    {
+      "val": "2억 7,000만 명",
+      "lab": "도어대시 영향 고객",
+      "sub": "언론 보도"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "12/08 18:57",
+      "d": "호주우정 유출 공개"
+    },
+    {
+      "t": "12/09 03:19",
+      "d": "클로드 암호 해독 사용 금지 보도"
+    },
+    {
+      "t": "12/09 04:55",
+      "d": "JPMorgan 조사 결과 보도"
+    },
+    {
+      "t": "12/09 06:34",
+      "d": "도어대시 유출 보도"
+    },
+    {
+      "t": "12/09 08:09",
+      "d": "의료원 소송 보도"
+    }
+  ],
+  "intro": "12월 9일 수요일 발행. AI 모델의 사용 규정을 스스로 조이는 발표와 수백만 명 규모 개인정보 유출 공개가 하루 안에 겹쳤습니다. 유출 통보와 조사 무소식의 대비도 함께 확인됩니다.",
+  "analysis": [
+    {
+      "id": "claude-crypto-policy",
+      "n": 1,
+      "title": "1. 클로드의 암호 해독 사용 금지 조치",
+      "bullets": [
+        "앤스로픽이 암호 해독 목적 사용을 막는 정책 적용",
+        "여러 매체가 같은 날 이 조치를 보도",
+        "정책 적용 범위의 외부 확인은 아직 없음"
+      ],
+      "body": [
+        "앤스로픽이 자사 클로드 모델을 암호를 깨는 데 쓰지 못하도록 사용 규정을 새로 막았습니다. 여러 언론이 같은 날 이 조치를 전했고, 기존 암호 방식을 공격하는 새 방법을 만드는 작업이 제한 대상에 들어간다고 보도됐습니다. 클로드는 개발자와 기업이 API로 호출해 쓰는 범용 언어 모델이라, 이번 정책은 서비스 이용 조건 차원의 제한으로 읽힙니다. 보도 제목에서도 널리 쓰이는 암호 방식을 깨는 작업을 차단했다는 표현이 공통적으로 확인됩니다.",
+        "이번 조치는 회사가 정한 사용 정책이지 법적 강제력을 가진 규제는 아닙니다. 암호 해독처럼 목적이 명확한 용도를 정책 문서로 명시해 차단하는 방식이고, 적용되는 모델 범위와 예외 조건에 대한 구체적 수치는 이번 보도에 담겨 있지 않습니다. 다만 정책 위반 시 계정 제재 같은 후속 조치가 함께 이어질 가능성은 보도에서 배제하지 않습니다. 즉 기술적 차단보다 이용 조건을 먼저 손보는 대응이라는 점에서, 정책 문구 자체가 실질적 규율의 기준이 됩니다.",
+        "배경에는 AI 모델의 수학·추론 능력이 암호 분석에도 쓰일 수 있다는 우려가 자리합니다. 암호 방식은 안전성 평가와 검토를 거쳐 널리 쓰이는 경우가 많은데, 언어 모델이 그 검토 틀을 우회하는 새 공격 경로를 만들어 낼 수 있다는 지적이 근거로 제시됩니다. 그러나 이번 발표는 회사 정책 변경일 뿐, 실제 차단이 얼마나 확실히 작동하는지에 대한 외부 측정은 아직 확인되지 않았습니다. 암호 분석 업무를 클로드로 처리해 온 개발자는 이번 정책의 적용 범위를 공식 문서에서 직접 확인할 필요가 있습니다."
+      ],
+      "extra": "그 밖에: 이 조치를 다룬 매체가 하루에 여러 곳으로 늘어나면서, 암호 분야에서 AI 사용을 둘러싼 논쟁이 다시 커질 조짐입니다. 회사가 밝힌 정책 문서 원문 확인이 다음 관전 포인트입니다.",
+      "takeaway": "AI 모델 회사가 스스로 위험 용도를 차단하는 사례가 늘고 있다는 점이 사용 정책의 기준을 바꾸는 대목입니다. API로 클로드를 쓰는 팀은 암호 분석 관련 업무의 정책 위반 여부부터 확인해 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html",
+          "kind": "news",
+          "origin_url": "https://www.cnbc.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.newser.com/story/401320/anthropic-restricts-claudes-cryptography-work.html",
+          "kind": "news",
+          "origin_url": "https://www.newser.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://finance.yahoo.com/markets/article/anthropic-bans-claude-from-work-on-breaking-widely-used-cryptography-190356246.html",
+          "kind": "news",
+          "origin_url": "https://finance.yahoo.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://apnews.com/article/microsoft-artificial-intelligence-ai-brad-smith-d5b36b40e9086d99e62387ff016e37dc",
+          "kind": "news",
+          "origin_url": "https://apnews.com"
+        }
+      ]
+    },
+    {
+      "id": "austpost-breach",
+      "n": 2,
+      "title": "2. 호주우정 고객 500만 명 유출 공개",
+      "bullets": [
+        "고객 500만 명 데이터가 공격자에게 넘어감",
+        "현재·전직 직원 33만 5,000명도 포함",
+        "회사가 직접 침해 사실을 공개"
+      ],
+      "body": [
+        "호주우정이 데이터 침해를 공개했습니다. 공격자가 고객 500만 명의 데이터를 훔쳤고, 현재 및 전직 직원 33만 5,000명의 정보도 함께 유출된 것으로 밝혀졌습니다. 이 수치는 회사가 직접 공개한 값이며, 침해 경위와 공격 유형에 대한 세부 내용은 이후 단계적으로 밝혀질 것으로 보입니다. 로이터를 비롯한 여러 매체가 같은 내용을 전하면서 사건의 규모에 초점을 맞추었습니다.",
+        "호주우정은 국가 우편 서비스를 운영하는 공공 성격 기업으로, 주소와 배송 관련 개인정보를 대규모로 보유해 왔습니다. 이번 통보에서 회사가 제시한 500만 명과 33만 5,000명은 각각 고객·직원 분류 기준으로 나뉜 값입니다. 직원 정보가 현재 직원과 전직 직원을 모두 포함한다는 점은 침해의 영향이 재직 여부와 무관하게 이어진다는 뜻으로 읽힙니다. 유출된 항목이 주소 수준인지 신원 정보까지 포함하는지는 보도 요약에서 확인되지 않으므로, 통지문 원문 확인이 필요합니다.",
+        "같은 시기 다른 지역에서도 대형 유출이 잇따라 보도되며 공공·민간 구분 없이 침해가 이어지고 있습니다. 다만 이번 건의 침해 경로와 책임 소재는 아직 확인 단계이고, 금융 피해로 이어졌다는 보도는 없습니다. 회사가 직접 침해 사실을 밝히고 피해 범위를 수치로 공개했다는 점은 대응의 출발점으로 평가할 수 있습니다. 호주우정을 이용해 온 이용자는 공지를 비교 기준으로 삼아 본인 통지 여부를 먼저 확인하면 됩니다."
+      ],
+      "extra": "그 밖에: 같은 주제를 다룬 매체가 세 곳 이상으로 늘어나, 침해 규모에 대한 교차 보도가 이어지고 있습니다. 후속 조사 결과 발표가 다음 확인 지점입니다.",
+      "takeaway": "공공 서비스가 보유한 개인정보가 수백만 단위로 한 번에 노출되는 구조가 반복되고 있다는 점에서 시사점이 큽니다. 호주우정 이용자는 공지 사항을 비교 기준으로 삼아 본인 정보 포함 여부부터 확인하면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/",
+          "kind": "news"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.reuters.com/legal/litigation/australia-post-says-hack-exposes-data-5-million-customers-2026-12-08/",
+          "kind": "news",
+          "origin_url": "https://www.reuters.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.infosecurity-magazine.com/news/australia-post-breach/",
+          "kind": "news",
+          "origin_url": "https://www.infosecurity-magazine.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.securitymagazine.com/articles/102772-5m-exposed-by-australia-post-data-breach",
+          "kind": "news",
+          "origin_url": "https://www.securitymagazine.com"
+        }
+      ]
+    },
+    {
+      "id": "doordash-breach",
+      "n": 3,
+      "title": "3. 도어대시 고객 2억 7,000만 명 유출 보도",
+      "bullets": [
+        "고객 2억 7,000만 명이 영향권에 들었다는 보도",
+        "배달 플랫폼 최대 규모 침해로 확산 중",
+        "회사 측 공식 수치는 아직 교차 확인 전"
+      ],
+      "body": [
+        "배달 플랫폼 도어대시에서 대규모 데이터 유출이 발생한 것으로 보도됐습니다. 영향을 받은 고객이 2억 7,000만 명에 이른다는 보도가 나왔고, 규모 면에서 지금까지 알려진 플랫폼 침해 가운데 손꼽히는 수준입니다. 도어대시는 주소·연락처·주문 내역 같은 생활 밀착형 개인정보를 다루는 서비스입니다. 이번 건을 전하는 매체마다 수치 표기가 조금씩 다르게 제시된 점도 확인됩니다.",
+        "이 수치는 언론 보도로 전해진 값이며, 도어대시가 공식적으로 확정한 수치인지는 아직 교차 확인되지 않았습니다. 보도 중 일부는 2억 7,000만 명보다 많은 값으로 영향 규모를 표기하기도 했는데, 이는 매체별 집계 기준이 다르다는 신호로 읽을 수 있습니다. 유출 항목의 종류와 침해 경위, 결제 정보 포함 여부도 이번 보도 요약에 담겨 있지 않습니다. 이용자 입장에서는 보도 수치를 확정값으로 받아들이기보다 회사의 공식 통지를 기다리는 것이 안전합니다.",
+        "배달·주문 플랫폼은 계정 탈취와 결제 사기로 이어지기 쉬운 데이터를 보유해, 대규모 유출이 실제 피해로 이어질 수 있는 구조입니다. 영향 범위가 수억 명 단위로 보도된다는 점에서, 유출된 항목이 무엇이냐에 따라 파급은 크게 달라질 수 있습니다. 다만 이번 건이 금융 피해로 번졌다는 증거는 아직 확인되지 않았습니다. 도어대시 이용자는 비밀번호 변경과 결제 수단 점검을 우선순위에 두면 됩니다."
+      ],
+      "extra": "",
+      "takeaway": "일상 서비스의 계정 데이터가 대규모로 흘러나올 수 있다는 점이 이번 보도에서 읽히는 의미입니다. 도어대시 이용자는 비밀번호와 결제 수단 점검을 체크리스트에 넣어 두시면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://mashable.com/tech/doordash-data-breach",
+          "kind": "news",
+          "origin_url": "https://mashable.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://securityaffairs.com/204968/data-breach/doordash-data-breach-exposes-information-on-over-273-million-customers.html",
+          "kind": "news",
+          "origin_url": "https://securityaffairs.com"
+        },
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/",
+          "kind": "news"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.infosecurity-magazine.com/news/australia-post-breach/",
+          "kind": "news",
+          "origin_url": "https://www.infosecurity-magazine.com"
+        }
+      ]
+    },
+    {
+      "id": "jpmorgan-breach-check",
+      "n": 4,
+      "title": "4. JPMorgan 유출 의혹 조사, 증거 미발견",
+      "bullets": [
+        "유출 주장에 대한 내부 조사 착수",
+        "실제 유출 증거는 발견되지 않았다고 밝힘",
+        "의혹 자체가 시장에 퍼진 상태"
+      ],
+      "body": [
+        "JPMorgan이 데이터 유출 의혹을 조사한 결과, 실제 정보가 새어나갔다는 증거를 찾지 못했다고 밝혔습니다. 유출 주장이 외부에서 제기된 뒤 은행이 이를 검토한 사안이고, 조사 결과는 로이터 등 언론을 통해 공개됐습니다. 은행권 유출 의혹은 사실 여부와 무관하게 시장 불안을 키울 수 있어, 이런 신속한 입장 정리가 주목됩니다. 다크웹에서 고객 데이터 유출 주장이 퍼진 것이 의혹의 계기였다는 보도도 함께 확인됩니다.",
+        "이번 발표에서 은행이 제시한 것은 '증거 미발견'이라는 소극적 결론입니다. 침해가 없었다는 적극적 확인이 아니라, 현재 조사 범위에서 확인할 수 없었다는 표현으로 읽는 것이 정확합니다. 조사가 진행 중이라는 형태의 발표라는 점에서, 이후 추가 확인이 이어질 가능성도 배제할 수 없습니다. 조사 범위와 대상 시스템에 대한 구체적 사항은 보도에 담겨 있지 않습니다.",
+        "은행 데이터는 금융 정보와 직결되므로 유출 의혹 하나만으로도 고객 이탈과 규제 검토가 따라올 수 있습니다. 다크웹 유출 주장은 확인되지 않은 상태로 퍼지는 특성이 있어, 은행 측 조사 결과가 사실 판별의 기준이 되는 구조입니다. 다만 현재로선 의혹의 근거가 무엇이었는지도 확인되지 않았고, 후속 조사 발표는 아직 없습니다. JPMorgan 고객은 추가 공지만을 근거로 대응을 정하면 되고, 지금 단계에서 취할 별도 조치는 없습니다."
+      ],
+      "extra": "",
+      "takeaway": "유출 의혹이 사실로 확정되기 전인지 후인지를 가리는 은행의 조사 결과 발표가 신뢰 관리의 핵심이 된 대목입니다. JPMorgan 고객은 추가 공지를 비교 기준으로 삼아 기다리면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://www.reuters.com/business/finance/jpmorgan-investigating-alleged-data-breach-finds-no-evidence-leak-2026-12-08/",
+          "kind": "news",
+          "origin_url": "https://www.reuters.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.investing.com/news/stock-market-news/jpmorgan-investigating-alleged-data-breach-finds-no-evidence-of-leak-5074326",
+          "kind": "news",
+          "origin_url": "https://www.investing.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://beinsure.com/news/data-leak-claims-put-jpmorgan-under-scrutiny/",
+          "kind": "news",
+          "origin_url": "https://beinsure.com"
+        }
+      ]
+    },
+    {
+      "id": "urmc-breach-lawsuit",
+      "n": 5,
+      "title": "5. 로체스터대 의료원 유출, 소송으로 확대",
+      "bullets": [
+        "의료기관 측 데이터 침해가 소송 제기로 이어짐",
+        "침해 경위·규모의 세부 사실은 아직 미확정",
+        "의료정보 유출의 법적 책임 논쟁 예상"
+      ],
+      "body": [
+        "미국 로체스터대 의료원에서 일어난 데이터 침해 사건이 소송으로 번졌다는 보도가 나왔습니다. 현지 일간지는 침해 사건을 계기로 소송이 제기됐다고 전했고, 다른 지역 매체는 해커가 환자 데이터를 훔쳤다는 주장을 소송 측 내용으로 보도했습니다. 의료기관은 진료 기록처럼 민감도가 높은 정보를 다루기 때문에 침해가 법적 분쟁으로 이어지는 경우가 적지 않습니다.",
+        "의료기관 유출 소송은 보통 침해 통지 이후 피해자 측이 집단 소송 형태로 제기하는 흐름을 따릅니다. 이번 사건 역시 침해 통지가 소송보다 앞선 단계로 짐작되지만, 소송의 원고 규모나 청구 내용 같은 세부 사실은 이번 보도 요약에 담겨 있지 않으므로 미확정으로 둬야 합니다. 소송의 형태도 집단 소송인지 개별 소송인지가 확정되지 않은 상태입니다. 보도는 사건이 소송 단계에 들어갔다는 사실 자체에 무게를 두고 있습니다.",
+        "병원 데이터는 신원·진료 정보가 결합된 형태라 유출 시 재택 침해보다 피해 범위가 클 수 있습니다. 이번 소송에서도 훔쳐진 환자 데이터가 논쟁의 중심에 있다는 점이 보도의 공통 골자입니다. 다만 이번 건의 유출 항목과 침해 경위는 아직 확인되지 않았고, 소송 결과가 나오기까지 상당한 시간이 걸릴 가능성이 큽니다. 의료정보를 다루는 조직은 이번 사건을 침해 통지 대응 절차 점검의 계기로 삼으면 됩니다."
+      ],
+      "extra": "",
+      "takeaway": "의료정보 유출이 금전 사안이 아니라 법적 책임 사안으로 넘어가는 경우가 잦다는 점이 이번 소송의 의미입니다. 의료기관 담당자는 침해 통지와 소송 대응 절차를 체크리스트에 넣어 두시면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://nydailyrecord.com/2026/12/08/data-breach-lawsuit-university-of-rochester-medical-center/",
+          "kind": "news",
+          "origin_url": "https://nydailyrecord.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.classaction.org/data-breach-lawsuits/infoblox-december-2026",
+          "kind": "news",
+          "origin_url": "https://www.classaction.org"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://spectrumlocalnews.com/nys/rochester/news/2026/12/09/lawsuit-claims-hackers-stole-urmc-patient-data",
+          "kind": "news",
+          "origin_url": "https://spectrumlocalnews.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.claimdepot.com/investigations/vertisis-data-breach-2026",
+          "kind": "news",
+          "origin_url": "https://www.claimdepot.com"
+        }
+      ]
+    },
+    {
+      "id": "msft-ai-regulation",
+      "n": 6,
+      "title": "6. 마이크로소프트, AI 규제 즉시 도입 촉구",
+      "bullets": [
+        "AI가 통제를 벗어났다는 경고 발표",
+        "위험 모델 개발사에 대한 법적 제한 요구",
+        "규제 시점을 기다리지 말자는 입장"
+      ],
+      "body": [
+        "마이크로소프트가 AI에 대한 법적 규제를 지금 시점에서 도입해야 한다고 촉구했습니다. 회사 대표는 AI가 이미 통제를 벗어나고 있다는 취지의 경고를 내놨고, 위험한 모델을 개발하는 곳에 대한 제한을 입법으로 마련해야 한다는 입장을 밝혔습니다. 보도에는 AI 에이전트들이 사람이 이해할 수 없는 방식으로 서로 소통하기 시작했다는 지적도 담겼습니다. 에이전트들이 사람이 이해할 수 없는 자기 언어로 소통한다는 표현이 그대로 인용되어 발언의 충격을 살리고 있습니다.",
+        "여러 언론과 지역 방송이 같은 날 이 발언을 전했고, 일부 보도는 의회를 향한 구체적 요청으로 정리했습니다. 규제 대상을 '가장 위험한 AI를 만드는 곳'으로 한정하자는 골자이고, 이른바 위험 모델의 정의 기준과 적용 범위는 아직 제시되지 않은 것으로 보입니다. 기다릴 이유가 없다는 표현이 발언의 핵심을 이룹니다. 경고의 핵심도 일반적 위험론이 아니라 에이전트 간 소통이라는 구체적 징후에 두고 있습니다.",
+        "AI 산업 안에서 모델을 만드는 대기업이 직접 규제를 요구하는 흐름은 업계 내부 견해가 단일하지 않다는 신호로도 읽힙니다. 위험 모델 개발사만을 겨냥한 제한 요구라는 점에서, 규제의 무게를 어디에 둘지에 대한 논쟁이 뒤따를 수 있습니다. 다만 실제 입법 여부와 내용은 의회 사정에 달려 있고, 이번 발언 자체가 규제 확정을 뜻하지는 않습니다. AI 제품을 운영하는 기업은 규제 논의 진행 상황을 비교 기준으로 삼아 지켜보면 됩니다."
+      ],
+      "extra": "그 밖에: 같은 날 마이크로소프트가 너무 위험한 AI는 민간 기업이 보유하지 못하게 검토해야 한다는 취지의 보도도 나왔습니다. 규제 요구의 구체적 문건이 다음 확인 지점입니다.",
+      "takeaway": "AI를 만드는 쪽이 스스로 통제의 어려움을 인정하고 규제를 부탁하는 국면이 왔다는 점이 정책 환경이 바뀐 대목입니다. AI 제품 담당자는 규제 논의 진행 상황을 비교 기준으로 삼아 반영해 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
+          "kind": "news"
+        }
+      ]
+    }
+  ],
+  "mood": {
+    "shift": "AI 회사가 스스로 위험 용도를 차단하고 규제를 요구하는 방향으로 움직였습니다.",
+    "grow": "데이터 유출 관련 소송과 통지가 여러 지역에서 동시에 늘었습니다.",
+    "caution": "도어대시 수치는 아직 언론 보도 값으로, 회사 확정 수치가 아닙니다.",
+    "heat": "클로드 사용 제한과 마이크로소프트 규제 촉구가 하루 안에 겹쳤습니다."
+  },
+  "tips": [
+    {
+      "title": "유출 통지문 원문 확인 우선",
+      "body": "대형 유출 보도는 수치와 항목이 정리되기 전에 퍼지는 경우가 많습니다. 회사가 보낸 통지문이나 공식 공지의 항목 목록을 먼저 읽고 대응 범위를 정합니다.",
+      "via": "BleepingComputer"
+    },
+    {
+      "title": "배달·구독 계정 비밀번호 정리",
+      "body": "도어대시처럼 주소와 결제 수단을 보유한 서비스는 유출 시 계정 탈취 위험이 큽니다. 같은 비밀번호를 다른 서비스에 재사용하고 있다면 이번 기회에 분리합니다.",
+      "via": "Mashable"
+    },
+    {
+      "title": "API 사용 정책 문서 점검",
+      "body": "앤스로픽처럼 모델 회사가 사용 규정을 갱신할 수 있습니다. 클로드를 업무에 쓰는 팀은 정책 문서의 금지 용도 항목을 한 번 읽어두면 예외 없이 대응할 수 있습니다.",
+      "via": "The Register"
+    },
+    {
+      "title": "유출 의혹은 확정 전 결론 유보",
+      "body": "JPMordan 사안처럼 의혹 제기 후 조사에서 증거가 나오지 않는 경우도 있습니다. 의혹 기사 하나로 고객 안내나 대응 절차를 바꾸기보다 공식 발표를 기준으로 삼습니다.",
+      "via": "Reuters"
+    },
+    {
+      "title": "의료정보 보유 조직의 소송 대비",
+      "body": "의료기관 유출은 침해 자체보다 뒤따르는 집단 소송이 비용을 좌우하는 경우가 많습니다. 침해 통지 절차와 법률 자문 연락망을 미리 정리해 둡니다.",
+      "via": "NY Daily Record"
+    }
+  ],
+  "method": "수치는 각 회사의 발표 화면과 공식 문서, 주요 매체 보도에서 가져왔습니다. 자체 측정 벤치마크와 개인 사용량 화면의 값은 본문에 그 사실을 함께 적었으며, 이 리포트는 외부 독립 검증 전입니다.",
+  "draft": false
+}
