@@ -1,16 +1,16 @@
 {
   "date": "2026-12-08",
-  "title": "12월 8일 화요일 AI·보안 데일리: DoorDash 유출 2억 7,300만 명, AI가 찾은 암호 취약점",
-  "heroline": "배달 주소 대량 유출과 AI 발견 암호약점, 캘리포니아 AI 규제 법안이 하루를 지배",
-  "dek": "DoorDash 유출 사태에 검증기 프롬프트 악성화 공격 가담, Legacy Professionals 합의 330만 달러, OpenAI·Anthropic의 타원곡선 취약점 확인이 이어진 날입니다.",
+  "title": "12월 8일 화요일 AI·보안 데일리: DoorDash 유출 관련 이메일 주소 약 2억 7,390만 개, HIBP 집계",
+  "heroline": "DoorDash 개인정보 사고와 AI 발견 암호약점, 캘리포니아 AI 규제 법안",
+  "dek": "DoorDash는 연락처 정보에 대한 무단 접근을 공식 확인했습니다. Legacy Professionals의 330만 달러 합의안과 OpenAI·Anthropic의 타원곡선 암호 취약점 관련 소식도 이어졌습니다.",
   "tag": "AI 뉴스",
   "briefMin": 3,
   "readMin": 10,
   "briefing": [
     {
       "id": "doordash-breach",
-      "headline": "DoorDash 유출, 2억 7,300만 명 주소·전화 노출 의심 사건",
-      "summary": "배달 플랫폼 DoorDash에서 고객 주소·전화번호·이메일이 노출된 사건이 알려졌습니다."
+      "headline": "DoorDash 유출 관련 이메일 주소 약 2억 7,390만 개, HIBP 집계",
+      "summary": "DoorDash는 연락처 정보에 대한 무단 접근을 확인했으며, HIBP에 제공된 유출 주장 자료에서 고유 이메일 주소 약 2억 7,390만 개가 집계됐습니다. 확정 피해 인원은 공개되지 않았습니다."
     },
     {
       "id": "openai-anthropic-crypto",
@@ -24,8 +24,8 @@
     },
     {
       "id": "legacy-settlement",
-      "headline": "Legacy Professionals 유출 집단소송, 330만 달러 합의",
-      "summary": "데이터 유출 집단소송이 330만 달러 규모 합의로 정리됩니다."
+      "headline": "Legacy Professionals 유출 집단소송, 330만 달러 합의안",
+      "summary": "데이터 유출 집단소송에 대해 법원 최종 승인 전인 330만 달러 규모 합의안이 안내됐습니다."
     },
     {
       "id": "cisa-azure-apim",
@@ -55,22 +55,22 @@
     "데이터 유출",
     "에이전트 상호운용"
   ],
-  "mainEvent": "DoorDash 2억 7,300만 명 개인정보 유출 사태",
+  "mainEvent": "DoorDash 유출 관련 이메일 주소 약 2억 7,390만 개, HIBP 집계",
   "keynums": [
     {
-      "val": "2억 7,300만",
-      "lab": "유출 영향 사용자",
-      "sub": "DoorDash 유출 보도 기준"
+      "val": "약 2억 7,390만 개",
+      "lab": "고유 이메일 주소",
+      "sub": "HIBP 집계 · 유출 주장 자료"
     },
     {
       "val": "330만 달러",
-      "lab": "집단소송 합의금",
-      "sub": "Legacy Professionals 사건"
+      "lab": "집단소송 합의안 기금",
+      "sub": "Legacy Professionals · 최종 승인 전"
     },
     {
-      "val": "273000000 명",
-      "lab": "DoorDash 유출, 2억 7,300만 명 주소 노출 의심 사건",
-      "sub": "techcrunch.com"
+      "val": "최대 5,000달러",
+      "lab": "증빙된 미보상 실비 상한",
+      "sub": "Legacy Professionals · 합의 승인 및 유효 신청 조건"
     }
   ],
   "timeline": [
@@ -95,49 +95,43 @@
       "d": "캘리포니아 AI 가드레일 법안 보도"
     }
   ],
-  "intro": "12월 8일 화요일 발행. DoorDash 대량 유출과 AI가 발견한 암호 취약점, 캘리포니아 AI 규제 법안이 오늘 호의 큰 축입니다.",
+  "intro": "12월 8일 화요일 발행. DoorDash 개인정보 사고와 AI가 발견한 암호 취약점, 캘리포니아 AI 규제 법안이 오늘 호의 큰 축입니다. 12월 9일 정정: DoorDash 관련 수치의 단위는 피해 인원이나 배달 주소가 아닌 고유 이메일 주소입니다. 공식 공지에서 확인되지 않은 구체적인 사고 경로 설명도 삭제했습니다.",
   "analysis": [
     {
       "id": "doordash-breach",
       "n": 1,
-      "title": "1. DoorDash 유출, 2억 7,300만 명 주소 노출 의심 사건",
+      "title": "1. DoorDash 유출 관련 이메일 주소 약 2억 7,390만 개, HIBP 집계",
       "bullets": [
-        "배달 주소·전화번호·이메일 등 고객 정보가 대량으로 노출됐다는 보도입니다.",
-        "유출 규모는 2억 7,300만 명을 넘는 것으로 알려졌습니다.",
-        "교차 보도가 여러 매체에서 이어지고 있습니다."
+        "DoorDash는 11월 이용자 정보에 대한 무단 접근을 발견했다고 밝혔습니다.",
+        "HIBP에 제공된 유출 주장 자료에서 고유 이메일 주소 약 2억 7,390만 개가 집계됐습니다.",
+        "이메일 주소 수는 DoorDash가 확정한 피해 인원이나 배달 주소 노출 건수가 아닙니다."
       ],
       "body": [
-        "배달 플랫폼 DoorDash에서 고객의 배달 주소와 전화번호, 이메일 계정이 노출된 사건이 알려졌습니다. 미국 매체들이 이틀 연속 보도하며 사건의 규모를 전하고 있고, 문제의 유출 경로는 아직 발표 단계의 정보로만 확인됩니다. 악성화된 검증기 프롬프트가 AI 처리 흐름에 섞여 들어갔다는 관측이 일부 보도에서 언급되지만, 확정된 결론은 아닙니다. 노출 항목이 주소·연락처 중심이라는 점에서 금융 정보 직접 노출과는 결이 다른 사건으로 읽히는 대목입니다.",
-        "유출 규모로 보도된 숫자는 2억 7,300만 명을 넘는다는 것이며, 이는 TechCrunch 보도를 출발점으로 여러 지역 매체가 같은 사실을 전했습니다. 다만 이 수치는 각 매체가 받아 쓴 보도 값이고, DoorDash가 공식적으로 확정한 최종 집계인지는 아직 미확정입니다. 개인정보 유출 통지와 기업 공식 발표가 나오기 전이라 항목별 상세 내역도 계속 정리 중입니다. 관련 매체들은 고객 통지 절차와 원인 조사가 진행 중이라고 전하고 있습니다.",
-        "개인정보 유출 사고는 통지·조사·합의 단계로 이어지는 게 일반적인 흐름인데, 이번 사건은 규모가 커서 그 각 단계가 길어질 수 있습니다. 다만 보도 값이 아직 기업 확정 수치로 교체되지 않은 만큼, 최종 피해 범위는 공식 발표를 기다려야 판단할 수 있습니다. DoorDash와 비슷한 플랫폼을 쓰는 쪽에서도 주소·전화 정보 노출의 실제 영향을 함께 살펴볼 시점입니다."
+        "DoorDash는 11월 이용자 정보에 대한 무단 접근을 발견했다고 공식 공지했습니다. 영향을 받은 정보는 사람마다 달랐고, 대부분은 이름, 이메일 주소, 전화번호와 배달 주소 또는 물품을 전달받는 장소 등 연락처 정보였습니다. 일부 배달원과 관련해서는 배달 건수 등의 정보도 접근 대상이었을 가능성이 있다고 밝혔습니다. 회사는 전체 은행 계좌 정보, 결제 카드 정보, 비밀번호는 접근되지 않았다고 설명했습니다. 무단 접근을 차단하고 영향을 받은 시스템을 수정했으며, 관련 조사를 진행하고 필요한 이용자 통지를 직접 했다고 전했습니다. 구체적인 사고 경로는 이 공식 공지만으로 단정할 수 없습니다.",
+        "유출 조회 서비스 Have I Been Pwned(HIBP)는 12월 7일 이번 사고와 관련해 유출된 것으로 주장된 자료에 포함된 고유 이메일 주소 약 2억 7,390만 개를 등록했습니다. HIBP의 집계는 유출 주장 자료에 등장한 이메일 주소 수입니다. 한 사람이 이메일 주소를 여러 개 사용할 수 있고, 이메일 주소 수만으로 다른 항목이 함께 노출된 규모를 알 수 없기 때문에 이 숫자를 피해 인원이나 배달 주소의 개수로 바꾸어 해석할 근거는 없습니다. DoorDash 공식 안내는 피해 규모의 총수를 밝히지 않았습니다. 따라서 유출 자료와 회사 공지에 확인된 사실의 범위를 분리해 읽는 것이 중요합니다.",
+        "연락처 정보는 이용자가 받는 피싱 전화나 문자에 사용될 위험도 있습니다. 다만 DoorDash는 정보가 개인에게 피해를 주는 데 쓰였다는 증거는 아직 없다고 밝혔습니다. 회사는 의심스러운 연락이 올 경우 링크를 누르거나 비밀번호와 인증 코드를 넘기지 말고, 필요하면 공식 앱에서 직접 확인하라고 안내합니다. 이메일 주소 집계 규모가 크다는 사실과 실제 개인별 노출 항목을 혼동하지 않는 것이 대응의 출발점입니다."
       ],
       "extra": "그 밖에: 같은 날 Instinct와 DoorDash가 에이전트 기반 배달 자동화 제휴를 발표했다는 보도가 나왔습니다. 유출 사고와 별개의 사업 소식이지만, 같은 회사의 이름이 하루 안에 사고와 제휴 양쪽에 오른 점은 주목할 만합니다.",
-      "takeaway": "주소·연락처 중심의 대규모 노출이라는 점이 통지 대응의 우선순위를 정하는 기준이 됩니다. 개인정보 보호 담당자는 이용자 통지 문구와 노출 항목 목록을 먼저 정리해 두면 됩니다.",
+      "takeaway": "자료에 포함된 이메일 주소의 집계와 회사가 확인한 피해 범위를 구분하는 것이 중요합니다. 의심스러운 연락을 받으면 메시지 속 링크 대신 공식 앱을 열어 확인하는 편이 안전합니다.",
       "tags": [],
       "sources": [
+        {
+          "handle": "DoorDash 공식 공지",
+          "url": "https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident",
+          "kind": "doc",
+          "origin_url": "https://help.doordash.com"
+        },
+        {
+          "handle": "Have I Been Pwned",
+          "url": "https://haveibeenpwned.com/Breach/DoorDash2026",
+          "kind": "doc",
+          "origin_url": "https://haveibeenpwned.com"
+        },
         {
           "handle": "Google News Security",
           "url": "https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/",
           "kind": "news",
           "origin_url": "https://techcrunch.com"
-        },
-        {
-          "handle": "Google News Security",
-          "url": "https://www.nhregister.com/news/article/doordash-data-breach-email-address-ct-22568375.php",
-          "kind": "news",
-          "origin_url": "https://www.nhregister.com"
-        },
-        {
-          "handle": "Google News Security",
-          "url": "https://beinsure.com/news/doordash-data-breach-leaked-274mn-email-addresses-in-ai-cyberattack/",
-          "kind": "news",
-          "origin_url": "https://beinsure.com"
-        },
-        {
-          "handle": "Google News Security",
-          "url": "https://programbusiness.com/news/doordash-discloses-ai-enabled-data-breach/",
-          "kind": "news",
-          "origin_url": "https://programbusiness.com"
         }
       ],
       "images": [
@@ -247,21 +241,26 @@
     {
       "id": "legacy-settlement",
       "n": 4,
-      "title": "4. Legacy Professionals 데이터 유출 집단소송 330만 달러 합의",
+      "title": "4. Legacy Professionals 데이터 유출 집단소송 330만 달러 합의안",
       "bullets": [
-        "Legacy Professionals 데이터 유출 집단소송이 330만 달러 규모로 합의됐습니다.",
+        "Legacy Professionals 데이터 유출 집단소송의 합의안 기금은 330만 달러입니다.",
         "데이터 유출 사고의 후속 법적 책임 정리 사례로 주목됩니다.",
         "같은 날 뉴욕 로펌에도 유출 관련 집단소송이 동시에 제기됐습니다."
       ],
       "body": [
-        "Legacy Professionals의 데이터 유출 사고를 둘러싼 집단소송이 330만 달러 규모의 합의로 정리된다는 안내가 나왔습니다. 유출 사고 후 소송으로 이어지고 합의로 마무리되는 전형적인 흐름의 사례로, 피해자 배상 절차가 곧 진행될 예정입니다. 합의 금액의 구성이 배상 지급과 조사·행정 비용 중 어느 쪽에 얼마나 배분되는지는 안내 문서에서 확인할 수 있습니다. 같은 날 뉴욕의 한 로펌에는 유출 사고 관련 집단소송이 동시에 제기됐다는 보도도 나왔습니다.",
-        "데이터 유출 집단소송은 피해 규모와 합의 금액의 관계가 사건마다 다르게 성립합니다. 이번 합의액 330만 달러는 최종 확정 전 안내 단계의 금액이고, 법원 승인 절차를 거쳐야 확정됩니다. 신청 기한과 지급 조건 같은 세부 사항은 합의 안내 문서를 따라야 하며, 배상 대상자는 별도 확인 절차를 거칩니다. 로펌·회계법인 같은 전문 서비스 업종에서 유출 사고가 잇따르는 만큼 이런 합의 사례가 계속 축적되고 있습니다.",
+        "Legacy Professionals의 데이터 유출 사고를 둘러싼 집단소송에서 330만 달러 규모 합의안이 마련됐다는 안내가 나왔습니다. 합의안은 법원의 최종 승인 전이며, 승인 및 후속 절차를 거쳐야 실제 배상이 이루어집니다. 합의안 기금은 피해자 배상뿐 아니라 통지·청구 관리와 법원 승인 비용 등에도 사용될 예정입니다. 같은 날 뉴욕의 한 로펌에도 유출 관련 집단소송이 제기됐다는 별도 보도가 나왔습니다.",
+        "법원이 승인한 합의 안내 사이트에 따르면 합의안의 기금은 330만 달러입니다. 유효한 신청서를 기한 내 제출한 합의 대상자는 사고와 관련해 증빙된 미보상 실비에 대해 최대 5,000달러를 보상받는 등의 조건이 안내됐습니다. 다만 법원의 합의안 최종 승인 전이고, 실제 지급액은 유효한 신청 건수에 따라 비례 조정될 수 있습니다. 피고 회사는 제기된 혐의와 위법 행위를 부인했습니다. 신청 기한과 지급 조건은 합의 안내 문서에서 확인해야 합니다.",
         "합의금 규모가 곧 사고의 심각도를 직접 보여주는 지표는 아니라는 점은 유의해야 합니다. 소송 진행 정도와 합의 시점, 피해자 수에 따라 금액이 달라지기 때문입니다. 데이터 유출 대응을 준비하는 조직은 사고 후 법적 비용이 합의 형태로 얼마나 정리되는지 이런 사례를 기준으로 참고할 수 있습니다."
       ],
       "extra": "그 밖에: 같은 날 뉴욕의 한 로펌에 유출 관련 집단소송이 동시 제기됐다는 Law.com 보도가 나왔습니다. 유출 후 법적 대응이 이어지는 흐름이 하루 안에 여러 건 겹친 날입니다.",
       "takeaway": "유출 사고의 법적 비용이 합의로 정리되는 과정을 보여주는 사례라는 점이 의미가 큽니다. 기업 법무 담당자는 사고 대응 예산 산정 시 이런 합의 선례를 비교 기준에 넣어 두면 됩니다.",
       "tags": [],
       "sources": [
+        {
+          "handle": "법원 승인 Legacy Professionals 합의 공식 안내",
+          "url": "https://lpdataincident.com/faq",
+          "kind": "doc"
+        },
         {
           "handle": "Google News Security",
           "url": "https://topclassactions.com/lawsuit-settlements/open-lawsuit-settlements/3-3m-legacy-professionals-data-breach-class-action-settlement/",
@@ -273,18 +272,6 @@
           "url": "https://www.law.com/newyorklawjournal/2026/12/07/new-york-law-firm-hit-with-simultaneous-data-breach-class-actions/",
           "kind": "news",
           "origin_url": "https://www.law.com"
-        },
-        {
-          "handle": "Google News Security",
-          "url": "https://tvnewscheck.com/business/article/paramount-hit-with-class-action-over-employee-data-breach/",
-          "kind": "news",
-          "origin_url": "https://tvnewscheck.com"
-        },
-        {
-          "handle": "Google News Security",
-          "url": "https://www.claimdepot.com/settlements/vna-of-texas-data-settlement",
-          "kind": "news",
-          "origin_url": "https://www.claimdepot.com"
         }
       ],
       "images": [
@@ -340,14 +327,14 @@
   "mood": {
     "shift": "DoorDash 유출과 AI 발견 암호 취약점이 보안 이슈의 무게를 키웠습니다.",
     "grow": "에이전트 상호운용 규격 합의가 생태계 확장 방향을 보여줍니다.",
-    "caution": "유출 규모 수치는 아직 보도 값이라 최종 확정 발표를 기다려야 합니다.",
+    "caution": "HIBP의 집계 단위는 고유 이메일 주소이며, DoorDash가 확정한 피해 인원이나 다른 연락처 항목의 노출 건수가 아닙니다.",
     "heat": "규제 법안과 개발 중단 논쟁이 같은 날 겹쳐 정책 논의 열기가 높습니다."
   },
   "tips": [
     {
       "title": "유출 통지 대비 문구",
-      "body": "주소·전화·이메일 노출형 사고 대비 통지 문구를 미리 만들어 두면 대응이 빨라집니다.",
-      "via": "TechCrunch DoorDash 유출 보도"
+      "body": "연락처 정보 노출형 사고에 대비하고, 의심스러운 연락이 오면 메시지 속 링크 대신 해당 서비스 공식 앱에서 확인하세요.",
+      "via": "DoorDash 공식 공지"
     },
     {
       "title": "APIM 조치 점검",
@@ -362,7 +349,7 @@
     {
       "title": "유출 합의 선례 수집",
       "body": "데이터 유출 집단소송 합의 사례를 업종별로 모아 두면 사고 대응 예산 근거로 쓸 수 있습니다.",
-      "via": "Top Class Actions 합의 안내"
+      "via": "Legacy Professionals 합의 공식 안내"
     }
   ],
   "method": "수치는 각 회사의 발표 화면과 공식 문서, 주요 매체 보도에서 가져왔습니다. 자체 측정 벤치마크와 개인 사용량 화면의 값은 본문에 그 사실을 함께 적었으며, 이 리포트는 외부 독립 검증 전입니다.",
