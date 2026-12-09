@@ -13,6 +13,7 @@ import os
 import re
 import ssl
 import sys
+import time
 import urllib.error
 import urllib.request
 from urllib.parse import urlparse
@@ -2382,11 +2383,13 @@ def _missing_summary_ids(issue: dict) -> list[str]:
 
 def _write_summary_repair_sidecar(pipe: Path, date: str, attempt: int,
                                   missing_before: list[str],
-                                  still_missing: list[str]) -> None:
+                                  still_missing: list[str], *,
+                                  selection: bool = False) -> None:
     """P42: 요약 수리 fail-soft 기록. validate sidecar와 파일명이 겹치면
     validate가 자기 리포트로 덮어쓰므로 별도 이름으로 남긴다."""
     try:
-        path = pipe / f"{date}.summary-repair.attempt{attempt}.json"
+        suffix = "selection" if selection else f"attempt{attempt}"
+        path = pipe / f"{date}.summary-repair.{suffix}.json"
         rep = {
             "date": date,
             "attempt": attempt,
@@ -2402,7 +2405,66 @@ def _write_summary_repair_sidecar(pipe: Path, date: str, attempt: int,
         print(f"WARN summary repair sidecar failed: {e}", file=sys.stderr)
 
 
-def _repair_missing_summaries(issue: dict, snap: dict, chat_fn) -> bool:
+def _repair_missing_summaries(issue: dict, snap: dict, chat_fn,
+                              *, max_rounds: int = 1) -> bool:
+    """수리 회전은 최대 2회. 부분 성공했을 때만 남은 id로 한 번 더 요청.
+
+    기존 요약은 변경하지 않으며 호출 실패/무진전 시 즉시 중단한다.
+    완성하지 못한 요약은 P42 fail-soft + 기존 validate hard 게이트가 판정한다.
+    """
+    for _ in range(max(0, min(max_rounds, 2))):
+        before = len(_missing_summary_ids(issue))
+        if not before:
+            return False
+        if _repair_missing_summaries_round(issue, snap, chat_fn):
+            return True
+        if len(_missing_summary_ids(issue)) >= before:
+            return False
+    return False
+
+
+def _parse_summary_response(raw: str, requested: set[str]) -> dict:
+    """요약 전용 응답은 엄격히 파싱하고 요청 외/중복 id를 전부 거부."""
+    def unique_pairs(pairs):
+        obj = {}
+        for k, v in pairs:
+            if k in obj:
+                raise ValueError(f"duplicate JSON key: {k}")
+            obj[k] = v
+        return obj
+
+    # 모델의 일반적인 Markdown JSON fence만 허용; 잘못된 JSON은 수리하지 않는다.
+    raw = raw.strip()
+    fenced = re.fullmatch(r"```(?:json)?\s*([\s\S]*?)\s*```", raw, re.IGNORECASE)
+    obj = json.loads(fenced.group(1) if fenced else raw,
+                     object_pairs_hook=unique_pairs)
+    if not isinstance(obj, dict) or set(obj) != {"summaries"}:
+        raise ValueError("expected summaries object")
+    sums = obj["summaries"]
+    if not isinstance(sums, dict) or set(sums) - requested:
+        raise ValueError("unexpected summary id")
+    if any(not isinstance(v, str) for v in sums.values()):
+        raise ValueError("summary value must be text")
+    return sums
+
+
+def _bounded_summary_chat(call, budget: int):
+    """두 회전이 공유하는 총 호출 시간 예산. 본문 수리와 별도 프롬프트."""
+    deadline = None
+
+    def invoke(user):
+        nonlocal deadline
+        if deadline is None:
+            deadline = time.monotonic() + budget
+        remaining = int(deadline - time.monotonic())
+        if remaining < 1:
+            raise TimeoutError("summary repair budget exhausted")
+        return call(user, remaining)
+
+    return invoke
+
+
+def _repair_missing_summaries_round(issue: dict, snap: dict, chat_fn) -> bool:
     """P18: briefing summary 통째 생략 샘플의 수리.
 
     실측 (2026-11-06호 attempt 1): LLM이 briefing 전 항목(7개)의 summary를
@@ -2417,6 +2479,11 @@ def _repair_missing_summaries(issue: dict, snap: dict, chat_fn) -> bool:
     missing = [b for b in briefs
                if not _text(b.get("summary") or b.get("dek"))]
     if not missing:
+        return False
+    # Ambiguous/missing raw ids cannot be safely repaired by id.
+    ids = [_text(b.get("id")) for b in briefs]
+    missing_ids = [_text(b.get("id")) for b in missing]
+    if any(not hid or ids.count(hid) != 1 for hid in missing_ids):
         return False
     analyses = {_text(a.get("id")): a
                 for a in _list(issue.get("analysis")) if isinstance(a, dict)}
@@ -2444,12 +2511,9 @@ def _repair_missing_summaries(issue: dict, snap: dict, chat_fn) -> bool:
         req.append({"id": hid, "headline": headline, "evidence": ev})
     try:
         raw = chat_fn(json.dumps({"briefing": req}, ensure_ascii=False))
-        obj = extract_json(raw)
-    except Exception as e:
+        sums = _parse_summary_response(raw, set(missing_ids))
+    except (Exception, SystemExit) as e:
         print(f"[draft] summary repair call failed: {e}", file=sys.stderr)
-        return False
-    sums = obj.get("summaries") if isinstance(obj, dict) else None
-    if not isinstance(sums, dict):
         return False
     fixed = 0
     for b in missing:
@@ -2753,7 +2817,8 @@ def skeleton(snap: dict) -> dict:
 # P47: 본문 수리가 최대 2회전으로 늘었다 (2회전은 1회전 뒤에도 미달이
 # 남을 때만, 호출 실패 시에는 안 돈다). 최종 attempt의 현실적 최악은
 # 약 1,470초. P46 선택 단계가 붙으면 수리 패스가 한 번 더해질 수 있어
-# 전체 현실적 최악은 약 1,710초 — 여전히 1,800초(30분) 예산 안이다.
+# 전체 현실적 최악은 약 1,710초. 선택 단계 요약 수리는 최대 60초,
+# 일반 요약 수리 2회전은 기존 호출 시간 예산을 공유하므로 약 1,770초.
 # 병리적 최악은 기존 관찰 사항과 같은 성격으로 남는다.
 _ATTEMPT_TIMEOUTS = {1: 300, 2: 240, 3: 180, 4: 120}
 
@@ -2842,15 +2907,20 @@ def _attach_must_cover_sources(issue: dict, snap: dict) -> list[str]:
     return fixed
 
 
-def _repair_existing_issue(issue: dict, snap: dict, chat_fn) -> dict:
-    """P46: 최고 attempt 선택 단계 전용 — 이미 만들어진 초안에 최종
-    attempt 수리 3종을 그대로 적용한다. 순서는 main() 최종 attempt와
-    같다: keynums 결정적 수리(P44 — normalize 내부에서 도는 것과 같은
+def _repair_existing_issue(issue: dict, snap: dict, chat_fn,
+                           *, summary_chat_fn=None) -> dict:
+    """P46: 최고 attempt 선택 단계 전용 — 이미 만들어진 초안에 남은
+    요약 및 기존 최종 attempt 수리를 적용한다. 순서는 남은 briefing 요약
+    수리(P42, 전용 콜백이 있을 때만) → keynums 결정적 수리(P44 — normalize 내부에서 도는 것과 같은
     함수) → MUST-COVER 출처 부착(P40) → 본문 수리(P38, chat_fn이 있을
     때만). normalize를 다시 태우지 않는 이유: 이미 정규화된 초안에
-    불릿 병합·요약 검사를 재적용하면 멱등성이 보장되지 않는다. 수리
-    3종은 전부 독립 함수라 재적용이 안전하고, 게이트는 건드리지
+    불릿 병합·요약 검사를 재적용하면 멱등성이 보장되지 않는다. 수리는
+    전부 독립 함수라 재적용이 안전하고, 게이트는 건드리지
     않는다 — 수리본은 run.py가 validate로 다시 판정한다."""
+    summary_before = _missing_summary_ids(issue)
+    if summary_before and summary_chat_fn is not None:
+        _repair_missing_summaries(issue, snap, summary_chat_fn, max_rounds=2)
+    summary_still = _missing_summary_ids(issue)
     kn_before = len(issue.get("keynums") or [])
     issue["keynums"] = _repair_keynums(
         issue.get("keynums") or [], _list(issue.get("analysis")), snap)
@@ -2862,7 +2932,8 @@ def _repair_existing_issue(issue: dict, snap: dict, chat_fn) -> dict:
                                           report_out=body_report)
     return {"keynums": f"{kn_before}->{len(issue.get('keynums') or [])}",
             "must_cover_attached": attached, "body_fixed": body_fixed,
-            "body_report": body_report}
+            "body_report": body_report,
+            "summary_before": summary_before, "summary_still": summary_still}
 
 
 def main() -> int:
@@ -2872,7 +2943,7 @@ def main() -> int:
     ap.add_argument("--llm", action="store_true")
     ap.add_argument("--repair-from", type=Path,
                     help="P46: 새 초안을 만들지 않고 기존 초안 파일에 최종 "
-                         "수리 3종(P44·P40·P38)만 적용한다 (run.py의 최고 "
+                         "수리(P42·P44·P40·P38)만 적용한다 (run.py의 최고 "
                          "attempt 선택 단계 전용)")
     ap.add_argument("--provider", choices=["xai", "glm", "openai"])
     ap.add_argument("--force-skeleton", action="store_true")
@@ -2894,10 +2965,11 @@ def main() -> int:
 
     if args.repair_from:
         # P46: 최고 attempt 선택 단계 — 새 초안을 만들지 않고 스냅샷
-        # 초안에 수리 3종만 적용해 --out으로 쓴다. 본문 수리(P38)는
+        # 초안에 목표 수리만 적용해 --out으로 쓴다. 요약·본문 수리는
         # LLM이 있을 때만 돌고, 없으면 결정적 수리(P44·P40)만 적용한다.
         issue = json.loads(args.repair_from.read_text(encoding="utf-8"))
         _chat_fn = None
+        _summary_chat_fn = None
         if creds:
             _rname, _rkey, _rurl, _rmodel = creds
             _env_to = os.environ.get("LLM_TIMEOUT")
@@ -2906,11 +2978,25 @@ def main() -> int:
             _chat_fn = lambda user: chat(
                 _rurl, _rkey, _rmodel, user, system=REPAIR_BODY_PROMPT,
                 temperature=args.temperature, timeout=min(_rto, 120))
-        _applied = _repair_existing_issue(issue, snap, _chat_fn)
+            # 기존 선택 단계 시간 예산에 최대 60초만 추가한다. 두 요약
+            # 회전은 이 예산을 공유한다.
+            _summary_chat_fn = _bounded_summary_chat(
+                lambda user, timeout: chat(
+                    _rurl, _rkey, _rmodel, user, system=REPAIR_PROMPT,
+                    temperature=args.temperature, timeout=timeout),
+                min(_rto, 60))
+        _applied = _repair_existing_issue(issue, snap, _chat_fn,
+                                          summary_chat_fn=_summary_chat_fn)
+        if _applied["summary_still"]:
+            _write_summary_repair_sidecar(
+                pipe, snap["date"], args.attempt,
+                _applied["summary_before"], _applied["summary_still"],
+                selection=True)
         print(f"[draft] repair-from {args.repair_from.name}: "
               f"keynums={_applied['keynums']} "
               f"must_cover={_applied['must_cover_attached']} "
-              f"body_fixed={_applied['body_fixed']}")
+              f"body_fixed={_applied['body_fixed']} "
+              f"summary_remaining={len(_applied['summary_still'])}")
         if _applied.get("body_report"):
             _write_body_repair_sidecar(pipe, snap["date"], args.attempt,
                                        _applied["body_report"])
@@ -3045,16 +3131,20 @@ def main() -> int:
             issue = normalize(issue, snap, final_attempt=_final)
         except SchemaError as e:
             # P18: summary 누락은 통째 생략 샘플이 반복되는 패턴이라
-            # attempt를 버리기 전에 수리 호출 1회로 복구를 시도한다.
+            # attempt를 버리기 전에 누락만 수리한다. 부분 성공했을 때만
+            # 남은 id로 한 번 더 요청하며 두 호출은 기존 시간 예산을 공유한다.
             proceed = False
             if "summary" in str(e):
                 _missing_before = _missing_summary_ids(issue)
                 repaired = _repair_missing_summaries(
                     issue, snap,
-                    lambda user: chat(url, key, model, user,
-                                      system=REPAIR_PROMPT,
-                                      temperature=args.temperature,
-                                      timeout=min(_to, 120)))
+                    _bounded_summary_chat(
+                        lambda user, timeout: chat(url, key, model, user,
+                                                  system=REPAIR_PROMPT,
+                                                  temperature=args.temperature,
+                                                  timeout=timeout),
+                        min(_to, 120)),
+                    max_rounds=2)
                 if repaired:
                     try:
                         issue = normalize(issue, snap, final_attempt=_final)
