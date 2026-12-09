@@ -126,6 +126,15 @@
           "kind": "news",
           "origin_url": "https://www.cnbc.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-09/claude-crypto-policy-f7387fca.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "기하학적 금고 문과 빛나는 열쇠 구멍, 옆에 떠 있는 커다란 열쇠의 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -167,6 +176,15 @@
           "kind": "news",
           "origin_url": "https://www.reuters.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-09/austpost-breach-106ffade.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "봉투 더미가 빛나는 픽셀로 흩어지고 뒤에 금 간 방패가 보이는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -202,6 +220,15 @@
           "url": "https://mashable.com/tech/doordash-data-breach",
           "kind": "news",
           "origin_url": "https://mashable.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-09/doordash-breach-3c6e54eb.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "찢어진 종이봉투에서 빛나는 점들이 강처럼 흘러나오고 부서진 자물쇠가 떠 있는 추상 일러스트",
+          "width": 1200,
+          "height": 600
         }
       ]
     },
@@ -241,6 +268,15 @@
           "kind": "news",
           "origin_url": "https://beinsure.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-09/jpmorgan-breach-check-7c75b157.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "돋보기 아래 얽힌 선들이 텅 빈 원으로 정리되는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -273,6 +309,15 @@
           "kind": "news",
           "origin_url": "https://spectrumlocalnews.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-09/urmc-breach-lawsuit-4c869a16.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "방패 앞에 저울이 있고 서류가 흩날리는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -302,6 +347,15 @@
           "handle": "TechCrunch AI",
           "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-09/msft-ai-regulation-9d0e8227.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "기둥 건물 옆에 연결된 노드로 된 빛나는 추상 뇌가 있는 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }
