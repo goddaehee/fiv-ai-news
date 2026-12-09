@@ -784,6 +784,23 @@ def _source_overlap(a: dict, item: dict) -> int:
     return sum(1 for t in toks if t in text)
 
 
+def _source_overlap_specific(a: dict, item: dict) -> int:
+    """P52: 식별 토큰만의 본문 겹침 수. _source_overlap은 회사명
+    (microsoft 등) 하나만 겹쳐도 1을 세는데, 같은 회사 다른 제품의
+    기사도 그걸로 '관련 있음'이 된다 (2026-12-08호 실측: Exchange
+    Server 제로데이 기사가 본문의 'Microsoft'와 겹쳐 Azure APIM 분석의
+    1차 보충 출처로 붙었다). 보충(추가)은 유지(1차 선택)보다 엄격해야
+    하므로 1차 보충 게이트에서만 이 값을 쓴다 — 1차 선택 필터는 기존
+    겹침을 유지한다 (같은 이야기인데 제목 문구가 크게 달라 회사명만
+    겹치는 경우 — 12-08호 암호 분석의 theblock 기사 — 를 떨어뜨리지
+    않게)."""
+    toks = _src_title_tokens(item.get("title")) - _RARE_STOPLIST
+    if not toks:
+        return 0
+    text = _analysis_text(a, include_title=not _title_is_id_fallback(a)).lower()
+    return sum(1 for t in toks if t in text)
+
+
 def _title_df(snap: dict) -> tuple[dict[str, int], int]:
     """스냅샷 제목 전체에서 핵심 토큰의 등장 아이템 수 (희귀도 계산용)."""
     df: dict[str, int] = {}
@@ -818,6 +835,17 @@ _RARE_STOPLIST = _SIG_STOPLIST | {
     "incident", "incidents", "affected", "victims", "victim",
     "launch", "launches", "launched", "introduce", "introduces",
     "introduced", "hit", "hits", "target", "targets", "targeted",
+    # P52: 소송·합의 일반어 — 같은 종류의 법적 절차(집단소송·합의)를
+    # 다룬 다른 사건의 기사끼리도 공유하는 단어라, 식별 토큰만 신호로
+    # 남긴다. 2026-12-08호 실측: Legacy Professionals 합의 분석에
+    # 뉴욕 로펌 집단소송·Paramount 집단소송·VNA 합의 기사 3건이
+    # 'class·action·settlement' 공유만으로 희귀 토큰 판정을 통과했다.
+    # 같은 이야기의 두 보도는 당사자명(Legacy 등)을 공유하므로 이 제외가
+    # 정상 교차보도를 막지 않는다.
+    "class", "action", "actions",
+    "lawsuit", "lawsuits", "suit", "suits",
+    "settlement", "settlements",
+    "complaint", "complaints", "court", "courts",
 }
 
 
@@ -1143,8 +1171,9 @@ def attach_sources(issue: dict, snap: dict,
         # P16의 패딩 금지가 과하게 작동해 출처가 분석당 1.0개까지 떨어졌다
         # (원본 6.8개, 3차 평가). '같은 이야기'의 다른 매체 보도는 패딩이
         # 아니라 교차보도 출처다. 그룹 판정은 story_groups(조립 테이블
-        # 기준), 후보는 정합 필터와 같은 기준(본문 겹침 또는 첫 출처와
-        # 희귀 토큰 공유)을 통과하고 매체가 겹치지 않는 것부터 넣는다.
+        # 기준), 후보는 정합 필터보다 한 단계 엄격한 기준(식별 토큰
+        # 본문 겹침 또는 첫 출처와 희귀 토큰 공유 — P52)을 통과하고
+        # 매체가 겹치지 않는 것부터 넣는다.
         # P17b/c: QUOTA-001과의 충돌 방지 — 보충이 단일 도메인을 분석 과반에
         # 등장시키는 marginal 원인이 되지 않게, 도메인별 등장 분석 수(1차
         # 선택 시드 포함)를 cap(전체 분석의 절반)으로 제한하고 등장 수가
@@ -1176,7 +1205,11 @@ def attach_sources(issue: dict, snap: dict,
                 # '교차보도'로 채우지 않게 거른다.
                 if _is_syndication_copy(cand, picked_items):
                     continue
-                if not (_source_overlap(a, cand) > 0
+                # P52: 1차 보충은 식별 토큰 겹침을 요구한다 — 회사명만
+                # 겹치는 후보는 같은 회사 다른 이야기가 섞인다 (12-08호
+                # Exchange 제로데이 → Azure APIM 보충 실측). 1차 선택
+                # 필터와 달리 보충은 '추가'라 엄격하게 가도 된다.
+                if not (_source_overlap_specific(a, cand) > 0
                         or _shares_rare_token(cand, picked_items[0], title_df, n_snap)):
                     continue
                 cand_dom = _item_domain(cand)
