@@ -25,6 +25,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import run
+import draft
+from unittest.mock import patch
 from draft import _repair_existing_issue
 
 PASS = 0
@@ -199,6 +201,68 @@ ok("run.py가 --repair-from으로 선택 수리를 호출",
    '"--repair-from", str(snap_path)' in _run_src)
 ok("draft.py에 --repair-from 인자", '"--repair-from", type=Path' in _draft_src)
 ok("선택은 llm 실행에서만", "if rc != 0 and args.llm:" in _run_src)
+
+# --- 선택 수리의 요약 전용 콜백과 사본 불변성 ------------------------------
+orig = copy.deepcopy(ISSUE)
+orig["briefing"][0]["summary"] = ""
+orig["briefing"][1]["summary"] = ""
+snapshot = copy.deepcopy(orig)
+repair = copy.deepcopy(orig)
+summary_calls = []
+def summary_chat(user):
+    req = json.loads(user)
+    summary_calls.append([r["id"] for r in req["briefing"]])
+    return json.dumps({"summaries": {req["briefing"][0]["id"]:
+                      "독립 요약 수리 확인을 위한 충분히 긴 테스트 문장입니다."}})
+
+# 기존 선택 수리의 다른 기능은 이 검증에서 제거하지 않되, summary-only
+# 콜백에만 브리핑 요청이 가고 body 콜백에만 분석 요청이 가는지 확인한다.
+applied = _repair_existing_issue(repair, SNAP, _fake_chat(repair),
+                                 summary_chat_fn=summary_chat)
+ok("선택 수리: 남은 요약만 재요청", summary_calls ==
+   [[orig["briefing"][0]["id"], orig["briefing"][1]["id"]],
+    [orig["briefing"][1]["id"]]])
+ok("선택 수리: 요약 복구 및 기존 브리핑 불변",
+   not applied["summary_still"]
+   and repair["briefing"][2:] == snapshot["briefing"][2:])
+ok("선택 수리: 저장 원본 불변", orig == snapshot)
+ok("선택 수리: 요약 시스템 프롬프트 별도 배선",
+   "system=REPAIR_PROMPT" in _draft_src
+   and "summary_chat_fn=_summary_chat_fn" in _draft_src)
+
+# Exercise production CLI wiring with a fake provider (no external requests).
+with tempfile.TemporaryDirectory() as td:
+    pipe = Path(td)
+    src = pipe / "snapshot.json"
+    collected = pipe / "collected.json"
+    out = pipe / "candidate.json"
+    src.write_text(json.dumps(orig, ensure_ascii=False), encoding="utf-8")
+    collected.write_text(json.dumps(SNAP, ensure_ascii=False), encoding="utf-8")
+    source_bytes = src.read_bytes()
+    prompts = []
+    def chat_stub(url, key, model, user, *, system, **kw):
+        prompts.append(system)
+        if system == draft.REPAIR_PROMPT:
+            req = json.loads(user)["briefing"]
+            return json.dumps({"summaries": {req[0]["id"]:
+                              "독립 요약 수리 확인을 위한 충분히 긴 테스트 문장입니다."}})
+        if system == draft.REPAIR_BODY_PROMPT:
+            return "{}"  # body repair remains on its own existing path
+        raise AssertionError("unexpected prompt")
+    argv = ["draft.py", "--collected", str(collected), "--out", str(out),
+            "--repair-from", str(src), "--llm"]
+    with patch.object(draft, "pick_key", return_value=("fake", "fake", "fake", "fake")), \
+         patch.object(draft, "chat", side_effect=chat_stub), \
+         patch.object(sys, "argv", argv):
+        result = draft.main()
+    output = json.loads(out.read_text(encoding="utf-8"))
+    ok("CLI selection passes actual distinct summary prompt twice",
+       result == 0 and prompts[:2] == [draft.REPAIR_PROMPT, draft.REPAIR_PROMPT]
+       and prompts.count(draft.REPAIR_BODY_PROMPT) >= 1)
+    ok("CLI selection leaves on-disk snapshot byte-identical",
+       src.read_bytes() == source_bytes and output["briefing"][2:] == orig["briefing"][2:])
+    ok("CLI selection output retains draft flag and repaired summaries",
+       output["draft"] is True and not draft._missing_summary_ids(output))
 
 print(f"P46 tests: {PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)
