@@ -10,6 +10,11 @@ on:
     # 있으면 아래 가드 스텝이 collect/draft를 건너뛴다.
     - cron: "30 23 * * *"
   workflow_dispatch:
+    inputs:
+      issue_date:
+        description: 'Required current Seoul edition date (YYYY-MM-DD). No backfill.'
+        type: string
+        required: true
 
 # 수동 실행과 cron이 겹치면 push 충돌 → 직렬화
 concurrency:
@@ -33,12 +38,15 @@ jobs:
         env:
           TRIGGER: ${{ github.event_name }}
           TRIGGER_CRON: ${{ github.event.schedule }}
+          MANUAL_DATE: ${{ inputs.issue_date }}
         run: |
           printf "trigger=%s cron=%s runner_utc=%s\n" "$TRIGGER" "${TRIGGER_CRON:-none}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          python3 scripts/pipeline/workflow_date.py publish "$TRIGGER" >> "$GITHUB_ENV"
+          python3 scripts/pipeline/workflow_date.py publish "$TRIGGER" --issue-date "$MANUAL_DATE" >> "$GITHUB_ENV"
       - name: Guard the scheduled slot and preserve existing editions
         run: |
-          if [ "$BEFORE_PRIMARY" = true ]; then
+          if [ "${SKIP_PUBLISH:-false}" = true ]; then
+            echo "Pinned manual date did not match Seoul date at execution — skipping"
+          elif [ "$BEFORE_PRIMARY" = true ]; then
             echo "SKIP_PUBLISH=true" >> "$GITHUB_ENV"
             echo "::notice::Delayed schedule arrived before the current day's first slot; no automatic backfill"
           elif [ -f "content/issues/${ISSUE_DATE}.json" ]; then
@@ -82,8 +90,19 @@ jobs:
           if-no-files-found: warn
       - name: Publish issue to main
         if: env.SKIP_PUBLISH != 'true'
+        env:
+          TRIGGER: ${{ github.event_name }}
         run: |
           set -euo pipefail
+          # A queued manual run, or a long-running draft crossing KST midnight,
+          # must never write an older edition. Scheduled behavior is unchanged.
+          check_manual_date() {
+            [ "$TRIGGER" != workflow_dispatch ] || python3 scripts/pipeline/workflow_date.py check-manual-publish "$TRIGGER" --issue-date "$ISSUE_DATE"
+          }
+          if ! check_manual_date; then
+            echo "::notice::Manual publication date guard refused publication"
+            exit 0
+          fi
           ISSUE="content/issues/${ISSUE_DATE}.json"
           IMAGES="public/img/${ISSUE_DATE}"
           test -s "$ISSUE"
@@ -104,12 +123,18 @@ jobs:
             git commit -m "publish ${ISSUE_DATE} issue" -- "$ISSUE"
           fi
           git rebase FETCH_HEAD
+          # Recheck after network fetch/rebase and immediately before push.
+          if ! check_manual_date; then
+            echo "::notice::Manual publication date changed before push — keeping main unchanged"
+            exit 0
+          fi
           git push origin HEAD:main
           echo "pushed ${ISSUE_DATE} to main — Vercel will rebuild"
       # Publication of one date is not proof that any older alert was resolved.
       # Keep incident issues open until their exact dated production URL is verified.
       - name: Alert on failure
-        if: failure() || cancelled()
+        # An invalid/mismatched manual date is not a failed daily pipeline.
+        if: (failure() || cancelled()) && (github.event_name != 'workflow_dispatch' || (env.ISSUE_DATE != '' && env.SKIP_PUBLISH != 'true'))
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
