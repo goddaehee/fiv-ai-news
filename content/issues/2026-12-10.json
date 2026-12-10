@@ -119,6 +119,15 @@
           "kind": "news",
           "origin_url": "https://www.savannahnow.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-10/delta-breach-lawsuits-80f17f21.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "반투명 방패와 흩어지는 문서 조각이 데이터 흐름으로 이어지는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -148,6 +157,15 @@
           "handle": "매사추세츠주 공개 회원 통지문",
           "url": "https://www.mass.gov/doc/2026-1950-insight-credit-union/download",
           "kind": "doc"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-10/insight-cu-breach-93ec66c5.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "빛나는 봉투에서 흩어지는 빛 입자와 보호막을 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -193,6 +211,15 @@
           "kind": "news",
           "origin_url": "https://www.coindesk.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-10/nscale-anthropic-pause-b8c7d626.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "안개 속 멈춘 공사 현장의 미완성 구조물과 크레인을 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -228,6 +255,15 @@
           "url": "https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html",
           "kind": "news",
           "origin_url": "https://www.cnbc.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-10/claude-encryption-ban-a91cfb96.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "반투명 자물쇠와 흐르는 리본이 보호막을 이루는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -265,6 +301,15 @@
           "kind": "news",
           "origin_url": "https://www.straitstimes.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-10/changi-breach-3d28785e.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "날개 모양이 빛나는 점들의 흐름으로 흩어지는 하늘빛 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -294,6 +339,15 @@
           "handle": "TechCrunch AI",
           "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-10/jensen-salary-dollar-d8df3196.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "저울 위 빛나는 동전과 상승하는 추상 도형을 그린 금빛 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }

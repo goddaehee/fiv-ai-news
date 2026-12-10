@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-10",
+  "analysis": "nscale-anthropic-pause",
+  "title": "3. Nscale, 앤스로픽 데이터센터 공사 중단",
+  "src": "/img/2026-12-10/nscale-anthropic-pause-b8c7d626.webp",
+  "model": "media.generate_image",
+  "prompt": "Abstract illustration of a paused construction site for a large computing facility: half-built geometric structures and crane silhouettes fading into mist, cool grey and slate blue palette, no text, no numbers, no people, no logos, no charts, wide 16:9 composition.",
+  "prompt_hash": "b8c7d626",
+  "alt": "안개 속 멈춘 공사 현장의 미완성 구조물과 크레인을 그린 추상 일러스트"
+}

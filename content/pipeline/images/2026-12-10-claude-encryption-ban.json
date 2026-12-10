@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-10",
+  "analysis": "claude-encryption-ban",
+  "title": "4. 앤스로픽, 널리 쓰이는 암호 체계의 공격 개발 제한",
+  "src": "/img/2026-12-10/claude-encryption-ban-a91cfb96.webp",
+  "model": "media.generate_image",
+  "prompt": "Abstract illustration of digital locks and keys: interlocking translucent padlock shapes and flowing cipher ribbons forming a protective barrier, deep indigo and violet palette, no text, no numbers, no people, no logos, no charts, wide 16:9 composition.",
+  "prompt_hash": "a91cfb96",
+  "alt": "반투명 자물쇠와 흐르는 리본이 보호막을 이루는 추상 일러스트"
+}
