@@ -33,6 +33,9 @@ class Dec10EditorialCorrection(unittest.TestCase):
         for fact in ("11월 6일", "9월 4일", "6만 7,487명", "인디애나주 180명"):
             self.assertIn(fact, story)
         self.assertFalse(any("인사이트" in item["d"] for item in self.issue["timeline"]))
+        for item in self.issue["timeline"]:
+            self.assertRegex(item["t"], r"^12/(09|10)$")
+            self.assertIn("보도일", item["d"])
         self.assertEqual(self.urls("insight-cu-breach"), {
             "https://www.in.gov/attorneygeneral/consumer-protection-division/id-theft-prevention/files/DB-Year-to-Date-Report-12_2026.pdf",
             "https://www.mass.gov/doc/2026-1950-insight-credit-union/download",
