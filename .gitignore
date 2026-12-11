@@ -7,3 +7,11 @@ out
 tsconfig.tsbuildinfo
 __pycache__/
 content/pipeline/*.collected.json
+
+# Local credentials (examples must contain placeholders only)
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
