@@ -27,7 +27,7 @@ export function Footer() {
         <strong>구독</strong>
         <Link href="/#subscribe-card">메일 구독</Link>
         <a href="/feed.xml">RSS</a>
-        <span>웹은 매일 07:00 발행</span>
+        <span>매일 발행을 목표로 해요. 발행 시각은 달라질 수 있어요.</span>
         <span>메일 발송 준비 중 · 무료</span>
       </nav>
     </footer>
