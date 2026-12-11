@@ -1,0 +1,91 @@
+name: Dependency observation (report only)
+
+on:
+  pull_request:
+    paths:
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/dependabot.yml'
+      - '.github/workflows/dependency-observation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Observe tracked pnpm dependency metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          report_error() {
+            echo "::warning::ERROR - dependency observation incomplete"
+            echo 'ERROR - dependency observation incomplete; no cleanliness claim.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+          mode=$(git ls-tree HEAD -- pnpm-lock.yaml | cut -d' ' -f1)
+          if [[ "$mode" != 100644 && "$mode" != 100755 ]]; then
+            echo 'SKIPPED - tracked regular lockfile unavailable.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          git show HEAD:pnpm-lock.yaml > "$work/pnpm-lock.yaml" || report_error
+          cd "$work"
+          curl --fail --silent --show-error --location --max-time 60 \
+            https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64 \
+            -o scanner > download.log 2>&1 || report_error
+          echo 'fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  scanner' \
+            | sha256sum --check --status || report_error
+          chmod 700 scanner
+          mkdir home
+          set +e
+          timeout 180 env -i PATH="$PATH" HOME="$work/home" \
+            ./scanner scan source --lockfile=pnpm-lock.yaml --no-resolve --all-packages \
+            --x-no-default-plugins --x-plugins lockfile --format json --output-file report.json \
+            --verbosity error > scan.stdout 2> scan.stderr
+          status=$?
+          set -e
+          python3 - "$status" <<'PY'
+          import json, os, sys
+          status = int(sys.argv[1])
+          outcome, detail, ok = "ERROR", "observation incomplete; no cleanliness claim", False
+          try:
+              with open("report.json") as f:
+                  results = json.load(f)["results"]
+              if os.path.getsize("scan.stderr"):
+                  raise ValueError()
+              if not isinstance(results, list) or any(
+                  os.path.basename(r["source"]["path"]) != "pnpm-lock.yaml"
+                  for r in results
+              ):
+                  raise ValueError()
+              packages = [p for result in results for p in result["packages"]]
+              if any(not isinstance(p, dict)
+                     or not all(isinstance(p["package"][key], str) and p["package"][key]
+                                for key in ("name", "version", "ecosystem"))
+                     or not isinstance(p.get("vulnerabilities", []), list)
+                     for p in packages):
+                  raise ValueError()
+              hits = sum(len(p.get("vulnerabilities", [])) for p in packages)
+              if status == 128 and not packages:
+                  outcome, detail = "SKIPPED", "no parsed package evidence; no cleanliness claim"
+              elif status == 0 and packages and hits == 0:
+                  outcome, detail, ok = "CLEAN", f"{len(packages)} package records; no reported matches in this lockfile scan", True
+              elif status == 1 and packages and hits > 0:
+                  outcome, detail, ok = "FINDINGS", f"{len(packages)} package records; {hits} advisory matches; review privately", True
+          except (OSError, KeyError, TypeError, ValueError):
+              pass
+          message = f"{outcome} - OSV Scanner 2.7.1: {detail}."
+          print(message)
+          if outcome != "CLEAN":
+              print(f"::warning::{message}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(message + "\n")
+          sys.exit(0 if ok else 1)
+          PY
