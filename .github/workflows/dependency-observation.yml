@@ -73,7 +73,7 @@ jobs:
                      for p in packages):
                   raise ValueError()
               hits = sum(len(p.get("vulnerabilities", [])) for p in packages)
-              if status == 127 or (status == 0 and not packages):
+              if status == 128 and not packages:
                   outcome, detail = "SKIPPED", "no parsed package evidence; no cleanliness claim"
               elif status == 0 and packages and hits == 0:
                   outcome, detail, ok = "CLEAN", f"{len(packages)} package records; no reported matches in this lockfile scan", True
