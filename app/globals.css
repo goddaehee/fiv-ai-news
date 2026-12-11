@@ -1839,6 +1839,7 @@ html[data-theme="sepia"] {
     grid-template-columns:1fr 1fr;
   }
   .hero-action {
+    box-sizing:border-box;
     justify-content:space-between;
     width:100%;
   }
