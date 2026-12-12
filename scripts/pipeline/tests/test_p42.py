@@ -19,6 +19,8 @@ rc=4로 attempt 전체를 버렸다. 수리가 깨지거나 일부만 성공해�
 """
 
 import copy
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 import sys
 import tempfile
@@ -253,6 +255,59 @@ with patch("draft.time.monotonic", side_effect=[100.0, 100.0, 221.0]):
         ok("예산 소진 후 호출 차단", False)
     except TimeoutError:
         ok("예산 소진 후 호출 차단", calls == [120])
+
+# ---------- 12. 응답을 출력하지 않고 회전별 거절 이유만 집계 ----------
+original = _raw()
+original["briefing"] = original["briefing"][:1] + [
+    {"id": f"synthetic-story-{n}", "headline": f"진단용 가상의 기사 제목 번호 {n}"}
+    for n in range(9)
+]
+raw = copy.deepcopy(original)
+seen = []
+expected_ids = [b["id"] for b in original["briefing"][1:]]
+short_marker = "비공개단서"
+
+def mixed_rejection(user):
+    ids = [r["id"] for r in json.loads(user)["briefing"]]
+    seen.append(ids)
+    if len(seen) == 1:
+        return json.dumps({"summaries": {
+            **{hid: good for hid in ids[:7]}, ids[8]: short_marker,
+        }})
+    return json.dumps({"summaries": {
+        ids[0]: original["briefing"][8]["headline"], ids[1]: "  ",
+    }})
+
+output = StringIO()
+with redirect_stdout(output):
+    completed = _repair_missing_summaries(raw, SNAP, mixed_rejection, max_rounds=2)
+ok("7/9 → 0/2: 기존 결과 문구와 상호 배타적 거절 수만 출력",
+   output.getvalue().splitlines() == [
+       "[draft] summary repair: 7/9 fixed",
+       "[draft] summary repair rejected: omitted=1 empty_or_short=1 headline_repeat=0",
+       "[draft] summary repair: 0/2 fixed",
+       "[draft] summary repair rejected: omitted=0 empty_or_short=1 headline_repeat=1",
+   ])
+ok("7/9 → 0/2: 요청·결과 및 나머지 hard gate 보존",
+   not completed and seen == [expected_ids, expected_ids[7:]]
+   and raw == {**original, "briefing": [
+       original["briefing"][0],
+       *[{**b, "summary": good} for b in original["briefing"][1:8]],
+       *original["briefing"][8:],
+   ]}
+   and sum("missing summary" in error
+           for error in check(normalize(raw, allow_missing_summary=True), None)) == 2)
+
+output = StringIO()
+with redirect_stdout(output):
+    completed = _repair_missing_summaries(_raw(), SNAP, lambda user: json.dumps(
+        {"summaries": {r["id"]: good for r in json.loads(user)["briefing"]}}
+    ))
+ok("완전 성공의 기존 결과 문구를 보존하고 거절 수는 모두 0",
+   completed and output.getvalue().splitlines() == [
+       "[draft] summary repair: 2/2 fixed",
+       "[draft] summary repair rejected: omitted=0 empty_or_short=0 headline_repeat=0",
+   ])
 
 print(f"test_p42: PASS {PASS} / FAIL {FAIL}")
 sys.exit(1 if FAIL else 0)
