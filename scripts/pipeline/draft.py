@@ -50,8 +50,8 @@ PROMPT = """당신은 '5분 AI 뉴스' 편집장입니다. 영어 RSS 묶음을 
 - briefing.id 는 영문 소문자 슬러그 (jev, claude-docs). 숫자 금지.
 - mood는 문자열 금지. {"shift":"...","grow":"...","caution":"...","heat":"..."} 객체.
 - kind는 hot|talk|rt|doc|news. 공식 블로그·문서만 doc. 언론 보도는 news, Google News 중계 링크도 news.
-- briefing 6~8 (중요도 순 선정. 뉴스가 적은 날은 5개도 가능 — 억지 채우기 금지), analysis는 briefing 상위 5~7개의 id와 1:1 (개수 규칙은 아래 별도 항목), bullets 3, body 3문단(문단당 4~6문장, 200~250자, 기사당 본문 합계 700자 목표·600자 미만이면 미달), tips 4~5, keynums 4~6, timeline 4~6.
-- 본문 구성: 첫 문단=무슨 일인가(핵심 사실 + 기술 스펙 — 모델명·가격·일정 등 입력에 있는 것만), 둘째 문단=회사 발표 수치와 그 측정 조건(과제 묶음·언어·분모·기준선·비교 대상 — 회사 발표와 외부 측정을 한 단에 섞지 않는다), 셋째 문단=배경·맥락 + 한계·반론·전망(외부 측정이 있을 때만 누가 어디서 쟀는지 명시). 분량은 새 사실을 만들지 말고 배경 설명·맥락·비교·해석으로 채웁니다. 숫자는 입력의 number_mentions에서 복사해 쓰고, 없는 숫자는 만들지 않습니다. **이름을 세어 만든 개수는 쓰지 않습니다. 입력 요약에 나열된 업체·인물·제품 이름을 세어 '8개 업체'처럼 숫자로 만드는 것은 금지입니다. 입력에 아라비아 숫자로 적힌 값만 씁니다** (P27: 2026-11-19·20호에서 "8개 보안업체"가 2연속 차단됐다 — 요약에 8곳이 나열돼 있어 LLM이 세어 썼으나 게이트는 세기 추론을 검증할 수 없다). 출력 전에 기사마다 본문 글자 수를 셉니다. 600자 미만이면 배경·맥락·비교 문장을 완전한 문장으로 추가합니다. 문단을 쪼개 개수로 채우지 않습니다. 입력에 없는 세부 사실(인용·사례·수치)을 지어내면 호가 폐기됩니다. **본문 문단은 반드시 완전한 문장으로 끝냅니다** (…입니다/…됩니다 + 마침표). 명사형으로 끊긴 조각 문장(…전망, …해짐)으로 문단을 끝내거나 불릿 문구를 문단 끝에 이어붙이면 호가 폐기됩니다.
+- briefing 6~8 (중요도 순 선정. 뉴스가 적은 날은 5개도 가능 — 억지 채우기 금지), analysis는 briefing 상위 5~7개의 id와 1:1 (개수 규칙은 아래 별도 항목), bullets 3(각각 완전한 문장 45~70자, 본문 문장과 겹치지 않게), body 3문단(문단당 4~6문장, 200~250자, 기사당 본문 합계 750자 목표·650자 미만이면 미달), tips 4~5, keynums 4~6, timeline 4~6.
+- 본문 구성: 첫 문단=무슨 일인가(핵심 사실 + 기술 스펙 — 모델명·가격·일정 등 입력에 있는 것만), 둘째 문단=회사 발표 수치와 그 측정 조건(과제 묶음·언어·분모·기준선·비교 대상 — 회사 발표와 외부 측정을 한 단에 섞지 않는다), 셋째 문단=배경·맥락 + 한계·반론·전망(외부 측정이 있을 때만 누가 어디서 쟀는지 명시). 분량은 새 사실을 만들지 말고 배경 설명·맥락·비교·해석으로 채웁니다. 숫자는 입력의 number_mentions에서 복사해 쓰고, 없는 숫자는 만들지 않습니다. **이름을 세어 만든 개수는 쓰지 않습니다. 입력 요약에 나열된 업체·인물·제품 이름을 세어 '8개 업체'처럼 숫자로 만드는 것은 금지입니다. 입력에 아라비아 숫자로 적힌 값만 씁니다** (P27: 2026-11-19·20호에서 "8개 보안업체"가 2연속 차단됐다 — 요약에 8곳이 나열돼 있어 LLM이 세어 썼으나 게이트는 세기 추론을 검증할 수 없다). 출력 전에 기사마다 본문 글자 수를 셉니다. 650자 미만이면 배경·맥락·비교 문장을 완전한 문장으로 추가합니다. 문단을 쪼개 개수로 채우지 않습니다. 입력에 없는 세부 사실(인용·사례·수치)을 지어내면 호가 폐기됩니다. **본문 문단은 반드시 완전한 문장으로 끝냅니다** (…입니다/…됩니다 + 마침표). 명사형으로 끊긴 조각 문장(…전망, …해짐)으로 문단을 끝내거나 불릿 문구를 문단 끝에 이어붙이면 호가 폐기됩니다.
 - analysis 개수 규칙 (P15): briefing이 6개 이상이면 analysis는 **최소 5개**이며, 5개 미만이면 호 전체가 폐기됩니다. 어느 briefing에 analysis를 붙일지는 중요도 순으로 정하되, 입력의 main_topics(주요 버킷)에 속한 이야기가 우선이고 출처 도메인이 서로 겹치지 않게 고릅니다. analysis가 붙지 않은 briefing은 단신으로 둡니다. main_topics는 버킷 이름이라 briefing id와 글자 그대로 대응하지 않으니, 개수와 우선순위 판단에만 씁니다.
 - 깊이 슬롯: 기사마다 아래 5개를 출력 전에 스스로 셉니다. 한 기사에서 2개 이상 비우면 그 기사는 실패입니다.
   전체 슬롯의 10%를 초과해 비우면 호 전체가 폐기됩니다. "근거 없음"이라고 적어도 슬롯을 통과시키지 못합니다.
@@ -76,7 +76,7 @@ PROMPT = """당신은 '5분 AI 뉴스' 편집장입니다. 영어 RSS 묶음을 
 - intro 첫 문장은 입력 JSON의 date_ko 값으로 시작합니다(예: '10월 15일 수요일 발행.'). 이어서 오늘 호 항목에서 나온 맥락 한 문장을 붙입니다. 맥락이 없으면 날짜만 씁니다.
 - timeline.t는 해당 item의 published_ko를 한 글자도 바꾸지 않고 복사합니다. 값이 없으면 그 칸을 생략합니다. "01", "02" 같은 순번을 만들지 않습니다. timeline은 3개 이상.
 [작성 예시 — 형식 참고용. 숫자와 시각은 입력에 있던 값만 씁니다]
-body: "A사가 새 모델을 공개했다. 응답은 2배 빨라지고 가격은 30% 내렸다. 새 모델은 기존 모델과 같은 API로 호출할 수 있고, 입력 길이 제한은 그대로 유지된다. 회사는 이번 공개를 개발자 대상 행사에서 발표했으며, 적용 대상은 API 이용자 전체라고 밝혔다. 문서도 같은 날 함께 열렸고, 가격은 API 호출 기준으로 정해진다. 기존 모델을 쓰던 이용자는 설정을 바꾸지 않고도 새 모델을 선택할 수 있다.\n\n이번 수치는 회사가 공개한 과제 묶음으로 잰 값이다. 과제 묶음은 영어 과제로 구성돼 있고, 긴 문서 과제나 다른 언어 과제는 포함되지 않았다. 응답 속도 2배와 가격 30% 인하는 같은 과제 묶음에서 나온 값이라, 실제 업무에 쓰는 조건과는 다를 수 있다. 가격은 구독 요금이 아니라 API 호출 기준이며, 호출량에 따라 달라진다. 회사가 밝힌 기준선은 이전 모델이고, 비교 조건은 같은 과제 묶음이다.\n\n이전 모델이 기준선이었다. 외부 독립 측정은 아직 공개되지 않았고, 회사가 밝힌 수치만으로 실제 효과를 단정할 수는 없다. 다만 평가는 영어 과제뿐이라 다른 언어에서도 같은 폭으로 오르는지는 확인되지 않았다. 도입을 검토하는 쪽은 영어 외 과제 점수와 실제 호출량을 함께 확인하면 된다. 가격이 내려도 호출량이 늘면 총비용은 달라지므로, 적용 전에 자기 사용량을 먼저 재는 것이 순서다."
+body: "A사가 새 모델을 공개했다. 응답은 2배 빨라지고 가격은 30% 내렸다. 새 모델은 기존 모델과 같은 API로 호출할 수 있고, 입력 길이 제한은 그대로 유지된다. 회사는 이번 공개를 개발자 대상 행사에서 발표했으며, 적용 대상은 API 이용자 전체라고 밝혔다. 문서도 같은 날 함께 열렸고, 가격은 API 호출 기준으로 정해진다. 기존 모델을 쓰던 이용자는 설정을 바꾸지 않고도 새 모델을 선택할 수 있다. 공개 범위와 적용 시점은 회사가 밝힌 안내를 기준으로 읽어야 하고, 기존 계약 조건이 달라지는지도 함께 확인해야 한다.\n\n이번 수치는 회사가 공개한 과제 묶음으로 잰 값이다. 과제 묶음은 영어 과제로 구성돼 있고, 긴 문서 과제나 다른 언어 과제는 포함되지 않았다. 응답 속도 2배와 가격 30% 인하는 같은 과제 묶음에서 나온 값이라, 실제 업무에 쓰는 조건과는 다를 수 있다. 가격은 구독 요금이 아니라 API 호출 기준이며, 호출량에 따라 달라진다. 회사가 밝힌 기준선은 이전 모델이고, 비교 조건은 같은 과제 묶음이다.\n\n이전 모델이 기준선이었다. 외부 독립 측정은 아직 공개되지 않았고, 회사가 밝힌 수치만으로 실제 효과를 단정할 수는 없다. 다만 평가는 영어 과제뿐이라 다른 언어에서도 같은 폭으로 오르는지는 확인되지 않았다. 도입을 검토하는 쪽은 영어 외 과제 점수와 실제 호출량을 함께 확인하면 된다. 가격이 내려도 호출량이 늘면 총비용은 달라지므로, 적용 전에 자기 사용량을 먼저 재는 것이 순서다. 결국 이번 공개의 값은 속도·가격 수치 자체보다, 실제 과제에서 같은 조건으로 재현되는지에 달려 있다."
 takeaway: "응답 속도와 가격이 함께 바뀐 점이 도입 비용 판단에 중요하다. 다음 분기 적용 전에 영어 외 과제 점수도 확인하면 됩니다."
 timeline: [{"t": "<그 item의 published_ko 그대로>", "d": "모델 공개"}]
 keynums: [{"val": "2배", "lab": "응답 속도", "sub": "A사 발표"}]
@@ -288,10 +288,18 @@ def render_feedback(sidecar) -> str:
         # 배경·맥락·측정 조건·비교를 완전한 문장으로 덧붙이게 한다.
         if e.get("code") == "BODY-TOTAL":
             aid = e.get("analysis_id") or f"analysis[{e.get('analysis_index')}]"
+            _len = e.get("length") if isinstance(e.get("length"), int) else 0
+            _need = max(0, 680 - _len)
+            _sents = max(1, -(-_need // 85)) if _need else 1
+            _paras = e.get("paragraph_lengths") or []
+            _para_txt = (f" 문단별 길이는 {'/'.join(str(x) for x in _paras)}자입니다."
+                         if _paras else "")
             blocks.append(
-                f'- analysis id "{aid}"의 본문이 {e.get("length")}자뿐입니다. 600자 이상이 필요합니다.\\n'
-                "  입력에 있는 사실만으로 배경·맥락·측정 조건·비교를 완전한 문장으로 덧붙이세요. "
-                "숫자는 새로 만들지 말고 number_mentions에 있는 값만 쓰고, 문단을 쪼개 개수로 채우지 마세요.\\n"
+                f'- analysis id "{aid}"의 본문이 {_len}자뿐입니다. 목표 680자까지 '
+                f"{_need}자가 부족합니다.{_para_txt}\n"
+                f"  완전한 문장 {_sents}개(약 {_sents * 85}자)를 둘째·셋째 문단에 나눠 더하세요. "
+                "입력에 있는 사실만으로 배경·맥락·측정 조건·비교를 쓰세요. "
+                "숫자는 새로 만들지 말고 number_mentions에 있는 값만 쓰고, 문단을 쪼개 개수로 채우지 마세요.\n"
                 "  숫자 관련 지적이 함께 있다면, 숫자를 지우기보다 입력에 근거한 숫자만 남기는 것을 우선합니다."
             )
             continue
@@ -1368,7 +1376,8 @@ def _para_complete(p: str) -> bool:
 
 
 def thicken_body(body: list[str], bullets: list[str],
-                 final_attempt: bool = False) -> list[str]:
+                 final_attempt: bool = False,
+                 merge_bullets: bool = False) -> list[str]:
     """본문 문단을 정리하고, 짧은 완결 문단만 앞 문단에 병합한다.
 
     P17: 불릿 이어붙이기 제거. 짧은 문단(<90자) 끝에 불릿을 붙이면 불릿의
@@ -1383,14 +1392,18 @@ def thicken_body(body: list[str], bullets: list[str],
     비문을 만들지 않고, 합쳐진 문단은 완결 문장으로 끝난다. 조각 문단
     (종결 없음)은 병합으로 숨기지 않고 BODY-FRAG 게이트에 남긴다.
     20자 미만은 _is_fragment 판정 범위 밖이라 건드리지 않는다.
-    P27: 최종 attempt에서만 불릿 병합 결정적 확장 — 본문 합계가 600자에
-    못 미치면 완결 문장인 불릿을 새 문단으로 덧붙여 600자까지 채운다
+    P27: 불릿 병합 결정적 확장 — 본문 합계가 600자에
+    못 미치면 완결 문장인 불릿을 덧붙여 600자까지 채운다
     (2026-11-20호 attempt 2: 4개 분석이 544~571자에서 요동하며 최종
     attempt까지 수렴하지 못했다. PR #122 문장 수 지시만으로는 문턱
     근처 요동이 남는다). P17 비문 교훈을 지켜, 완결 문장
-    (_para_complete)인 불릿만 새 문단으로 붙이고 명사형 불릿은 건드리지
-    않으며, 이미 본문에 있는 문구는 중복으로 붙이지 않는다. 최종 attempt가
-    아니면 LLM이 스스로 길게 쓰도록 두기 위해 동작하지 않는다."""
+    (_para_complete)인 불릿만 붙이고 명사형 불릿은 건드리지
+    않으며, 이미 본문에 있는 문구는 중복으로 붙이지 않는다.
+    결정적 수정 묶음 1단계: 병합을 최종 attempt에서 2차 attempt부터로
+    앞당긴다(merge_bullets). 80자 미만 불릿을 새 문단으로 붙이면
+    BODY-LENGTH(문단 80자 미만 hard)에 새로 걸리므로, 짧은 불릿은
+    완결된 마지막 문단 끝에 이어 붙이고 80자 이상일 때만 새 문단으로
+    둔다. 마지막 문단이 조각 문장이면 짧은 불릿은 붙이지 않는다."""
     out = [(raw or "").strip() for raw in (body or [])]
     out = [p for p in out[:6] if p]
     i = 1
@@ -1405,18 +1418,27 @@ def thicken_body(body: list[str], bullets: list[str],
            and _para_complete(out[0]) and _para_complete(out[1])):
         out[0] += " " + out[1]
         del out[1]
-    if final_attempt:
+    if final_attempt or merge_bullets:
         total = sum(len(p) for p in out)
         joined = " ".join(out)
         for b in (bullets or []):
-            if total >= 600 or len(out) >= 6:
+            if total >= 600:
                 break
             b = (b or "").strip()
             if not b or not _para_complete(b):
                 continue
             if b in joined:
                 continue
-            out.append(b)
+            if len(b) >= 80:
+                if len(out) >= 6:
+                    continue
+                out.append(b)
+            elif out and _para_complete(out[-1]):
+                # 80자 미만 불릿을 새 문단으로 두면 BODY-LENGTH hard가
+                # 새로 생긴다 — 완결된 마지막 문단 끝에 붙인다.
+                out[-1] += " " + b
+            else:
+                continue
             joined += " " + b
             total += len(b)
     return out
@@ -1805,7 +1827,8 @@ def _comma_format_num(val: str) -> str:
     return f"{int(m.group(1)):,}{m.group(2)}"
 
 
-def _repair_keynums(keynums: list, analysis: list, snap: dict | None = None) -> list:
+def _repair_keynums(keynums: list, analysis: list, snap: dict | None = None,
+                    max_per_analysis: int = 1) -> list:
     """P44: keynums 결정적 수리 — 의미 위반 제거 + 본문 수치로 충원.
 
     실측 (2026-11-28·29, 4개 실행): LLM이 keynums를 0~2개만 내거나
@@ -1816,6 +1839,12 @@ def _repair_keynums(keynums: list, analysis: list, snap: dict | None = None) -> 
     버리고, analysis 본문에 있는 수치로 3개까지 채운다. 본문에서 뽑으므로
     KEYNUMS-LINK는 구조상 보장된다. 본문에 쓸 수치가 없으면 패딩하지 않고
     적게 둔다 (P0 — 가짜 값으로 게이트를 속이지 않는다).
+    결정적 수정 묶음 1단계: 의미 규칙을 통과한 기존 항목도 본문 수치와
+    대조한다(keynums_link_findings, validate와 같은 canon 판정 — 3만↔
+    30,000명, $80B↔800억 같은 환산 표기는 연결로 인정). 연결이 끊긴
+    항목은 개수와 무관하게 버리고 본문 수치로 다시 채운다. 이전에는
+    남은 항목이 3개 이상이면 그대로 돌려줘서, 본문에 없는 수치를
+    가리키는 키넘이 validate에서 hard로 터졌다.
     sub은 기존 제목 기반 폴백과 같은 관례(발행처 도메인 그대로)를 따른다.
     Google News 중계 링크는 수집 스냅샷의 origin_url로 실발행처를 푼다
     (P16·P19와 같은 원칙 — 중계 도메인을 sub에 적지 않는다).
@@ -1827,6 +1856,10 @@ def _repair_keynums(keynums: list, analysis: list, snap: dict | None = None) -> 
         if keynums_semantic_findings({"keynums": [k]}):
             continue
         kept.append(k)
+    _orphan = {f["keynum_index"] for f in keynums_link_findings(
+        {"keynums": kept, "analysis": analysis or []})}
+    if _orphan:
+        kept = [k for i, k in enumerate(kept) if i not in _orphan]
     if len(kept) >= 3:
         return kept
     origins = {}
@@ -1837,9 +1870,14 @@ def _repair_keynums(keynums: list, analysis: list, snap: dict | None = None) -> 
         origins[url_core(u)] = extract_domain(
             str(it.get("origin_url") or u))
     seen = {normalize_num_text(str(k.get("val") or "")) for k in kept}
+    # 기본은 분석마다 수치 하나씩만 채운다 — 같은 분석에서 두 번째
+    # 수치를 가져오면 sub(발행처 도메인)가 첫 출처로 잘못 붙을 수 있다.
+    # 그래도 모자라면 normalize의 스냅샷 폴백이 발행처를 정확히 붙여
+    # 채운다 (test_p10 실측). 스냅샷 폴백이 없는 최고 attempt 수리
+    # 경로만 max_per_analysis를 올려 같은 분석의 다른 수치까지 쓰고,
+    # 그 경우 sub는 발행처 도메인 대신 lab으로 둔다.
+    _cands: list[list[dict]] = []
     for a in analysis or []:
-        if len(kept) >= 3:
-            break
         if not isinstance(a, dict):
             continue
         lab = re.sub(r"^\d+\.\s*", "", str(a.get("title") or "")).strip()
@@ -1849,27 +1887,95 @@ def _repair_keynums(keynums: list, analysis: list, snap: dict | None = None) -> 
         if keynums_semantic_findings(
                 {"keynums": [{"val": "1", "lab": lab, "sub": "x"}]}):
             continue
+        srcs = [x for x in (a.get("sources") or [])
+                if isinstance(x, dict) and x.get("url")]
+        dom = ""
+        if srcs:
+            dom = origins.get(
+                url_core(str(srcs[0].get("url") or "")), "") or \
+                extract_domain(str(srcs[0].get("url") or ""))
         body_text = " ".join(str(x) for x in _list(a.get("body")) if str(x))
+        vals = []
         for m in NUM_RE.finditer(normalize_num_text(body_text)):
             val = _comma_format_num(m.group(0).strip())
-            if not val or normalize_num_text(val) in seen:
-                continue
-            srcs = [s for s in (a.get("sources") or [])
-                    if isinstance(s, dict) and s.get("url")]
-            dom = ""
-            if srcs:
-                dom = origins.get(
-                    url_core(str(srcs[0].get("url") or "")), "") or \
-                    extract_domain(str(srcs[0].get("url") or ""))
-            kept.append({"val": val, "lab": lab, "sub": dom or lab})
-            seen.add(normalize_num_text(val))
-            break
+            if val and normalize_num_text(val) not in seen:
+                vals.append({"val": val, "lab": lab, "sub": dom or lab})
+                seen.add(normalize_num_text(val))
+        if vals:
+            _cands.append(vals)
+    _round = 0
+    while len(kept) < 3 and _round < max_per_analysis and any(_round < len(v) for v in _cands):
+        for vals in _cands:
+            if len(kept) >= 3:
+                break
+            if _round < len(vals):
+                _cand = dict(vals[_round])
+                if _round >= 1:
+                    _cand["sub"] = _cand["lab"]
+                kept.append(_cand)
+        _round += 1
     return kept
+
+
+_SENT_SPLIT_RE = re.compile(r"(?<=[.!?…])\s+")
+
+
+def _summary_is_dup(headline: str, candidate: str) -> bool:
+    """validate DUP-001과 같은 판정 (check_p0의 summary≒headline)."""
+    nh, ns = _normalize_sim(headline), _normalize_sim(candidate)
+    if len(nh) < 8 or len(ns) < 8:
+        return False
+    if max(len(nh), len(ns)) / min(len(nh), len(ns)) > 3:
+        return False
+    return _overlap(nh, ns) >= 0.9
+
+
+def _fill_missing_summaries(briefing: list, analysis: list) -> int:
+    """브리핑 요약 결정적 폴백 — LLM 요약 수리 뒤에도 비어 있는 summary를
+    해당 analysis의 bullets·본문 문장으로 채운다 (결정적 수정 묶음 1단계).
+
+    SCHEMA-001(요약 누락)이 hard로 남아 attempt가 통째로 죽는 것을 막는
+    마지막 수단이다. headline 복제는 DUP-001 판정으로 거르고, analysis가
+    없는 단신은 채우지 않는다 (없는 값을 지어내지 않는다 — 그 경우
+    validate hard 게이트가 그대로 판정한다). 반환: 채운 개수."""
+    by_id = {}
+    for a in analysis or []:
+        if isinstance(a, dict) and a.get("id"):
+            by_id.setdefault(str(a["id"]), a)
+    filled = 0
+    for i, b in enumerate(briefing or []):
+        if not isinstance(b, dict):
+            continue
+        if _text(b.get("summary") or b.get("dek")):
+            continue
+        a = by_id.get(str(b.get("id") or ""))
+        if a is None and i < len(analysis or []) and isinstance(analysis[i], dict):
+            a = analysis[i]
+        if a is None:
+            continue
+        headline = _text(b.get("headline") or b.get("title"))
+        cands: list[str] = []
+        for bullet in _list(a.get("bullets")):
+            cands.extend(x.strip() for x in _SENT_SPLIT_RE.split(_text(bullet)))
+        for para in _list(a.get("body")):
+            cands.extend(x.strip() for x in _SENT_SPLIT_RE.split(_text(para)))
+        for cand in cands:
+            if not (20 <= len(cand) <= 220):
+                continue
+            if not _para_complete(cand):
+                continue
+            if _summary_is_dup(headline, cand):
+                continue
+            b["summary"] = cand
+            filled += 1
+            break
+    return filled
 
 
 def normalize(issue: dict, snap: dict | None = None,
               final_attempt: bool = False,
-              allow_missing_summary: bool = False) -> dict:
+              allow_missing_summary: bool = False,
+              attempt: int = 1) -> dict:
     """Coerce sloppy LLM JSON into the house schema so check() does not crash.
 
     P10: snap을 받으면 keynums 폴백을 수집 전체에서 채운다.
@@ -1877,9 +1983,10 @@ def normalize(issue: dict, snap: dict | None = None,
     P10 (Gemini안): summary→headline 복제 폴백 제거. 필수 키가 없으면
     합성 대신 SchemaError를 던져 재시도 피드백에 포함시킨다
     (DUP-001 유령 에러 원천 제거).
-    P27: final_attempt=True면 thicken_body가 본문 600자 미만인 분석에
-    완결 문장 불릿을 새 문단으로 병합한다 (결정적 확장). 최종 attempt가
-    아니면 False(기본값)라 기존 동작과 같다.
+    P27: thicken_body가 본문 600자 미만인 분석에 완결 문장 불릿을
+    병합한다 (결정적 확장). 결정적 수정 묶음 1단계부터 최종 attempt뿐
+    아니라 2차 attempt부터(attempt>=2) 병합한다. 1차 attempt는 LLM이
+    스스로 길게 쓰도록 둔다.
     P42: allow_missing_summary=True는 요약 수리 fail-soft 전용이다 —
     누락 summary를 합성하지 않고 빈 값으로 통과시키며, 판정은
     validate의 hard 게이트(briefing summary 필수)가 맡는다."""
@@ -1928,7 +2035,8 @@ def normalize(issue: dict, snap: dict | None = None,
             bullets.append("교차검증 전입니다. 공식 페이지를 열어 수치를 다시 보면 됩니다.")
         if not body:
             body = [title]
-        body = thicken_body(body, bullets, final_attempt=final_attempt)
+        body = thicken_body(body, bullets, final_attempt=final_attempt,
+                            merge_bullets=attempt >= 2)
         tags = [_text(x).strip() for x in _list(a.get("tags")) if _text(x).strip()]
         # P0: 내부 ID 폴백 금지. 비어 있으면 비운 채로 두고 validate가 판단한다.
         tags = [t for t in tags if t != hid]
@@ -1958,6 +2066,12 @@ def normalize(issue: dict, snap: dict | None = None,
                 "sources": sources[:6],
             }
         )
+
+    if allow_missing_summary:
+        # 결정적 수정 묶음 1단계: LLM 요약 수리가 남긴 누락을 해당
+        # analysis의 bullets·본문 문장으로 채운다. 못 채운 항목은 빈
+        # 값으로 남아 validate hard 게이트가 판정한다 (P42 유지).
+        _fill_missing_summaries(brief, analysis)
 
     # P27: 헤드라인 전량 누락 — ID 폴백 제목("2. nvidia-china-chips")으로
     # 호를 채우지 않고 SchemaError로 빨리 실패시켜 다음 attempt 피드백에
@@ -2960,10 +3074,14 @@ def _repair_existing_issue(issue: dict, snap: dict, chat_fn,
     summary_before = _missing_summary_ids(issue)
     if summary_before and summary_chat_fn is not None:
         _repair_missing_summaries(issue, snap, summary_chat_fn, max_rounds=2)
+    if _missing_summary_ids(issue):
+        _fill_missing_summaries(_list(issue.get("briefing")),
+                                _list(issue.get("analysis")))
     summary_still = _missing_summary_ids(issue)
     kn_before = len(issue.get("keynums") or [])
     issue["keynums"] = _repair_keynums(
-        issue.get("keynums") or [], _list(issue.get("analysis")), snap)
+        issue.get("keynums") or [], _list(issue.get("analysis")), snap,
+        max_per_analysis=3)
     attached = _attach_must_cover_sources(issue, snap)
     body_fixed = 0
     body_report: list = []
@@ -3168,7 +3286,8 @@ def main() -> int:
         # P27: 최종 attempt 여부를 normalize에 전달 (불릿 병합 결정적 확장).
         _final = args.attempt >= args.attempts_total
         try:
-            issue = normalize(issue, snap, final_attempt=_final)
+            issue = normalize(issue, snap, final_attempt=_final,
+                                  attempt=args.attempt)
         except SchemaError as e:
             # P18: summary 누락은 통째 생략 샘플이 반복되는 패턴이라
             # attempt를 버리기 전에 누락만 수리한다. 부분 성공했을 때만
@@ -3187,7 +3306,8 @@ def main() -> int:
                     max_rounds=2)
                 if repaired:
                     try:
-                        issue = normalize(issue, snap, final_attempt=_final)
+                        issue = normalize(issue, snap, final_attempt=_final,
+                                  attempt=args.attempt)
                         proceed = True
                     except SchemaError as e2:
                         e = e2
@@ -3214,7 +3334,8 @@ def main() -> int:
                         _missing_before, _still)
                     try:
                         issue = normalize(issue, snap, final_attempt=_final,
-                                          allow_missing_summary=True)
+                                          allow_missing_summary=True,
+                                          attempt=args.attempt)
                         proceed = True
                     except SchemaError as e3:
                         e = e3
@@ -3300,7 +3421,9 @@ def main() -> int:
 # 닿아 ImportError가 나고 fallback(복합수 전개 없음)이 쓰인다. draft는
 # validate 이름을 함수 안에서만 쓰므로, 이 import를 파일 끝으로 옮겨
 # NUM_RE·normalize_num_text 정의가 먼저 끝나게 한다.
-from validate import KINDS, check, url_core, extract_domain, must_cover_findings, keynums_semantic_findings
+from validate import (KINDS, check, url_core, extract_domain,
+                      must_cover_findings, keynums_semantic_findings,
+                      keynums_link_findings, _normalize_sim, _overlap)
 
 
 if __name__ == "__main__":

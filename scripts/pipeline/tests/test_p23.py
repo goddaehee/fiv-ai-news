@@ -35,8 +35,8 @@ def ok(name: str, cond: bool):
 
 
 # --- 1. 프롬프트: 700자 목표·600자 미달·3문단 역할 재배정 ---
-ok("프롬프트: 700자 목표", "700자 목표" in PROMPT)
-ok("프롬프트: 600자 미만이면 미달", "600자 미만이면 미달" in PROMPT)
+ok("프롬프트: 750자 목표", "750자 목표" in PROMPT)  # 결정적 수정 묶음 1단계에서 상향
+ok("프롬프트: 650자 미만이면 미달", "650자 미만이면 미달" in PROMPT)
 ok("프롬프트: 문단당 200~250자", "200~250자" in PROMPT)
 # 품질 루프 2026-11-19: "2~3문장"은 문장당 ~50자 기준으로 200자에 못 미쳐
 # 11-17호 문단이 91~173자에 머물렀고 P23 최종 하한 500자에 걸려 11-18·11-19
@@ -144,7 +144,7 @@ with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="ut
     json.dump({"errors": bt}, f, ensure_ascii=False)
     _sidecar = f.name
 fb = render_feedback(_sidecar)
-ok("렌더링: 600자 이상 처방", "600자 이상이 필요합니다" in fb)
+ok("렌더링: 목표 680자 처방", "목표 680자까지" in fb)  # 결정적 수정 묶음 1단계
 ok("렌더링: 숫자 새로 만들지 말기", "숫자는 새로 만들지 말고" in fb)
 ok("렌더링: 문단 쪼개기 금지", "문단을 쪼개 개수로 채우지 마세요" in fb)
 ok("렌더링: NUMBERS 동시 발생 우선순위", "입력에 근거한 숫자만 남기는 것을 우선합니다" in fb)
