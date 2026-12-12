@@ -342,8 +342,11 @@ _BULLETS_FRAG = [
 _short_total = sum(len(p) for p in _BODY_SHORT)
 ok("본문 확장: 픽스처 본문이 600자 미만임", 500 < _short_total < 600)
 _merged = thicken_body(list(_BODY_SHORT), list(_BULLETS_COMPLETE), final_attempt=True)
+# 결정적 수정 묶음 1단계: 80자 미만 불릿은 새 문단이 아니라 마지막
+# 문단 끝에 붙는다 (새 문단으로 두면 BODY-LENGTH hard가 새로 생김).
 ok("본문 확장: 최종 attempt에서 완결 불릿 병합으로 600자 도달",
-   sum(len(p) for p in _merged) >= 600 and len(_merged) == 6)
+   sum(len(p) for p in _merged) >= 600 and len(_merged) == 3
+   and all(len(p) >= 80 for p in _merged))
 ok("본문 확장: 병합된 문단은 완결 문장으로 끝남",
    all(p.rstrip().endswith(("니다.", "습니다.", "다.")) for p in _merged))
 _not_merged = thicken_body(list(_BODY_SHORT), list(_BULLETS_COMPLETE), final_attempt=False)
@@ -356,9 +359,9 @@ _dup = thicken_body(list(_BODY_SHORT),
                     ["이번 수치는 공시를 봐야 합니다.", _BULLETS_COMPLETE[0]],
                     final_attempt=True)
 ok("본문 확장: 본문에 이미 있는 완결 문장은 중복 병합하지 않음",
-   sum(len(p) for p in _dup) == _short_total + len(_BULLETS_COMPLETE[0])
-   and len(_dup) == 4
-   and _dup[-1] == _BULLETS_COMPLETE[0])
+   sum(len(p) for p in _dup) == _short_total + len(_BULLETS_COMPLETE[0]) + 1  # 문단 끝 병합 공백 1자
+   and len(_dup) == 3
+   and _dup[-1].endswith(_BULLETS_COMPLETE[0]))
 
 # normalize 경유: 최종 attempt 플래그가 실제로 thicken_body까지 닿음
 _ISSUE_SHORT = {

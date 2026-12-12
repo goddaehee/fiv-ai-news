@@ -2289,6 +2289,10 @@ def collect_structured_errors(issue: dict, collected_by_url: dict | None) -> lis
                 "length": len(_btext),
                 "required": 600,
                 "deficit": 600 - len(_btext),
+                "paragraph_lengths": [
+                    len(x) for x in (_body if isinstance(_body, list) else [_body])
+                    if isinstance(x, str)
+                ],
             })
     for i, a in enumerate(analyses):
         status = _slot_status(a)
