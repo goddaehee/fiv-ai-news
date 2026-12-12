@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -330,6 +331,9 @@ def attempt_profile(pipe_dir, date, entry) -> dict:
         "warn_total": 0,
         "schema_hard": 0,
         "schema_ok": False,
+        "body_min": None,
+        "body_shortfall_600": None,
+        "body_short_count": None,
     }
     if pipe_dir is not None and date and isinstance(att, int):
         prof["snapshot"] = (
@@ -357,6 +361,36 @@ def attempt_profile(pipe_dir, date, entry) -> dict:
                 prof["schema_hard"] = schema_hard
             except Exception:
                 pass  # 깨진 sidecar는 판정 불가(None)로 남긴다
+        # 본문 길이 통계는 스냅샷 본문에서 직접 잰다. BODY-TOTAL은
+        # 최종 attempt에서 500자 이상이면 warning으로 강등돼 sidecar
+        # hard 수가 attempt마다 다른 잣대가 된다 — 순위가 왜곡되지
+        # 않도록 600자 미만 분석 수로 균일하게 다시 센다.
+        snap_path = Path(pipe_dir) / f"{date}.issue.attempt{att}.json"
+        if snap_path.exists():
+            try:
+                snap_issue = json.loads(snap_path.read_text(encoding="utf-8"))
+                lengths = []
+                for a in snap_issue.get("analysis") or []:
+                    if not isinstance(a, dict):
+                        continue
+                    body = a.get("body", "")
+                    lengths.append(len(" ".join(body)) if isinstance(body, list)
+                                   else len(str(body)))
+                if lengths:
+                    prof["body_min"] = min(lengths)
+                    prof["body_shortfall_600"] = sum(
+                        max(0, 600 - n) for n in lengths)
+                    prof["body_short_count"] = sum(1 for n in lengths if n < 600)
+                    if prof["hard_total"] is not None:
+                        old_bt = prof["hard_by_gate"].get("BODY-TOTAL", 0)
+                        prof["hard_total"] += prof["body_short_count"] - old_bt
+                        if prof["body_short_count"]:
+                            prof["hard_by_gate"]["BODY-TOTAL"] = \
+                                prof["body_short_count"]
+                        else:
+                            prof["hard_by_gate"].pop("BODY-TOTAL", None)
+            except Exception:
+                pass  # 깨진 스냅샷은 본문 통계 없이 둔다
     prof["schema_ok"] = bool(
         prof["draft_rc"] == 0 and prof["hard_total"] is not None
         and prof["schema_hard"] == 0)
@@ -379,23 +413,35 @@ def collect_attempt_profiles(pipe_dir, date, attempt_log) -> list:
 
 def _profile_rank_key(prof: dict) -> tuple:
     """작을수록 좋은 attempt. 판정 불가(hard_total 없음)·스냅샷 없음은
-    후보 자격이 없어 맨 뒤로 보낸다."""
+    후보 자격이 없어 맨 뒤로 보낸다.
+
+    순위는 수리 가능성을 반영한다: hard 총건수(BODY-TOTAL은 600자
+    미만 분석 수로 균일 계산) → 스키마 hard(수리 대상이 아닌 구조
+    결함) → 600자 부족분 합계(덧붙이기 수리로 메울 양) → 본문 최소
+    길이(클수록 좋음) → 게이트 종류 수 → 최신 attempt."""
     if prof.get("hard_total") is None or not prof.get("snapshot"):
-        return (1, 0, 0, 0, 0)
+        return (1, 0, 0, 0, 0, 0, 0)
     return (0, prof["hard_total"], prof.get("schema_hard") or 0,
+            prof.get("body_shortfall_600") or 0,
+            -(prof.get("body_min") or 0),
             len(prof.get("hard_by_gate") or {}), -(prof.get("attempt") or 0))
 
 
-def pick_best_attempt(profiles, last_attempt):
-    """되살릴 attempt 번호. 후보가 없거나 최고가 마지막 attempt면 None."""
+def pick_best_attempts(profiles, last_attempt, limit: int = 2) -> list:
+    """되살릴 후보 attempt 번호를 순위대로 최대 limit개. 마지막
+    attempt는 이미 최종 수리를 받았으므로 후보에서 뺀다 — 최고가
+    마지막이어도 차순위는 수리해 볼 가치가 있다."""
     cands = [p for p in profiles or []
-             if p.get("snapshot") and p.get("hard_total") is not None]
-    if not cands:
-        return None
-    best = min(cands, key=_profile_rank_key)
-    if best.get("attempt") == last_attempt:
-        return None
-    return best.get("attempt")
+             if p.get("snapshot") and p.get("hard_total") is not None
+             and p.get("attempt") != last_attempt]
+    cands.sort(key=_profile_rank_key)
+    return [p.get("attempt") for p in cands[:limit]]
+
+
+def pick_best_attempt(profiles, last_attempt):
+    """되살릴 attempt 번호. 후보가 없으면 None."""
+    best = pick_best_attempts(profiles, last_attempt, limit=1)
+    return best[0] if best else None
 
 
 def finalize_publish(issue: Path) -> bool:
@@ -432,6 +478,10 @@ def main() -> int:
 
     now = datetime.now(KST)
     started_at = now  # P37: 실패 리포트의 시작 시각·지연 계산 기준
+    # 본문 수리 마감 가드: 스텝 예산 30분(1,800초) 중 수리 회전은
+    # 시작+1,500초 안에 끝나야 한다. draft.py가 이 값을 읽어 늦은
+    # 수리 회전을 건너뛴다 (validate·선택 단계 시간 확보).
+    os.environ["FIV_PIPELINE_DEADLINE_EPOCH"] = str(now.timestamp() + 1500)
     date = args.date or now.strftime("%Y-%m-%d")
 
     root = HERE.parents[1]
@@ -560,45 +610,48 @@ def main() -> int:
 
     def try_best_attempt_selection():
         """P46: 전부 실패했을 때 가장 좋은 attempt의 스냅샷을 되살려
-        수리(draft.py --repair-from: P44·P40·P38) + validate를 한 번 더
-        태운다. 성공하면 0, 대상이 없거나 실패하면 None (기존 rc 유지 —
-        fail-closed는 그대로)."""
+        수리(draft.py --repair-from: P44·P40·본문 덧붙이기) + validate를
+        태운다. 후보는 상위 2개까지 순서대로 시도한다 — 1순위가 수리
+        뒤에도 막히면 2순위 시작점이 더 나을 수 있다. 성공하면 0,
+        대상이 없거나 전부 실패하면 None (기존 rc 유지 — fail-closed는
+        그대로)."""
         last_att = attempt_log[-1].get("attempt") if attempt_log else None
-        best = pick_best_attempt(profiles, last_att)
-        if best is None:
-            return None
-        snap_path = pipe / f"{date}.issue.attempt{best}.json"
-        if not snap_path.exists():
-            return None
-        best_prof = next((p for p in profiles
-                          if p.get("attempt") == best), {})
-        print(f"[run] best-attempt selection: attempt {best} "
-              f"(hard={best_prof.get('hard_total')}) over last "
-              f"attempt {last_att} — repair + revalidate", file=sys.stderr)
-        try:
-            issue.write_bytes(snap_path.read_bytes())
-        except Exception as e:
-            print(f"[run] selection restore failed: {e}", file=sys.stderr)
-            return None
-        repair_cmd = list(draft_cmd) + ["--attempt", str(max_attempts),
-                                        "--repair-from", str(snap_path)]
-        rrc = sh(repair_cmd)
-        entry = {"attempt": f"select{best}", "draft_rc": rrc,
-                 "issue_created": bool(issue.exists()), "validate_rc": None}
-        attempt_log.append(entry)
-        if rrc != 0:
-            print(f"[run] selection repair failed (rc={rrc})", file=sys.stderr)
-            return None
-        sel_sidecar = pipe / f"{date}.validate-errors.selection.json"
-        v = run_validate(sel_sidecar, max_attempts,
-                         gates_key=f"select{best}")
-        entry["validate_rc"] = v
-        if v == 0:
-            print(f"[run] best-attempt selection succeeded: attempt {best}",
+        for best in pick_best_attempts(profiles, last_att, limit=2):
+            snap_path = pipe / f"{date}.issue.attempt{best}.json"
+            if not snap_path.exists():
+                continue
+            best_prof = next((p for p in profiles
+                              if p.get("attempt") == best), {})
+            print(f"[run] best-attempt selection: attempt {best} "
+                  f"(hard={best_prof.get('hard_total')}, "
+                  f"body_shortfall={best_prof.get('body_shortfall_600')}) "
+                  f"over last attempt {last_att} — repair + revalidate",
                   file=sys.stderr)
-            return 0
-        print(f"[run] selection validate failed — failing closed",
-              file=sys.stderr)
+            try:
+                issue.write_bytes(snap_path.read_bytes())
+            except Exception as e:
+                print(f"[run] selection restore failed: {e}", file=sys.stderr)
+                continue
+            repair_cmd = list(draft_cmd) + ["--attempt", str(max_attempts),
+                                            "--repair-from", str(snap_path)]
+            rrc = sh(repair_cmd)
+            entry = {"attempt": f"select{best}", "draft_rc": rrc,
+                     "issue_created": bool(issue.exists()), "validate_rc": None}
+            attempt_log.append(entry)
+            if rrc != 0:
+                print(f"[run] selection repair failed (rc={rrc})",
+                      file=sys.stderr)
+                continue
+            sel_sidecar = pipe / f"{date}.validate-errors.selection{best}.json"
+            v = run_validate(sel_sidecar, max_attempts,
+                             gates_key=f"select{best}")
+            entry["validate_rc"] = v
+            if v == 0:
+                print(f"[run] best-attempt selection succeeded: attempt {best}",
+                      file=sys.stderr)
+                return 0
+            print(f"[run] selection validate failed for attempt {best} — "
+                  f"trying next candidate", file=sys.stderr)
         return None
 
     if rc != 0 and args.llm:
