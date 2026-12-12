@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""P45 회귀 테스트: 본문 수리(_repair_short_bodies) 거절 사유 로그.
+"""P45 회귀 테스트: 본문 수리 거절 사유 로그 (2단계 덧붙이기 개편 반영).
 
-배경 (실측, 2026-11-29호 run 46211373751): attempt 3에서 수리가 4/5만
-고쳤는데, korea-post-breach 1건이 어느 가드에서 걸렸는지 "4/5 fixed"
-집계만 남아 알 수 없었다. 거절 사유를 분석별로 로그에 남긴다.
-사유: no-candidate | too-many-paras | not-longer | short-para |
-incomplete-sentence | new-number.
+덧붙이기 수리는 후보 전체를 버리지 않는다. 조각·중복·허용 밖 수치
+문장만 빼고 나머지는 살리므로, 거절 사유는 전부 버려졌을 때만
+대표 사유로 남고, 일부만 버려진 경우는 rounds의 dropped에 남는다.
 """
 
 import io
@@ -31,79 +29,83 @@ def ok(name: str, cond: bool):
         print(f"  FAIL: {name}")
 
 
-def _para(seed: str, n: int = 150) -> str:
-    """완결 문장(~150자) 문단 하나. 숫자를 넣지 않는다."""
-    base = (f"{seed} 배경과 맥락을 충분히 설명하는 긴 문장으로 채웁니다. "
-            "비교 대상과 한계, 앞으로 확인할 지표를 구체적으로 적어 첫 문단의 "
-            "판단을 뒷받침하고, 후속 보도에서 달라질 수 있는 조건까지 함께 밝혀 둡니다. ")
-    while len(base) < n:
-        base += "배경 설명과 비교, 해석으로 분량을 채웁니다. "
-    return base.strip()[:n].rstrip() + "입니다."
-
-
 def _analysis(aid: str):
     return {
         "id": aid,
         "title": f"{aid} 이야기",
-        "body": [_para("원본 첫 문단"), _para("원본 둘째 문단")],
+        "body": [
+            "첫 문단은 사건의 경위를 시간 순서대로 정리합니다. 기관은 "
+            "공지를 통해 확인된 범위만 밝혔고, 나머지는 조사 중이라고 "
+            "설명했습니다. 이용자 안내도 같은 공지에 함께 실렸습니다.",
+            "둘째 문단은 업계 반응을 다룹니다. 비슷한 구조를 가진 다른 "
+            "기관들도 자체 점검에 나섰고, 전문가들은 후속 발표를 지켜봐야 "
+            "한다고 말합니다. 규모는 아직 확정되지 않았습니다.",
+        ],
         "bullets": ["원본 불릿입니다."],
         "takeaway": "판단입니다. 다음 행동을 하면 됩니다.",
         "sources": [{"url": "https://example.com/a"}],
     }
 
 
-IDS = ["a-ok", "a-nonumber", "a-short", "a-missing", "a-frag",
-       "a-incomplete", "a-many"]
+IDS = ["a-ok", "a-partial", "a-nonumber", "a-missing", "a-frag", "a-dup"]
 issue = {"analysis": [_analysis(i) for i in IDS]}
 snap = {"items": [{"url": "https://example.com/a", "summary": "요약"}]}
+orig = {a["id"]: list(a["body"]) for a in issue["analysis"]}
 
-orig_len = {a["id"]: len(" ".join(a["body"])) for a in issue["analysis"]}
-
-bodies = {
-    # 채택: 3문단, 더 김, 완결, 숫자 없음.
-    "a-ok": [_para("수리 첫 문단"), _para("수리 둘째 문단"), _para("수리 셋째 문단")],
-    # 신규 수치: 원본에 없는 100명 포함.
-    "a-nonumber": [_para("수리 첫 문단"), _para("수리 둘째 문단"),
-                   _para("수리 셋째 문단") + " 100명이 영향을 받았습니다."],
-    # 더 짧음: 원본보다 짧은 후보.
-    "a-short": [_para("짧은 후보", 100)],
+additions = {
+    # 채택: 완결 문장 2개, 숫자 없음.
+    "a-ok": [
+        "배경에는 오래된 시스템 교체가 늦어진 사정이 있습니다. 담당 "
+        "부서는 교체 일정을 앞당기겠다고 밝혔습니다.",
+        "비교 사례를 보면 공지 속도가 신뢰 회복의 갈림길이었습니다. "
+        "이번에도 후속 공지의 구체성이 관건으로 꼽힙니다.",
+    ],
+    # 부분 salvage: 허용 밖 수치 문장만 빠지고 나머지는 산다.
+    "a-partial": [
+        "후속 조치로는 비밀번호 재설정 안내가 먼저 나갔습니다. "
+        "100만 명이 영향을 받았습니다. 기관은 개별 통지도 병행합니다.",
+    ],
+    # 전부 허용 밖 수치: new-number로 거절.
+    "a-nonumber": ["100만 명이 영향을 받았습니다. 200만 건이 확인됐습니다."],
     # a-missing: 응답에 없음.
-    # 조각 문단: 5자 문단 하나 (thicken 병합 범위 밖이라 남는다).
-    "a-frag": [_para("수리 첫 문단"), _para("수리 둘째 문단"), "짧습니다."],
-    # 미완결 문장: 종결 부호·다/요 없이 끝남.
-    "a-incomplete": [_para("수리 첫 문단"),
-                     _para("수리 둘째 문단") + " 후속 발표를 기다리는 중"],
-    # 문단 7개.
-    "a-many": [_para(f"문단 {i}", 100) for i in range(7)],
+    # 전부 조각 문장: incomplete-sentence로 거절.
+    "a-frag": ["후속 조치와 업계 전반의 파장은 당분간 이어질 전망"],
+    # 기존 본문 문장 반복: duplicate-only로 거절.
+    "a-dup": ["첫 문단은 사건의 경위를 시간 순서대로 정리합니다."],
 }
 
 
 def _chat(user: str) -> str:
-    return json.dumps({"bodies": bodies}, ensure_ascii=False)
+    return json.dumps({"additions": additions}, ensure_ascii=False)
 
 
 buf = io.StringIO()
+rep: list = []
 with redirect_stdout(buf):
-    fixed = _repair_short_bodies(issue, snap, _chat)
+    fixed = _repair_short_bodies(issue, snap, _chat, report_out=rep,
+                                 max_rounds=1)
 log = buf.getvalue()
+by_id = {a["id"]: a for a in issue["analysis"]}
+rep_by_id = {e["id"]: e for e in rep}
 
-ok("P45: 1건만 채택", fixed == 1)
-ok("P45: a-ok 채택됨",
-   len(" ".join(next(a for a in issue["analysis"]
-                     if a["id"] == "a-ok")["body"])) > orig_len["a-ok"])
-ok("P45: a-nonumber 원본 유지",
-   len(" ".join(next(a for a in issue["analysis"]
-                     if a["id"] == "a-nonumber")["body"])) == orig_len["a-nonumber"])
+ok("P45: 채택 2건 (a-ok, a-partial)", fixed == 2)
+ok("P45: a-ok 본문이 길어짐",
+   len(" ".join(by_id["a-ok"]["body"])) > len(" ".join(orig["a-ok"])))
+ok("P45: a-partial은 수치 문장만 빠지고 채택",
+   "100만 명" not in " ".join(by_id["a-partial"]["body"])
+   and "비밀번호 재설정" in " ".join(by_id["a-partial"]["body"]))
+ok("P45: a-partial dropped에 new-number 기록",
+   rep_by_id["a-partial"]["rounds"][0]["dropped"].get("new-number") == 1)
+for aid in ["a-nonumber", "a-missing", "a-frag", "a-dup"]:
+    ok(f"P45: {aid} 원본 유지", by_id[aid]["body"] == orig[aid])
 for aid, reason in [
         ("a-nonumber", "new-number"),
-        ("a-short", "not-longer"),
         ("a-missing", "no-candidate"),
-        ("a-frag", "short-para"),
-        ("a-incomplete", "incomplete-sentence"),
-        ("a-many", "too-many-paras")]:
+        ("a-frag", "incomplete-sentence"),
+        ("a-dup", "duplicate-only")]:
     ok(f"P45: {aid} → {reason}",
        f"body repair skip {aid}: {reason}" in log)
-ok("P45: 집계 라인 유지", "body repair: 1/7 fixed" in log)
+ok("P45: 집계 라인 유지", "body repair: 2/6 fixed" in log)
 
 print(f"test_p45: PASS {PASS} / FAIL {FAIL}")
 sys.exit(1 if FAIL else 0)
