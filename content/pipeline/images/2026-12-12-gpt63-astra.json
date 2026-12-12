@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "analysis": "gpt63-astra",
+  "title": "4. GPT-6.3 Astra 공개, 경쟁 구도 속 이름만 먼저",
+  "src": "/img/2026-12-12/gpt63-astra-e51f0236.webp",
+  "model": "Muse media pipeline (media.generate_image)",
+  "prompt": "Wide 16:9 abstract editorial illustration, flat modern vector style, dark indigo background with violet and cyan glow: two abstract glowing orbs made of connected neural nodes racing along parallel light trails toward a bright horizon, suggesting a new AI model entering a close competition. No people, no faces, no text, no letters, no numbers, no logos, no charts, no readable symbols.",
+  "prompt_hash": "e51f0236",
+  "alt": "신경망 노드로 이뤄진 두 개의 빛나는 구체가 빛의 궤적을 따라 나란히 달리는 추상 일러스트"
+}

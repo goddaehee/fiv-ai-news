@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "analysis": "ms-iis-patch",
+  "title": "2. MS, IIS 제로데이 긴급 패치 — 위험도 8.1점",
+  "src": "/img/2026-12-12/ms-iis-patch-ff1f2f57.webp",
+  "model": "Muse media pipeline (media.generate_image)",
+  "prompt": "Wide 16:9 abstract editorial illustration, flat modern vector style, slate blue and cyan palette with one warm orange accent: an abstract web server tower made of stacked rounded rectangles with a visible crack, a glowing circular patch seal being applied over the crack, small shield shapes around it suggesting an urgent security fix. No people, no faces, no text, no letters, no numbers, no logos, no charts, no readable symbols.",
+  "prompt_hash": "ff1f2f57",
+  "alt": "금이 간 서버 타워 위에 빛나는 원형 패치가 붙고 주변에 작은 방패들이 떠 있는 추상 일러스트"
+}

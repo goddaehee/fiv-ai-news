@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "analysis": "gitlab-agent-instructions",
+  "title": "5. 깃랩 워크 아이템 속 숨은 에이전트 지시문 발견",
+  "src": "/img/2026-12-12/gitlab-agent-instructions-a6f94f07.webp",
+  "model": "Muse media pipeline (media.generate_image)",
+  "prompt": "Wide 16:9 abstract editorial illustration, flat modern vector style, muted gray-blue palette with one red-orange accent: layered blank task cards and document sheets with a hidden glowing thread weaving secretly between the layers, a magnifying glass shape revealing the concealed thread, symbolizing hidden instructions found inside work items. The cards are completely blank. No people, no faces, no text, no letters, no numbers, no logos, no charts, no readable symbols.",
+  "prompt_hash": "a6f94f07",
+  "alt": "겹겹이 쌓인 빈 카드 사이로 숨은 붉은 실이 지나가고 돋보기가 이를 드러내는 추상 일러스트"
+}
