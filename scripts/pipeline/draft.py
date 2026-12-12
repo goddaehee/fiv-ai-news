@@ -2548,15 +2548,22 @@ def _repair_missing_summaries_round(issue: dict, snap: dict, chat_fn) -> bool:
     except (Exception, SystemExit) as e:
         print(f"[draft] summary repair call failed: {e}", file=sys.stderr)
         return False
-    fixed = 0
+    fixed = omitted = empty_or_short = headline_repeat = 0
     for b in missing:
         hid = _text(b.get("id"))
         headline = _text(b.get("headline") or b.get("title"))
         s = _text(sums.get(hid))
-        if s and len(s) >= 10 and s != headline:
+        if hid not in sums:
+            omitted += 1
+        elif not s or len(s) < 10:
+            empty_or_short += 1
+        elif s == headline:
+            headline_repeat += 1
+        else:
             b["summary"] = s[:400]
             fixed += 1
     print(f"[draft] summary repair: {fixed}/{len(missing)} fixed")
+    print(f"[draft] summary repair rejected: {omitted=} {empty_or_short=} {headline_repeat=}")
     return fixed == len(missing)
 
 
