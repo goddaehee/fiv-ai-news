@@ -776,15 +776,40 @@ def _src_title_tokens(title) -> set[str]:
             and not (t.isdigit() and set(t) == {"0"})}
 
 
+# P53: 본문 겹침에서 제외할 일반 토큰. _SIG_STOPLIST에서 회사명만 빼고
+# (회사명 겹침은 P52 결정대로 1차 선택에서 유지 — theblock 사례) 취약점
+# 종류 약어·일반어를 더한다. 실측 (2026-12-12호): Citrix NetScaler 패치
+# 기사가 IIS 분석 본문의 'RCE' 한 단어와 겹친다는 이유로 출처로 살았다.
+# RCE·XSS·CVE·CVSS 같은 약어와 zero-day·authentication bypass 같은
+# 일반어는 어떤 보안 기사에도 나올 수 있어 식별 신호가 아니다. 같은
+# 이야기의 두 보도는 회사·제품명을 공유하므로 이 제외가 정상 교차보도를
+# 막지 않는다.
+_GENERIC_TOPIC_TOKENS = (_SIG_STOPLIST - {
+    "openai", "anthropic", "google", "microsoft", "meta", "nvidia",
+}) | {
+    "rce", "xss", "csrf", "ssrf", "sqli", "xxe", "idor", "dos", "ddos",
+    "cve", "cvss", "zero", "day", "authentication", "bypass",
+    "remote", "code", "execution", "unauthenticated", "privilege",
+    "escalation", "overflow", "injection",
+    "allow", "allows", "allowed", "could", "may", "might",
+    "details", "published", "fix", "fixes", "fixed", "patched",
+    "patching", "release", "releases", "released",
+}
+
+
 def _source_overlap(a: dict, item: dict) -> int:
     """analysis 텍스트와 출처 아이템 제목의 핵심 토큰 겹침 수.
 
     P16: 출처-주장 연결의 결정적 백스톱. 한국어 본문에는 영문 고유명사
     (회사명·제품명)가 그대로 등장하므로, 제목 토큰이 본문에 하나도 없으면
-    그 출처는 다른 이야기의 아이템일 가능성이 높다."""
+    그 출처는 다른 이야기의 아이템일 가능성이 높다.
+    P53: 일반 토큰(RCE·patch 등)만 겹치는 것은 겹침으로 세지 않는다."""
     toks = _src_title_tokens(item.get("title"))
     if not toks:
         return 1  # 판정 불가(제목에 영문 토큰 없음) → 무관으로 보지 않는다
+    toks -= _GENERIC_TOPIC_TOKENS
+    if not toks:
+        return 0  # 제목이 일반어뿐이면 식별 근거가 없다
     # P27: ID 폴백 제목("2. nvidia-china-chips")은 겹침 계산에서 제외한다.
     # 폴백 제목의 영문 토큰이 본문과 무관하게 겹침을 만들어, 잘못 복사된
     # 출처를 "관련 있음"으로 살려낸다 (2026-11-20호 attempt 3).
@@ -854,7 +879,11 @@ _RARE_STOPLIST = _SIG_STOPLIST | {
     "lawsuit", "lawsuits", "suit", "suits",
     "settlement", "settlements",
     "complaint", "complaints", "court", "courts",
-}
+    # P53: 취약점 종류 약어·일반어 — 2026-12-12호 Citrix 기사가 본문
+    # 'RCE' 겹침으로 식별 겹침(_source_overlap_specific)까지 통과했다.
+    # _GENERIC_TOPIC_TOKENS와 같은 집합을 희귀 토큰 판정에서도 뺀다
+    # (회사명은 _SIG_STOPLIST로 이미 빠져 있다).
+} | _GENERIC_TOPIC_TOKENS
 
 
 def _shares_rare_token(item: dict, first: dict,
