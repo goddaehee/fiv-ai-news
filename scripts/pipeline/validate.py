@@ -454,6 +454,28 @@ def keynums_link_findings(issue: dict) -> list[dict]:
 _SRC_TOPIC_STOP = {
     "the", "a", "an", "of", "to", "in", "for", "on", "with", "and", "or",
     "as", "at", "by", "is", "are", "its", "it", "ai",
+    # P53: draft._GENERIC_TOPIC_TOKENS와 같은 일반어 — 취약점 종류
+    # 약어(RCE·CVE·CVSS 등)와 사건 일반어만 겹치는 출처는 같은 이야기로
+    # 보지 않는다 (2026-12-12호 Citrix 기사가 IIS 분석 본문의 'RCE'
+    # 한 단어로 SRC-TOPIC을 통과했다). 회사명은 식별 신호로 남긴다.
+    "work", "works", "working", "race", "life", "great", "this", "that",
+    "will", "says", "news", "first", "more", "than", "then", "over",
+    "under", "after", "before", "about", "into", "their", "there",
+    "these", "those", "being", "using", "used", "make", "makes", "made",
+    "take", "takes", "just", "like", "even", "also", "back", "well",
+    "much", "many", "most", "other", "another", "every", "with", "from",
+    "critical", "emergency", "patch", "patches", "vulnerability",
+    "vulnerabilities", "flaw", "flaws", "attack", "attacks", "breach",
+    "security", "exploited", "exploit", "hack", "hacked", "hackers",
+    "malware", "warning", "warns", "alert", "update", "updates",
+    "report", "reports",
+    "rce", "xss", "csrf", "ssrf", "sqli", "xxe", "idor", "dos", "ddos",
+    "cve", "cvss", "zero", "day", "authentication", "bypass",
+    "remote", "code", "execution", "unauthenticated", "privilege",
+    "escalation", "overflow", "injection",
+    "allow", "allows", "allowed", "could", "may", "might",
+    "details", "published", "fix", "fixes", "fixed", "patched",
+    "patching", "release", "releases", "released",
 }
 
 
