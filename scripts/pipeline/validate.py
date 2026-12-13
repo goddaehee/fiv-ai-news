@@ -1818,22 +1818,17 @@ def _input_number_count(a: dict, collected_by_url: dict | None) -> int | None:
     return len(cand)
 
 
-def _numbers_grounded_detail(a: dict, collected_by_url: dict | None) -> dict:
-    """P9: 수치 근거 대조의 상세 진단 (feedback sidecar용).
+def _scan_allowed_numbers(a: dict, collected_by_url: dict | None):
+    """허용 수치 집합 스캔: (canon 집합, 허용 표면 원문, 조인 여부).
 
     P7 (Claude Critical): 출력 수치가 입력 summary에 실제로 있는지 대조.
-    P8: grounding 범위 확장 + 단위 정규화.
-    P9: 진단용 상세 정보 반환 — 위반 위치(field)와 허용 수치 원문(raw).
-
-    반환:
-      {"grounded": bool, "joined": bool,
-       "bad": [{"raw": str, "fields": [str]}],  # 입력에 없는 수치 + 검출 위치
-       "allowed_raw": [str]}                    # 입력에서 확인된 수치 표면 (원문 그대로)
-    조인 불가(collected_by_url=None·URL 불일치)면 grounded=True, joined=False → 검사 생략.
+    P8: grounding 범위 확장 + 단위 정규화. 범위는 인용 출처 아이템에
+    같은 이야기 아이템(P26 엄격 기준)·LLM 가시 페이로드 아이템(P27)을
+    더한 것으로, NUMBERS-UNGROUNDED 판정과 본문 수리 가드가 공유한다.
+    조인 불가(collected_by_url=None·URL 불일치)면 matched=False.
     """
-    out: dict = {"grounded": True, "joined": False, "bad": [], "allowed_raw": []}
     if not collected_by_url:
-        return out
+        return set(), [], False
     # 입력 title+summary들의 수치 집합 (P8: _canon_num 정규화)
     # P8: 하이픈을 공백으로 전처리한 뒤 매칭 (예: "120-billion" → "120 billion")
     input_nums: set[str] = set()
@@ -1852,7 +1847,7 @@ def _numbers_grounded_detail(a: dict, collected_by_url: dict | None) -> dict:
         seen_cores.add(core)
         scan_items.append(it)
     if not matched:
-        return out
+        return set(), [], False
     # P26: 허용 집합을 같은 스토리 그룹의 수집 아이템까지 넓힌다.
     # analysis 출처에 없는 교차보도 아이템의 수치가 본문에 정확히 번역돼도
     # 차단되던 오탐 (2026-11-19호: $81.3 Billion → 813억이 미근거 차단).
@@ -2131,6 +2126,27 @@ def _numbers_grounded_detail(a: dict, collected_by_url: dict | None) -> dict:
             continue
         if _v >= 10000:
             input_nums.add(f"mag:{(_v // 10000) * 10000}")
+    return input_nums, allowed_raw, True
+
+
+def allowed_number_canons(a: dict, collected_by_url: dict | None) -> set[str] | None:
+    """NUMBERS-UNGROUNDED 판정과 같은 범위의 허용 수치 canon 집합.
+
+    draft 본문 수리(덧붙이기)가 validate와 같은 잣대로 후보 문장의
+    수치를 거르기 위해 공유한다. 인용 출처에 조인할 수 없으면 None —
+    호출측은 기존 본문 표기만으로 보수적으로 판정한다."""
+    nums, _raw, matched = _scan_allowed_numbers(a, collected_by_url)
+    return nums if matched else None
+
+
+def _numbers_grounded_detail(a: dict, collected_by_url: dict | None) -> dict:
+    """P9: 수치 근거 대조의 상세 진단 (feedback sidecar용). 허용 집합은
+    _scan_allowed_numbers가 만들고, 여기서는 출력 수치와 대조만 한다."""
+    out: dict = {"grounded": True, "joined": False, "bad": [], "allowed_raw": []}
+    input_nums, allowed_raw, matched = _scan_allowed_numbers(
+        a, collected_by_url)
+    if not matched:
+        return out
     out["joined"] = True
     out["allowed_raw"] = allowed_raw
     # 출력 수치 추출 — 필드별 (위치 추적용). P8: extra 포함.

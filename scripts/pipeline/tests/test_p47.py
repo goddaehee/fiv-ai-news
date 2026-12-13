@@ -5,7 +5,7 @@
 '고쳤'지만, 채택 기준이 "더 길어짐"이라 3개가 561~592자에서 멈췄다.
 문턱(600자)에 못 닿은 수리는 반쪽짜리다.
 
-대응: ① 요청·프롬프트에 목표(620자)와 부족분을 명시하고, ② 1회전
+대응: ① 요청·프롬프트에 목표(700자)와 부족분을 명시하고, ② 1회전
 뒤에도 미달이 남으면 현재 본문 기준으로 최대 2회전까지 반복한다.
 ③ 가드(신규 수치 금지·문단 80자·완결 문장)는 회전마다 그대로 적용
 하고, 분석별 도달 여부는 report·로그·sidecar에 남긴다. 호출 자체가
@@ -66,23 +66,16 @@ def _two_stage_chat(user):
     _calls["n"] += 1
     req = json.loads(user)
     _calls["reqs"].append(req)
-    bodies = {}
+    additions = {}
     for r in req["analyses"]:
         a = next(x for x in ISSUE["analysis"] if x["id"] == r["id"])
-        paras = []
-        for p in r["body"]:
-            if len(p) < 80 and paras:
-                paras[-1] += " " + p
-            else:
-                paras.append(p)
         if _calls["n"] == 1:
             first = a["takeaway"].split(". ")[0].rstrip(".") + "."
-            paras[-1] = paras[-1] + " " + first
+            additions[r["id"]] = [first]
         else:
-            paras.append((a["takeaway"] + " "
-                          + _brief[a["id"]]["summary"]).strip())
-        bodies[r["id"]] = paras
-    return json.dumps({"bodies": bodies}, ensure_ascii=False)
+            additions[r["id"]] = [(a["takeaway"] + " "
+                                   + _brief[a["id"]]["summary"]).strip()]
+    return json.dumps({"additions": additions}, ensure_ascii=False)
 
 
 _iss = _fresh()
@@ -104,9 +97,10 @@ ok("수리 후 BODY-TOTAL 0건",
 # --- 요청 페이로드: 목표·부족분이 명시된다 ------------------------------------
 _r0 = _calls["reqs"][0]["analyses"][0]
 _a0 = next(x for x in ISSUE["analysis"] if x["id"] == _r0["id"])
-ok("요청에 target=620 명시", _r0.get("target") == 620)
+ok("요청에 target=700 명시", _r0.get("target") == 700)
 ok("요청 deficit은 목표 기준 부족분",
-   _r0.get("deficit") == 620 - _body_total(_a0))
+   _r0.get("deficit") == 700 - _body_total(_a0))
+ok("요청에 number_mentions가 실린다", "number_mentions" in _r0)
 
 # --- 끝까지 안 늘면 정확히 2회전에서 멈춘다 ------------------------------------
 def _para(seed: str, n: int = 150) -> str:
@@ -130,7 +124,8 @@ _n_calls = {"n": 0}
 def _echo_chat(user):
     _n_calls["n"] += 1
     req = json.loads(user)
-    return json.dumps({"bodies": {r["id"]: r["body"] for r in req["analyses"]}},
+    return json.dumps({"additions": {r["id"]: r["body"]
+                                     for r in req["analyses"]}},
                       ensure_ascii=False)
 
 
@@ -141,7 +136,8 @@ ok("안 늘어나는 수리는 채택 0건",
 ok("호출은 최대 2회", _n_calls["n"] == 2)
 ok("미달 기록이 남는다",
    _rep2 and _rep2[0]["reached"] is False
-   and [r["result"] for r in _rep2[0]["rounds"]] == ["not-longer", "not-longer"])
+   and [r["result"] for r in _rep2[0]["rounds"]]
+   == ["duplicate-only", "duplicate-only"])
 
 # --- 호출 실패면 반복하지 않는다 ----------------------------------------------
 _b_calls = {"n": 0}
@@ -168,10 +164,10 @@ def _hallucinate_second(user):
     _h_calls["n"] += 1
     req = json.loads(user)
     if _h_calls["n"] == 1:
-        return json.dumps({"bodies": {r["id"]: r["body"]
-                                      for r in req["analyses"]}},
+        return json.dumps({"additions": {r["id"]: r["body"]
+                                         for r in req["analyses"]}},
                           ensure_ascii=False)
-    return json.dumps({"bodies": {r["id"]: [
+    return json.dumps({"additions": {r["id"]: [
         "이번 사건은 보안 점수 9.8점을 기록하며 업계의 주목을 받았습니다. "
         "수치가 보여주는 위험도는 기존 사례와 비교해도 높은 편에 속합니다. "
         "각 기관은 후속 공지를 통해 대응 방향을 밝히겠다고 전했습니다.",
@@ -185,11 +181,14 @@ def _hallucinate_second(user):
 
 
 _rep4: list = []
-ok("2회전 환각 수치는 거부",
-   _repair_short_bodies(copy.deepcopy(_syn), _syn_snap, _hallucinate_second,
-                        report_out=_rep4) == 0)
-ok("2회전 거절 사유가 new-number로 기록된다",
-   _rep4 and _rep4[0]["rounds"][1]["result"] == "new-number")
+_syn_h = copy.deepcopy(_syn)
+ok("2회전 환각 수치 문장만 빠지고 나머지는 채택",
+   _repair_short_bodies(_syn_h, _syn_snap, _hallucinate_second,
+                        report_out=_rep4) == 1)
+ok("9.8점은 본문에 안 들어간다",
+   "9.8점" not in " ".join(_syn_h["analysis"][0]["body"]))
+ok("2회전 dropped에 new-number 기록",
+   _rep4 and _rep4[0]["rounds"][1]["dropped"].get("new-number") == 1)
 
 # --- sidecar: 도달 여부가 구조화돼 남는다 ---------------------------------------
 with tempfile.TemporaryDirectory() as td:
@@ -207,7 +206,7 @@ ok("프롬프트에 target·deficit 지시", "deficit(부족분)" in _src)
 ok("main이 report_out을 넘기고 sidecar를 쓴다",
    "report_out=_body_report" in _src
    and "_write_body_repair_sidecar(pipe" in _src)
-ok("반복 상한은 2회전", "for round_no in (1, 2):" in _src)
+ok("반복 상한은 max_rounds", "range(1, max_rounds + 1)" in _src)
 
 print(f"P47 tests: {PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)

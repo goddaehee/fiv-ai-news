@@ -115,7 +115,7 @@ with tempfile.TemporaryDirectory() as td:
     ok("draft 실패 attempt는 hard_total None", by_att[3]["hard_total"] is None)
     ok("동률이면 최신 attempt 2", run.pick_best_attempt(profiles, 3) == 2)
 
-# --- 최고가 마지막 attempt면 되살리지 않는다 ----------------------------------
+# --- 최고가 마지막 attempt면 차순위를 후보로 --------------------------------
 with tempfile.TemporaryDirectory() as td:
     pipe = Path(td)
     _write_snapshot(pipe, 1)
@@ -123,7 +123,7 @@ with tempfile.TemporaryDirectory() as td:
     _write_sidecar(pipe, 1, _err("BODY-TOTAL", 5))
     _write_sidecar(pipe, 2, _err("BODY-TOTAL", 1))
     profiles = run.collect_attempt_profiles(pipe, DATE, [_entry(1), _entry(2)])
-    ok("최고=마지막이면 선택 없음", run.pick_best_attempt(profiles, 2) is None)
+    ok("최고=마지막이면 차순위가 후보", run.pick_best_attempt(profiles, 2) == 1)
     ok("후보가 전혀 없으면 선택 없음", run.pick_best_attempt([], 3) is None)
 
 # --- draft_with_retry가 attempt마다 스냅샷을 남긴다 ---------------------------
@@ -160,18 +160,12 @@ def _fake_chat(issue):
 
     def fake(user):
         req = json.loads(user)
-        bodies = {}
+        additions = {}
         for r in req["analyses"]:
             a = next(x for x in issue["analysis"] if x["id"] == r["id"])
-            paras = []
-            for p in a["body"]:
-                if len(p) < 80 and paras:
-                    paras[-1] += " " + p
-                else:
-                    paras.append(p)
-            paras.append((a["takeaway"] + " " + brief[a["id"]]["summary"]).strip())
-            bodies[r["id"]] = paras
-        return json.dumps({"bodies": bodies}, ensure_ascii=False)
+            additions[r["id"]] = [(a["takeaway"] + " "
+                                   + brief[a["id"]]["summary"]).strip()]
+        return json.dumps({"additions": additions}, ensure_ascii=False)
 
     return fake
 
