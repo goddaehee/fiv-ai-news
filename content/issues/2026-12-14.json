@@ -134,6 +134,15 @@
           "kind": "news",
           "origin_url": "https://www.wxxv25.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-14/mdot-breach-6fd64f3b.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "위에서 본 고속도로 교차로 위에 금 간 반투명 방패가 떠 있고 틈으로 빛줄기가 새어 나오는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -179,6 +188,15 @@
           "kind": "news",
           "origin_url": "https://www.proactiveinvestors.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-14/anthropic-ceo-unknown-58447ba9.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "투명한 유리 상자 안에 빛나는 연결망이 얽혀 있고 가운데는 어둡게 가려진 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -222,6 +240,15 @@
           "url": "https://www.techpowerup.com/355779/fenris-creations-confirms-eve-online-and-eve-vanguard-account-data-breach",
           "kind": "news",
           "origin_url": "https://www.techpowerup.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-14/eve-online-breach-e3312e2e.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "별 사이의 우주선 실루엣과 빛나는 지문 무늬가 닳은 붉은 실로 이어진 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -268,6 +295,15 @@
           "kind": "news",
           "origin_url": "https://www.washingtonexaminer.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-14/amodei-60minutes-3088321a.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "스튜디오 조명 아래 방송 마이크와 빛과 그림자로 갈린 구체 사이에 모래시계가 있는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -306,6 +342,15 @@
           "url": "https://7news.com.au/business/bunnings/bunnings-discovers-further-data-breach-affecting-customer-information-in-cyberattack-c-23295742",
           "kind": "news",
           "origin_url": "https://7news.com.au"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-14/bunnings-breach-1b28596a.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "빈 상자가 쌓인 창고 선반 앞에 금 간 자물쇠가 있고 뒤에서 빛줄기가 새어 나오는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }

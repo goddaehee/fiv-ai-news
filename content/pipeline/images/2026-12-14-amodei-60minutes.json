@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-14",
+  "analysis": "amodei-60minutes",
+  "title": "60분 인터뷰가 담은 AI 약속과 위험",
+  "src": "/img/2026-12-14/amodei-60minutes-3088321a.webp",
+  "model": "Muse media pipeline (media.generate_image)",
+  "prompt": "Wide 16:9 abstract editorial illustration, flat modern vector style, warm amber and deep navy palette: a vintage broadcast microphone silhouette under a soft studio spotlight on one side, and a glowing abstract orb split between bright golden light and dark shadow on the other side, an hourglass shape between them, suggesting a television interview weighing the promise and risk of AI. No people, no faces, no text, no letters, no numbers, no logos, no charts, no readable symbols, no clock numerals.",
+  "prompt_hash": "3088321a",
+  "alt": "스튜디오 조명 아래 방송 마이크와 빛과 그림자로 갈린 구체 사이에 모래시계가 있는 추상 일러스트"
+}
