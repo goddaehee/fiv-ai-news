@@ -1655,9 +1655,11 @@ except ImportError:
             r"\d+(?:\.\d+)?(?:\s*(?:조|억|만|천|백|십))*\s*분\s*의"
             r"(?=\s*\d+(?:\.\d+)?\s*(?:분|시간|일|초|개|명|건|회|달러|원|%|배|억|만|조|천))",
             "분수", t)
-        return re.sub(
+        t = re.sub(
             r"\d+(?:\.\d+)?(?:\s*(?:조|억|만|천|백|십))*\s*분\s*의\s*\d+(?:\.\d+)?",
             "분수", t)
+        # P54: "1인당" 마스킹 (draft.normalize_num_text와 동일 유지).
+        return re.sub(r"(?<![\d.,])1인당", "인당", t)
 
 
 # P10: 크기(magnitude) 단위 → 10의 거듭제곱 지수.
@@ -1977,6 +1979,18 @@ def _scan_allowed_numbers(a: dict, collected_by_url: dict | None):
     except Exception:
         pass
     for it in scan_items:
+        # P54: 인용 아이템 발행일의 '일' 숫자 허용. payload의 published_ko
+        # ("12/12 05:16")를 본 LLM이 "12월 12일 보도했습니다"로 옮기는 것은
+        # 정확한 변환인데, 허용 집합은 title+summary만 스캔해 "12일"이
+        # 미근거로 차단됐다 (2026-12-13호 attempt 2, 두 분석 동시 차단).
+        # P20 월-일 브리지와 같은 성격 — 날짜 숫자는 기간 표기와 구분할 수
+        # 없다는 잔존 리스크도 같다.
+        _pm = re.match(r"^\d{4}-\d{2}-(\d{2})", str(it.get("published") or ""))
+        if _pm:
+            _day = f"{int(_pm.group(1))}일"
+            if _day not in input_nums:
+                input_nums.add(_day)
+                allowed_raw.append(str(it.get("published"))[:10])
         item_texts: list[str] = []
         # P8: title도 스캔 (payload에 title이 들어가므로)
         for text in (it.get("title") or "", it.get("summary") or ""):
@@ -2161,12 +2175,60 @@ def allowed_number_canons(a: dict, collected_by_url: dict | None) -> set[str] | 
     return nums if matched else None
 
 
-def _numbers_grounded_detail(a: dict, collected_by_url: dict | None) -> dict:
+def _issue_number_context(analyses: list[dict],
+                          collected_by_url: dict | None) -> list[tuple]:
+    """analysis별 (허용 집합, 허용 원문, 조인 여부, 교차 허용 집합).
+
+    P54: 같은 호 다른 analysis가 자기 근거로 이미 밝힌 수치를 교차
+    인용하는 경우를 허용한다. 2026-12-13호에서 버진애틀랜틱·LOT
+    분석이 같은 APEXX 침해의 라이언에어 피해 "약 50만 명"을 비교로
+    인용했는데, 그 수치는 같은 호 라이언에어 분석 본문에 근거와 함께
+    실려 있는데도 인용 쪽 출처 범위를 벗어나 차단됐다 (두 실행
+    attempt 1~2 공통). 조건은 둘 다 충족할 때만이다 — 다른 analysis의
+    본문·불릿·시사점·extra에 실제로 등장할 것, 그리고 그 analysis의
+    허용 집합(자기 입력 근거)에 있을 것. 호 어디에도 근거 없이 등장한
+    수치나, 입력에만 있고 호가 밝히지 않은 수치는 여전히 차단된다.
+    """
+    scans = [_scan_allowed_numbers(a, collected_by_url) for a in analyses]
+    grounded_stated: list[set[str]] = []
+    for a, (nums, _raw, matched) in zip(analyses, scans):
+        stated: set[str] = set()
+        if matched:
+            for field in ("bullets", "body", "takeaway", "extra"):
+                v = a.get(field)
+                text = (" ".join(str(x) for x in v)
+                        if isinstance(v, list) else str(v or ""))
+                for m in NUM_RE_VALIDATE.finditer(_normalize_num_text(text)):
+                    c = _canon_num(m.group(0))
+                    if c in nums:
+                        stated.add(c)
+        grounded_stated.append(stated)
+    out = []
+    for i, (nums, raw, matched) in enumerate(scans):
+        extra: set[str] = set()
+        for j, g in enumerate(grounded_stated):
+            if j != i:
+                extra |= g
+        out.append((nums, raw, matched, extra))
+    return out
+
+
+def _numbers_grounded_detail(a: dict, collected_by_url: dict | None,
+                             _scan: tuple | None = None,
+                             extra_allowed: set[str] | None = None) -> dict:
     """P9: 수치 근거 대조의 상세 진단 (feedback sidecar용). 허용 집합은
-    _scan_allowed_numbers가 만들고, 여기서는 출력 수치와 대조만 한다."""
+    _scan_allowed_numbers가 만들고, 여기서는 출력 수치와 대조만 한다.
+    P54: _scan/extra_allowed는 _issue_number_context가 미리 계산해 넘긴다
+    (스캔 재계산 방지 + 교차 인용 허용)."""
     out: dict = {"grounded": True, "joined": False, "bad": [], "allowed_raw": []}
-    input_nums, allowed_raw, matched = _scan_allowed_numbers(
-        a, collected_by_url)
+    if _scan is not None:
+        input_nums, allowed_raw, matched = _scan
+        input_nums = set(input_nums)
+    else:
+        input_nums, allowed_raw, matched = _scan_allowed_numbers(
+            a, collected_by_url)
+    if extra_allowed:
+        input_nums |= extra_allowed
     if not matched:
         return out
     out["joined"] = True
@@ -2193,9 +2255,13 @@ def _numbers_grounded_detail(a: dict, collected_by_url: dict | None) -> dict:
     return out
 
 
-def _numbers_grounded(a: dict, collected_by_url: dict | None) -> tuple[bool, list[str]]:
+def _numbers_grounded(a: dict, collected_by_url: dict | None,
+                      _scan: tuple | None = None,
+                      extra_allowed: set[str] | None = None,
+                      ) -> tuple[bool, list[str]]:
     """P9 이전 API 호환 래퍼. 반환: (grounded 여부, 입력에 없는 수치 목록)."""
-    d = _numbers_grounded_detail(a, collected_by_url)
+    d = _numbers_grounded_detail(a, collected_by_url, _scan=_scan,
+                                 extra_allowed=extra_allowed)
     return d["grounded"], [b["raw"] for b in d["bad"]]
 
 
@@ -2332,11 +2398,15 @@ def collect_structured_errors(issue: dict, collected_by_url: dict | None) -> lis
                     if isinstance(x, str)
                 ],
             })
+    _num_ctx = _issue_number_context(analyses, collected_by_url)
     for i, a in enumerate(analyses):
         status = _slot_status(a)
         if not status["numbers"]:
             continue
-        d = _numbers_grounded_detail(a, collected_by_url)
+        _nums, _raw, _matched, _extra = _num_ctx[i]
+        d = _numbers_grounded_detail(
+            a, collected_by_url, _scan=(_nums, _raw, _matched),
+            extra_allowed=_extra)
         if not d["joined"] or d["grounded"]:
             continue
         fields = sorted({f for b in d["bad"] for f in b["fields"]})
@@ -2633,11 +2703,15 @@ def check_depth(issue: dict, collected_by_url: dict | None = None, *, monitor: b
     # P7 (Claude Critical): 수치 근거 대조 — 출력 수치가 입력 summary에 실제로 있는지 검사.
     # numbers 슬롯이 채워진 경우에만 검사 (비어 있으면 위 P2 excused 로직이 담당).
     # 입력에 없는 수치를 지어내면 NUMBERS-UNGROUNDED error로 발행 차단.
+    _num_ctx = _issue_number_context(analyses, collected_by_url)
     for i, a in enumerate(analyses):
         status = _slot_status(a)
         if not status["numbers"]:
             continue
-        grounded, bad = _numbers_grounded(a, collected_by_url)
+        _nums, _raw, _matched, _extra = _num_ctx[i]
+        grounded, bad = _numbers_grounded(
+            a, collected_by_url, _scan=(_nums, _raw, _matched),
+            extra_allowed=_extra)
         if not grounded:
             errors.append(
                 f"analysis[{i}].numbers: 입력에 없는 수치 {len(bad)}개 검출 "
