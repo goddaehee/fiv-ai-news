@@ -784,6 +784,20 @@ _TYPO_MIXED = re.compile(r"[A-Za-z][가-힣][A-Za-z]")
 _TYPO_CJK = re.compile(r"[\u4e00-\u9fff]+")
 _TYPO_CJK_ALLOW = frozenset("美立法")
 
+# P55: 혼합 오타·자기수정 흔적 게이트 (TYPO-001 확장).
+# (1) 한글 음절 뒤에 영문 소문자가 2자 이상 붙는 혼합 표기 — 2026-12-14호
+# "번nings"(Bunnings를 한글로 쓰다 만 형태)가 브리핑·본문·시사점 등
+# 6곳에 그대로 발행됐다. 기존 _TYPO_MIXED는 영문-한글-영문 순서만 봐서
+# 이 방향을 놓쳤다. 발행본 전수에서 이 패턴은 쌍blind(09-29)·유료wall
+# (10-26)·재gx(11-30)·번nings(12-14) 전부 결함이었고 정상 표기는 0건 —
+# 오픈AI·챗GPT·마이크로VM 같은 정상 혼합은 대문자 약어라 걸리지 않는다.
+# (2) 한글 뒤 "..." 자기수정 흔적 — 2026-12-15호 본문 "사이브...
+# 사이버공격"처럼 쓰다 만 단어를 지우지 않고 다시 쓴 자국이 발행됐다.
+# 발행본 전수에서 한글 뒤 "..."는 이 1건뿐이고, 헤드라인 관용 말줄임은
+# "…"(U+2026) 한 글자로 쓰므로 그쪽은 허용한다.
+_TYPO_MIXED2 = re.compile(r"[가-힣][a-z]{2,}")
+_TYPO_SELF_CORRECT = re.compile(r"[가-힣]\.\.\.")
+
 
 def _typo_findings(issue: dict) -> list[dict]:
     """오타 검출 상세. 반환: [{loc, field, token}] (loc은 사람이 읽는 위치)."""
@@ -795,25 +809,28 @@ def _typo_findings(issue: dict) -> list[dict]:
             return
         if "\ufffd" in t:
             out.append({"loc": loc, "field": field, "token": "�"})
-        for m in _TYPO_MIXED.finditer(t):
+
+        def token_around(m) -> str:
             s = m.start()
             while s > 0 and not t[s - 1].isspace() and m.start() - s < 12:
                 s -= 1
             e = m.end()
             while e < len(t) and not t[e].isspace() and e - m.end() < 12:
                 e += 1
-            out.append({"loc": loc, "field": field, "token": t[s:e]})
+            return t[s:e]
+
+        for m in _TYPO_MIXED.finditer(t):
+            out.append({"loc": loc, "field": field, "token": token_around(m)})
+        # P55: 한글+영문 소문자 혼합 표기와 "..." 자기수정 흔적.
+        for pat in (_TYPO_MIXED2, _TYPO_SELF_CORRECT):
+            for m in pat.finditer(t):
+                out.append({"loc": loc, "field": field,
+                            "token": token_around(m)})
         # P30: 허용 약어(美·立法)를 뺀 CJK 통합한자가 남아 있으면 혼입.
         for m in _TYPO_CJK.finditer(t):
             if all(ch in _TYPO_CJK_ALLOW for ch in m.group(0)):
                 continue
-            s = m.start()
-            while s > 0 and not t[s - 1].isspace() and m.start() - s < 12:
-                s -= 1
-            e = m.end()
-            while e < len(t) and not t[e].isspace() and e - m.end() < 12:
-                e += 1
-            out.append({"loc": loc, "field": field, "token": t[s:e]})
+            out.append({"loc": loc, "field": field, "token": token_around(m)})
 
     scan("title", "title", issue.get("title"))
     scan("heroline", "heroline", issue.get("heroline"))
