@@ -54,7 +54,7 @@ export function Archive({ months, total }: { months: Month[]; total: number }) {
       {filtered.map(({ month, items }) => {
         const [y, m] = month.split("-");
         return (
-          <details key={month} className="archive-month" open={month === months[0]?.month}>
+          <details key={`${q}:${month}`} className="archive-month" open={Boolean(q) || month === months[0]?.month}>
             <summary>
               {y}년 {Number(m)}월
               <span>{items.length}호</span>
