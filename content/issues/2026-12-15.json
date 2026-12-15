@@ -115,6 +115,15 @@
           "kind": "news",
           "origin_url": "https://thenationaldesk.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-15/ms-ai-regulation-b4dec1bb.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "유리 기업 빌딩 옆 투명한 보호 틀 안에 빛나는 인공지능 구체가 놓인 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -144,6 +153,15 @@
           "handle": "BleepingComputer",
           "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-15/akira-takedown-ad5a3d02.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "케이블이 끊긴 서버들과 깨진 자물쇠, 봉인된 상자가 있는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -177,6 +195,15 @@
           "kind": "news",
           "origin_url": "https://www.finextra.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-15/ajbell-breach-bbe83a84.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "금 간 투명 돔 안에서 안쪽 금고는 온전히 빛나고 틈으로 빛줄기가 새는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -206,6 +233,15 @@
           "handle": "BleepingComputer",
           "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-15/mailbird-malware-7f501d2b.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "컨베이어 위 똑같은 봉투들 중 하나 안에 어두운 벌레 모양 그림자가 숨은 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -238,6 +274,15 @@
           "handle": "TechCrunch AI",
           "url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-15/perplexity-35b-c8801b94.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "컴퓨터 칩 위로 빛줄기가 모이며 떠오르는 검색 구체와 계단식 플랫폼의 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }
