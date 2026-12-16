@@ -143,6 +143,15 @@
           "kind": "news",
           "origin_url": "https://abc7ny.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-16/metlife-breach-c10ee43d.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "갈라진 투명 우산 돔에서 빛나는 데이터 방울이 새어 나오는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -177,6 +186,15 @@
           "handle": "BleepingComputer",
           "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-16/mailbird-malware-3d06c286.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "깨끗한 봉투와 픽셀이 깨지며 검은 벌레 형상이 드러나는 봉투가 나란히 있는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -217,6 +235,15 @@
           "kind": "news",
           "origin_url": "https://www.mlex.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-16/evolve-ny-ag-91a9f852.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "법원 기둥 옆 저울 한쪽에 봉인된 봉투와 금화 더미가 놓인 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -256,6 +283,15 @@
           "kind": "news",
           "origin_url": "https://www.fool.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-16/anthropic-nasdaq-a347a360.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "황금 고리에 둘러싸인 빛나는 수정 봉우리로 오르는 돌계단이 있는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -292,6 +328,15 @@
           "kind": "news",
           "origin_url": "https://www.npr.org"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-16/woolworths-attack-841846ab.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "갈라진 데이터베이스 원통에서 빛나는 구슬이 장바구니 쪽으로 쏟아지는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -317,6 +362,15 @@
           "handle": "TechCrunch AI",
           "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-16/nvidia-china-pause-6b362159.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "닫힌 게이트 앞에 멈춘 팔레트 위 마이크로칩과 일시정지 막대가 있는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }
