@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-17",
+  "analysis": "cisco-vpn-rce",
+  "title": "2. 시스코 방화벽 최대 등급 취약점, 실제 공격에 악용",
+  "src": "/img/2026-12-17/cisco-vpn-rce-64570fa8.webp",
+  "model": "Muse media pipeline (media.image_gen)",
+  "prompt": "Abstract editorial illustration, wide 16:9 composition: a massive digital fortress wall made of dark geometric blocks with a bright glowing crack splitting through its center, a luminous tunnel of light passing through the breach, red and cyan warning glow, flat modern vector style with soft gradients, concept of a critical network security vulnerability, no people, no faces, no text, no letters, no numbers, no logos, no charts, no graphs",
+  "prompt_hash": "64570fa8",
+  "alt": "어두운 디지털 성벽이 붉게 갈라지고 그 틈으로 빛의 터널이 뚫린 추상 일러스트"
+}

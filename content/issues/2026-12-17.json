@@ -137,6 +137,15 @@
           "kind": "news",
           "origin_url": "https://www.mlex.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-17/states-ai-lawsuit-fca1b5a2.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "고전 기둥과 저울, 방패 안에 든 빛나는 신경망 구체를 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -172,6 +181,15 @@
           "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
           "kind": "news"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-17/cisco-vpn-rce-64570fa8.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "어두운 디지털 성벽이 붉게 갈라지고 그 틈으로 빛의 터널이 뚫린 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -202,6 +220,15 @@
           "url": "https://www.courthousenews.com/labcorp-hit-with-class-actions-after-hackers-claim-responsibility-for-data-breach",
           "kind": "news",
           "origin_url": "https://www.courthousenews.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-17/labcorp-breach-lawsuits-792794aa.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "실험실 유리병 앞의 투명 방패가 깨져 빛나는 입자가 새어 나오는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -251,6 +278,15 @@
           "kind": "news",
           "origin_url": "https://www.politico.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-17/google-1b-school-settlement-8a1184b0.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "투명 돔 아래 학교 건물과 빛나는 돋보기, 토글 스위치가 떠 있는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -292,6 +328,15 @@
           "url": "https://www.bloomberg.com/news/videos/2026-12-17/anthropic-seeks-17-billion-for-nvidia-chips-sources-video",
           "kind": "news",
           "origin_url": "https://www.bloomberg.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-17/anthropic-17b-chip-financing-47cd86f2.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "빛나는 컴퓨터 칩으로 황금빛 흐름과 동전 모양 원반이 흘러드는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }
