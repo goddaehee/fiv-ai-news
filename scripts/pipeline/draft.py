@@ -1435,7 +1435,12 @@ def thicken_body(body: list[str], bullets: list[str],
     앞당긴다(merge_bullets). 80자 미만 불릿을 새 문단으로 붙이면
     BODY-LENGTH(문단 80자 미만 hard)에 새로 걸리므로, 짧은 불릿은
     완결된 마지막 문단 끝에 이어 붙이고 80자 이상일 때만 새 문단으로
-    둔다. 마지막 문단이 조각 문장이면 짧은 불릿은 붙이지 않는다."""
+    둔다. 마지막 문단이 조각 문장이면 짧은 불릿은 붙이지 않는다.
+    P56: 병합 시점을 본문 수리 뒤 최후 수단으로 미룬다 — normalize에서
+    먼저 병합하면 620자 이상이 돼 LLM 본문 수리가 발동하지 않고, 불릿
+    문장이 본문 끝에 그대로 반복된 채 발행됐다 (2026-12-17호 분석
+    5건 전부). 호출측은 _merge_bullets_last_resort로 수리 뒤에만
+    병합한다."""
     out = [(raw or "").strip() for raw in (body or [])]
     out = [p for p in out[:6] if p]
     i = 1
@@ -1474,6 +1479,27 @@ def thicken_body(body: list[str], bullets: list[str],
             joined += " " + b
             total += len(b)
     return out
+
+
+def _merge_bullets_last_resort(issue: dict) -> int:
+    """P56: 본문 수리 뒤에도 600자 미만인 분석만 불릿 병합으로 구제한다.
+
+    thicken_body의 병합은 합계 600자 미만일 때만 동작하므로, 수리가
+    성공한 분석은 건드리지 않는다. 병합이 실제로 일어난 분석 수를
+    돌려준다."""
+    changed = 0
+    for a in _list(issue.get("analysis")):
+        if not isinstance(a, dict) or not isinstance(a.get("body"), list):
+            continue
+        before = [_text(x) for x in a["body"] if _text(x)]
+        after = thicken_body(
+            before,
+            [_text(x) for x in _list(a.get("bullets")) if _text(x)],
+            merge_bullets=True)
+        if after != before:
+            a["body"] = after
+            changed += 1
+    return changed
 
 
 def thicken_take(take: str, bullets: list[str], title: str) -> str:
@@ -2022,9 +2048,11 @@ def normalize(issue: dict, snap: dict | None = None,
     합성 대신 SchemaError를 던져 재시도 피드백에 포함시킨다
     (DUP-001 유령 에러 원천 제거).
     P27: thicken_body가 본문 600자 미만인 분석에 완결 문장 불릿을
-    병합한다 (결정적 확장). 결정적 수정 묶음 1단계부터 최종 attempt뿐
-    아니라 2차 attempt부터(attempt>=2) 병합한다. 1차 attempt는 LLM이
-    스스로 길게 쓰도록 둔다.
+    병합한다 (결정적 확장).
+    P56: 병합은 normalize에서 하지 않는다 — 본문 수리보다 먼저
+    병합하면 수리가 발동하지 않아 불릿 문장이 본문에 반복된 채
+    발행됐다 (2026-12-17호). 최종 attempt·선택 단계에서 수리 뒤
+    _merge_bullets_last_resort로만 병합한다.
     P42: allow_missing_summary=True는 요약 수리 fail-soft 전용이다 —
     누락 summary를 합성하지 않고 빈 값으로 통과시키며, 판정은
     validate의 hard 게이트(briefing summary 필수)가 맡는다."""
@@ -2073,8 +2101,8 @@ def normalize(issue: dict, snap: dict | None = None,
             bullets.append("교차검증 전입니다. 공식 페이지를 열어 수치를 다시 보면 됩니다.")
         if not body:
             body = [title]
-        body = thicken_body(body, bullets, final_attempt=final_attempt,
-                            merge_bullets=attempt >= 2)
+        # P56: 불릿 병합은 여기서 하지 않는다 (수리 뒤 최후 수단).
+        body = thicken_body(body, bullets)
         tags = [_text(x).strip() for x in _list(a.get("tags")) if _text(x).strip()]
         # P0: 내부 ID 폴백 금지. 비어 있으면 비운 채로 두고 validate가 판단한다.
         tags = [t for t in tags if t != hid]
@@ -3244,20 +3272,15 @@ def _repair_existing_issue(issue: dict, snap: dict, chat_fn,
         issue.get("keynums") or [], _list(issue.get("analysis")), snap,
         max_per_analysis=3)
     attached = _attach_must_cover_sources(issue, snap)
-    # 되살린 스냅샷은 앞 attempt 본문이라 불릿 병합(2차 attempt부터
-    # normalize에서 적용)을 못 받았을 수 있다. 수리 전에 결정적으로
-    # 적용한다 — 기존 문장은 그대로 두고 완결 불릿만 덧붙인다.
-    for a in _list(issue.get("analysis")):
-        if isinstance(a, dict) and isinstance(a.get("body"), list):
-            a["body"] = thicken_body(
-                [_text(x) for x in a["body"] if _text(x)],
-                [_text(x) for x in _list(a.get("bullets")) if _text(x)],
-                merge_bullets=True)
     body_fixed = 0
     body_report: list = []
     if chat_fn is not None:
         body_fixed = _repair_short_bodies(issue, snap, chat_fn,
                                           report_out=body_report)
+    # P56: 불릿 병합은 본문 수리 뒤 최후 수단 — 수리가 성공한 분석에
+    # 불릿 문장이 반복되지 않게 하고, 수리 실패·LLM 부재 시에만
+    # 600자 미만 분석을 결정적으로 구제한다.
+    _merge_bullets_last_resort(issue)
     return {"keynums": f"{kn_before}->{len(issue.get('keynums') or [])}",
             "must_cover_attached": attached, "body_fixed": body_fixed,
             "body_report": body_report,
@@ -3279,7 +3302,7 @@ def main() -> int:
     ap.add_argument("--attempt", type=int, default=1)
     ap.add_argument("--attempts-total", type=int, default=3,
                     help="P27: 재시도 총 횟수. attempt가 총 횟수에 도달하면 "
-                         "normalize이 최종 attempt로 보고 불릿 병합 결정적 확장을 적용한다.")
+                         "최종 attempt로 보고 본문 수리 뒤 불릿 병합 최후 수단을 적용한다 (P56).")
     ap.add_argument("--feedback", type=Path, help="P9: 직전 attempt의 validate 에러 sidecar (피드백 주입용)")
     args = ap.parse_args()
     snap = json.loads(args.collected.read_text(encoding="utf-8"))
@@ -3453,7 +3476,7 @@ def main() -> int:
                                   f"JSON 파싱 실패: {_json_err}")
             return 4
         issue["date"] = snap["date"]
-        # P27: 최종 attempt 여부를 normalize에 전달 (불릿 병합 결정적 확장).
+        # P27/P56: 최종 attempt 여부 — 수리 뒤 불릿 병합 최후 수단 판단에 쓴다.
         _final = args.attempt >= args.attempts_total
         try:
             issue = normalize(issue, snap, final_attempt=_final,
@@ -3543,6 +3566,13 @@ def main() -> int:
         if _body_report:
             _write_body_repair_sidecar(pipe, snap["date"], args.attempt,
                                        _body_report)
+        # P56: 최종 attempt에서만, 본문 수리 뒤에도 600자 미만인
+        # 분석을 불릿 병합으로 구제한다. 중간 attempt는 병합 없이
+        # validate 피드백으로 다음 재작성에 넘긴다.
+        if _final:
+            _merged = _merge_bullets_last_resort(issue)
+            if _merged:
+                print(f"[draft] bullet merge last resort: {_merged} analysis")
         issue["draft"] = True
     else:
         print("no API key — writing skeleton for the editor")

@@ -12,8 +12,10 @@
    처방·문단별 길이를 싣는다.
 3. 프롬프트: 불릿 45~70자 완전한 문장, 본문 750자 목표·650자 미만
    미달, 예시 본문 750~800자.
-4. 불릿 병합을 2차 attempt부터 허용하되, 80자 미만 불릿은 새 문단이
+4. 불릿 병합(merge_bullets=True)은 80자 미만 불릿을 새 문단이
    아니라 마지막 문단 끝에 붙여 BODY-LENGTH hard를 만들지 않는다.
+   (P56: 병합 시점은 normalize가 아니라 본문 수리 뒤 최후 수단으로
+   옮겨졌다 — test_p56 참조.)
 5. 브리핑 요약 결정적 폴백: LLM 수리 뒤에도 비어 있으면 해당
    analysis의 bullets·본문 문장으로 채우고, headline 복제(DUP-001)는
    거른다.
@@ -161,7 +163,7 @@ _m1 = thicken_body(list(_SHORT_BODY), list(_BULLETS))
 ok("불릿 병합: 1차 attempt(기본값)는 병합하지 않음",
    sum(len(p) for p in _m1) == sum(len(p) for p in _SHORT_BODY))
 _m2 = thicken_body(list(_SHORT_BODY), list(_BULLETS), merge_bullets=True)
-ok("불릿 병합: 2차 attempt부터 병합해 600자 도달",
+ok("불릿 병합: merge_bullets=True면 병합해 600자 도달",
    sum(len(p) for p in _m2) >= 600)
 ok("불릿 병합: 짧은 불릿은 새 문단이 아니라 마지막 문단 끝",
    len(_m2) == 3 and _m2[-1].endswith(_BULLETS[1]))
@@ -180,7 +182,7 @@ _m4 = thicken_body(list(_FRAG_BODY), [_BULLETS[0]], merge_bullets=True)
 ok("불릿 병합: 마지막 문단이 조각이면 짧은 불릿을 붙이지 않음",
    _m4 == _FRAG_BODY)
 
-# normalize 경유: attempt=2면 병합, attempt=1이면 그대로.
+# normalize 경유: P56부터 attempt와 무관하게 병합하지 않는다.
 _ISSUE = {
     "briefing": [{"id": "a-one", "headline": "상장 첫날",
                   "summary": "상장 첫날 주가가 올랐습니다."}],
@@ -191,8 +193,8 @@ _n1 = normalize(json.loads(json.dumps(_ISSUE)), None, attempt=1)
 _n2 = normalize(json.loads(json.dumps(_ISSUE)), None, attempt=2)
 ok("불릿 병합: normalize attempt=1은 병합 없음",
    sum(len(p) for p in _n1["analysis"][0]["body"]) < 600)
-ok("불릿 병합: normalize attempt=2는 병합으로 600자 도달",
-   sum(len(p) for p in _n2["analysis"][0]["body"]) >= 600)
+ok("불릿 병합: normalize attempt=2도 병합 없음 (P56)",
+   sum(len(p) for p in _n2["analysis"][0]["body"]) < 600)
 
 # --- 5. 브리핑 요약 결정적 폴백 ------------------------------------------------
 _BRIEF = [{"id": "a-one", "headline": "앤스로픽 상장 첫날 주가 상승",
