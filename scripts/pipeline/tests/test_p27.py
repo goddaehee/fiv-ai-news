@@ -378,8 +378,9 @@ _ISSUE_SHORT = {
     ],
 }
 _n_final = normalize(_ISSUE_SHORT, None, final_attempt=True)
-ok("본문 확장: normalize 최종 attempt에서 본문 600자 도달",
-   sum(len(p) for p in _n_final["analysis"][0]["body"]) >= 600)
+# P56: 병합은 normalize가 아니라 본문 수리 뒤 최후 수단으로 옮겨졌다.
+ok("본문 확장: normalize 최종 attempt에서도 병합 없음 (P56)",
+   sum(len(p) for p in _n_final["analysis"][0]["body"]) == _short_total)
 _n_nonfinal = normalize(_ISSUE_SHORT, None, final_attempt=False)
 ok("본문 확장: normalize 비최종 attempt에서는 본문 그대로",
    sum(len(p) for p in _n_nonfinal["analysis"][0]["body"]) == _short_total)
