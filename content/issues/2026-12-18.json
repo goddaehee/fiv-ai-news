@@ -259,7 +259,7 @@
         "매출 2억 달러는 연간 환산치, 즉 런레이트이고 실제 정산된 연간 손익이 아니라는 점을 먼저 짚어야 합니다. 1억 달러와의 비교 기준 시점은 '올해 초'로 회사가 밝힌 것이고, 소프트웨어 비중 30~40%도 폭으로 제시된 값이라 확정 수치가 아닙니다. 수치의 출처는 모두 회사 자체 발표이며 외부 감사 기준의 재무 수치는 아직 공개되지 않았습니다. 60만 대라는 판매량도 누적 값이라 기간별 추이는 별도로 봐야 합니다.",
         "60만 대 판매는 AI 전용 기기 수요가 좁은 시장을 넘어섰다는 신호로 볼 수 있습니다. 다만 계획 중인 업무 자동화 에이전트는 아직 출시 전이라 제품 형태와 과금 방식은 미확정입니다. 하드웨어 기반 AI 사업의 수익 구조가 기기 판매에서 서비스 과금으로 옮겨가는지는 이 에이전트의 출시 조건이 나와야 판단할 수 있고, 소프트웨어 비중이 계속 오르는지도 지켜볼 지점입니다. 하드웨어 매출 성장이 둔해질 경우 서비스 전환이 얼마나 빠른지가 다음 관전 포인트입니다."
       ],
-      "extra": "",
+      "extra": "정정: 이 항목의 내용과 무관한 출처 링크를 삭제했습니다.",
       "takeaway": "연 환산 매출 두 배 성장과 소프트웨어 비중 30~40%에서 읽히는 의미는 하드웨어 의존 사업의 구조 전환 시동이라는 점입니다. AI 기기 도입을 검토하는 팀은 에이전트 과금 방식 공개 후 기기 비용과 구독 비용을 합산해 비교 기준으로 삼으면 됩니다.",
       "tags": [],
       "sources": [
@@ -267,12 +267,6 @@
           "handle": "TechCrunch AI",
           "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
           "kind": "news"
-        },
-        {
-          "handle": "Google News Security",
-          "url": "https://www.koreajoongangdaily.com/korea/when-public-institutions-suffer-data-leaks-fines-are-paid-from-one-state-pocket-to-another/12993537",
-          "kind": "news",
-          "origin_url": "https://www.koreajoongangdaily.com"
         }
       ]
     }
