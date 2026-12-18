@@ -139,6 +139,15 @@
           "kind": "news",
           "origin_url": "https://mashable.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-18/claude-conjectures-9db02e63.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "빛의 렌즈 아래에서 이중나선 리본과 분자 구체를 살펴보는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -168,6 +177,15 @@
           "handle": "BleepingComputer",
           "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-18/keenadu-alert-734ef8d3.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "어두운 기기들 뒤로 빠져나가던 붉은 실이 빛에 꺾여 기기 쪽으로 돌아오는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -213,6 +231,15 @@
           "kind": "news",
           "origin_url": "https://www.wsj.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-18/att-settlement-72a487e7.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "엉킨 빛의 가닥이 투명한 구 안에 모여 봉인된 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -243,6 +270,15 @@
           "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks/",
           "kind": "news"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-18/sap-netweaver-64a435d7.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "디지털 성벽의 빠진 틈으로 붉은 빛이 새어 들어가는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -267,6 +303,15 @@
           "handle": "TechCrunch AI",
           "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-18/pocket-agents-77c4c100.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "작고 둥근 기기 주변으로 빛나는 구체들이 떠오르는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }
