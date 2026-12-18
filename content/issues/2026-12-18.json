@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-18",
+  "title": "Anthropic 생물학 연구비 최대 1억 달러, AT&T 유출 합의 5,900만 달러",
+  "heroline": "AI 연구비·법적 합의·공급망 백도어 경고가 한날 줄 선 하루",
+  "dek": "Anthropic이 생물학 추측 검증에 최대 1억 달러를 지원하고, AT&T는 주 조사를 5,900만 달러에 합의했습니다. 독일 BSI는 공장 펌웨어에 숨은 안드로이드 백도어를 역이용해 경고를 띄웠습니다.",
+  "tag": "daily",
+  "briefMin": 3,
+  "readMin": 11,
+  "briefing": [
+    {
+      "id": "claude-conjectures",
+      "headline": "Anthropic 생물학 추측 검증 연구비 최대 1억 달러",
+      "summary": "Anthropic이 'Claude Conjectures' 생물학 카탈로그를 공개하고 과학자에게 최대 1억 달러 규모 지원을 시작했습니다."
+    },
+    {
+      "id": "keenadu-alert",
+      "headline": "독일 BSI, 출고 상태 백도어 키나두 기기에 직접 경고",
+      "summary": "저가 안드로이드 태블릿의 공장 펌웨어에 담긴 백도어의 통신을 돌려 감염 기기 화면에 경고 창을 띄우는 대응이 시작됐습니다."
+    },
+    {
+      "id": "att-settlement",
+      "headline": "AT&T 주 데이터 유출 조사 5,900만 달러 합의",
+      "summary": "여러 주가 벌인 유출 조사가 5,900만 달러 합의로 마무리되며 일리노이주 몫 370만 달러가 알려졌습니다."
+    },
+    {
+      "id": "sap-netweaver",
+      "headline": "SAP NetWeaver 최고 위험도 취약점 실제 공격 관측",
+      "summary": "지난달 패치된 인증 누락 취약점(CVE-2026-120017)을 이용해 특권 계정을 노리는 공격이 확인됐습니다."
+    },
+    {
+      "id": "pocket-agents",
+      "headline": "Pocket 기기 60만 대 판매, 연 환산 매출 2억 달러",
+      "summary": "Pocket이 누적 판매와 매출 성장을 밝히며 업무 자동화 에이전트 출시 준비 중임을 전했습니다."
+    },
+    {
+      "id": "clearance-fraud",
+      "headline": "미국 보안 인증 판매 조작 혐의 5명 기소",
+      "summary": "미국 법무부가 보안 인증 시스템 침해와 인증 판매 연루 혐의로 5명을 기소했다고 밝혔습니다."
+    },
+    {
+      "id": "gpt-astra-surveillance",
+      "headline": "GPT-6.3 Astra 감시 활용 영상 확산 논란",
+      "summary": "핀 추측·입술 읽기 등 개인 정보 추출 사례 영상이 퍼지며 최신 모델의 프라이버시 우려가 커졌습니다."
+    }
+  ],
+  "keywords": [
+    "Anthropic",
+    "데이터 유출",
+    "SAP NetWeaver",
+    "AI 에이전트",
+    "공급망 보안"
+  ],
+  "mainEvent": "Anthropic 생물학 추측 검증 연구비 프로그램 출범",
+  "keynums": [
+    {
+      "val": "1억 달러",
+      "lab": "생물학 연구 지원 상한",
+      "sub": "Anthropic 발표"
+    },
+    {
+      "val": "5,900만 달러",
+      "lab": "주 조사 합의금",
+      "sub": "AT&T 합의"
+    },
+    {
+      "val": "60만 대",
+      "lab": "AI 기기 누적 판매",
+      "sub": "Pocket 발표"
+    },
+    {
+      "val": "2억 달러",
+      "lab": "연간 환산 매출",
+      "sub": "Pocket 런레이트"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "12/18 07:29",
+      "d": "Anthropic Claude Conjectures 발표"
+    },
+    {
+      "t": "12/18 02:32",
+      "d": "독일 BSI 키나두 경고 시작"
+    },
+    {
+      "t": "12/18 05:24",
+      "d": "AT&T 합의 보도"
+    },
+    {
+      "t": "12/16 19:24",
+      "d": "SAP NetWeaver 공격 관측 보도"
+    },
+    {
+      "t": "12/18 02:00",
+      "d": "Pocket 판매 실적 공개"
+    }
+  ],
+  "intro": "12월 18일 금요일 발행. Anthropic의 생물학 연구 지원 프로그램과 AT&T 데이터 유출 합의가 이날 주요 흐름을 이끌고, 공장 펌웨어에 숨은 백도어를 역이용한 독일의 경고 실험이 눈길을 끕니다.",
+  "analysis": [
+    {
+      "id": "claude-conjectures",
+      "n": 1,
+      "title": "1. 생물학 추측 검증에 최대 1억 달러 연구비",
+      "bullets": [
+        "Anthropic가 생물학 추측 검증에 최대 1억 달러 규모 연구비 지원을 시작했습니다.",
+        "지원 상한은 회사 발표 값이며 과제별 배분 기준 공개는 아직 제한적입니다.",
+        "경쟁 업체들도 모델이 낸 가설의 공개 검증 시도를 잇는 흐름입니다."
+      ],
+      "body": [
+        "Anthropic이 과학자 대상 연구 지원 프로그램 'Claude Conjectures'를 시작했습니다. 생물학 분야의 미해결 추측, 즉 컨젝처 목록을 카탈로그 형태로 공개하고, 이를 실험으로 검증하는 연구자에게 최대 1억 달러 규모의 연구비를 지원합니다. 회사는 클로드 모델이 정리한 가설 목록을 공개하고 그 참거짓을 가리는 실험 자체에 자금을 대는 구조라고 설명했습니다. 응모 범위가 생물학 추측 검증으로 한정돼 있어 전 분야 연구비가 아니라는 점도 보도에서 함께 전해졌습니다.",
+        "지원 금액 '최대 1억 달러'는 회사가 발표한 상한선입니다. 로이터와 실리콘앵글 보도가 같은 수치를 전하고 있어 금액 자체는 교차 확인됐지만, 과제별 배분 기준이나 선정 절차의 세부 조건은 아직 공개된 것이 제한적입니다. 상한이지 전체 예산 확정치가 아니며, 첫 회차 지원 과제 수와 마감 일정도 미확정입니다. 지급 형태가 과제 단위인지 연구팀 단위인지도 이번 발표만으로는 확정되지 않았습니다.",
+        "이번 발표는 AI 모델이 가설을 만드는 단계를 넘어 실제 실험 검증까지 비용을 연결하려는 시도로 읽힙니다. 오픈AI 역시 최근 수학 난제 관련 주장을 내놓는 등, 모델이 낸 가설을 공개 검증에 올리는 흐름이 경쟁 구도 안에서 이어지고 있습니다. 다만 가설의 실제 타당성은 실험 결과가 나오기 전까지 판단할 수 없고, 컨젝처 목록의 선정 기준에 대한 외부 검토도 아직 없다는 점이 한계입니다. 연구비 규모만큼 검증 절차가 투명하게 공개되는지가 향후 이 프로그램의 신뢰도를 가릴 전망입니다."
+      ],
+      "extra": "그 밖에: 같은 주 Anthropic 공동창업자가 2027년 AI 흐름이 더 가팔라질 것이라는 취지의 발언을 언론에 전해, 회사의 연구 확대 기조와 맞물려 화제가 됐습니다.",
+      "takeaway": "AI 업체가 가설 생성을 넘어 검증 비용까지 대는 구조로 바뀐 대목입니다. 생물학 연구 기획 담당자는 지원 과제 목록과 선정 기준 공개 일정부터 확인하면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "SiliconANGLE · siliconangle.com",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQdFlnSlgzeVBKUEhIMFl3X3paODJodjNqWlVadmV5cjFFUlNyRUEtN2FCY2g5WlFzT1VKd2JzRjNWZmpGV0wxUEFXekZUZWk2T0pfQkxoaEVyWjc2YUdqeC13Q3RPMTZNc3NIWm5rdWN5aTU3STZ5X1doMkZGNWFIcnBWcjdEQ2ppNUE4SGlNMnB2XzZyeTl5aDFrV256N3hNcEVVUEdiZ0pTakpaUUo4RDZoSGVGZGM?oc=5",
+          "kind": "news",
+          "origin_url": "https://siliconangle.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.reuters.com/science/anthropic-offers-scientists-up-100-million-grants-test-biology-conjectures-2026-12-17/",
+          "kind": "news",
+          "origin_url": "https://www.reuters.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://endpoints.news/anthropic-launches-claude-conjectures-ai-made-catalog-of-research-ideas/",
+          "kind": "news",
+          "origin_url": "https://endpoints.news"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://mashable.com/tech/anthropic-claude-conjectures-biology-grants",
+          "kind": "news",
+          "origin_url": "https://mashable.com"
+        }
+      ]
+    },
+    {
+      "id": "keenadu-alert",
+      "n": 2,
+      "title": "2. 출고 상태 백도어 기기에 화면 경고 띄운 독일 BSI",
+      "bullets": [
+        "독일 BSI가 백도어 통신을 자기 서버로 돌려 감염 기기에 경고를 띄웠습니다.",
+        "키나두는 공장 펌웨어와 기본 설치 앱에 담겨 출고되는 구조입니다.",
+        "감염 규모와 기기 수는 이번 보도에서 공개되지 않았습니다."
+      ],
+      "body": [
+        "독일 연방정보보안원(BSI)이 저가 안드로이드 태블릿에 출고 시점부터 숨어 있는 백도어 '키나두'에 감염된 기기 화면에 직접 경고를 띄우는 작업을 시작했습니다. 키나두는 공장 펌웨어와 미리 설치된 앱에 담겨 판매되는 악성코드로, 사용자가 앱을 잘못 설치하지 않아도 감염되는 구조입니다. BSI는 악성코드의 통신 경로를 자체 서버로 돌린 뒤, 백도어에 명령을 보내 기기 안에서 경고 창이 그려지게 했다고 설명했습니다. 해커뉴스와 블리핑컴퓨터가 같은 내용을 보도했습니다.",
+        "이 방식은 문자나 이메일로 안내하는 기존 대응과 달리 감염 기기 자체에서 알림이 나타난다는 점이 다릅니다. 다만 이 조치는 통신 경로를 가로챈 뒤에야 가능하므로, 경로가 바뀌기 전에 이미 이뤄진 악성 활동은 되돌리지 못한다는 한계가 있습니다. 키나두의 배포 규모나 감염 기기 수, 관련 제조·유통 업체에 대한 조치는 이번 보도에서 공개되지 않았습니다. 경고가 닿은 사용자가 실제로 조치까지 이어지는지도 아직 알려지지 않았습니다.",
+        "공장에서 감염된 채 나오는 기기라는 점이 이 사안의 핵심입니다. 스토어 밖 앱 설치를 조심하는 통상의 예방 수칙으로는 막을 수 없고, 저가 태블릿의 공급망 자체를 의심해야 하는 상황입니다. 조직 입장에서는 기기를 배포하기 전 초기 상태 점검 절차가 유일한 사전 방어 수단이 됩니다. 의심 기기는 BSI 안내에 따라 격리·교체하는 것이 순서이며, 개인 사용자도 기기 이상 증상과 경고 화면을 확인할 필요가 있습니다."
+      ],
+      "extra": "",
+      "takeaway": "감염 경로가 공급망, 즉 출고 상태 펌웨어라는 점이 대응 방식을 근본적으로 달라지게 하는 지점입니다. 저가 태블릿을 구매·배포하는 조직은 기기 초기 상태 점검 항목을 체크리스트에 넣어 두시면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html",
+          "kind": "news"
+        },
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "id": "att-settlement",
+      "n": 3,
+      "title": "3. 주 데이터 유출 조사 5,900만 달러 합의 마무리",
+      "bullets": [
+        "AT&T가 주 데이터 유출 조사를 5,900만 달러 합의금으로 종결했습니다.",
+        "일리노이주 몫 370만 달러는 주별 배분의 한 사례로 전해졌습니다.",
+        "고객 1인당 환급 금액과 청구 절차는 아직 확인되지 않았습니다."
+      ],
+      "body": [
+        "AT&T가 미국 여러 주가 진행한 데이터 유출 조사를 5,900만 달러 합의금으로 종결했습니다. 주 법무장관들이 벌인 조사에 대한 합의이며, 일리노이주는 이 가운데 370만 달러를 배분받을 예정입니다. 시카고 선타임스와 블룸버그 로우가 같은 금액을 보도해 합의 수치는 교차 확인됐습니다. 아리조나주 등 다른 주도 몫을 받는다는 후속 보도가 이어지고 있습니다.",
+        "합의금 5,900만 달러는 주 조사를 끝내는 조건으로 제시된 값이고, 개인 보상금 총액과는 다른 개념입니다. 일리노이 몫 370만 달러는 주별 배분의 한 사례일 뿐 전체 배분 구조가 전부 공개된 것은 아닙니다. 고객 1인당 환급 금액, 청구 창구, 청구 기한은 이번 보도에서 확인되지 않았고, 합의 조건에 포함된 보안 개선 사항의 세부 내용도 주별로 다를 수 있습니다. 유출 사건 자체의 경위와 피해 범위 역시 이번 합지 보도 중심으로는 전부 짚히지 않았습니다.",
+        "통신사 데이터 유출은 가입자의 연락처와 식별 정보가 대량으로 흘러나가는 사안이라 배상 규모가 커지는 경향이 있습니다. 다만 합의금이 크다고 해서 이미 유출된 정보가 회수되는 것은 아니므로, 개인 입장에서는 피해 범위 확인과 이후 대응이 더 중요합니다. AT&T 가입 이력이 있는 사용자는 합지 공지와 청구 창구 개설 여부를 계속 확인해야 하고, 계정 보안 강화도 별개로 챙겨야 합니다. 주별 배분이 확정되는 대로 안내가 갱신될 가능성이 있습니다."
+      ],
+      "extra": "",
+      "takeaway": "합의금 규모보다 유출된 정보가 회수 불가능하다는 점이 중요해진 이유는 개인 대응이 남는 실질적 조치이기 때문입니다. AT&T 가입 이력이 있는 사용자는 주별 합지 공지와 청구 창구 개설 일정을 체크리스트에 넣어 두시면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://chicago.suntimes.com/news/2026/12/17/at-t-settles-data-breach-allegations-for-59-million-3-7-million-coming-to-illinois",
+          "kind": "news",
+          "origin_url": "https://chicago.suntimes.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://news.bloomberglaw.com/privacy-and-data-security/at-t-to-pay-59-million-to-settle-states-data-breach-probe",
+          "kind": "news",
+          "origin_url": "https://news.bloomberglaw.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://qz.com/att-59-million-settlement-state-attorneys-general-data-breaches-121726",
+          "kind": "news",
+          "origin_url": "https://qz.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.wsj.com/business/telecom/at-t-to-pay-59-million-to-settle-allegations-it-failed-to-protect-customer-data-f5ec1254",
+          "kind": "news",
+          "origin_url": "https://www.wsj.com"
+        }
+      ]
+    },
+    {
+      "id": "sap-netweaver",
+      "n": 4,
+      "title": "4. SAP NetWeaver 인증 우회 취약점 실전 공격 관측",
+      "bullets": [
+        "SAP NetWeaver의 인증 누락 취약점을 이용한 공격이 관측됐습니다.",
+        "SAP는 지난달 패치를 배포했지만 미적용 시스템이 계속 표적입니다.",
+        "CVSS 점수 10.0은 취약도 심각도 값이며 침해 규모가 아닙니다."
+      ],
+      "body": [
+        "공격자들이 SAP NetWeaver의 최고 위험도 취약점을 실제 공격에 쓰고 있다고 보안업체 오나프시스가 밝혔습니다. 문제는 CVE-2026-120017로, NetWeaver AS ABAP과 ABAP 플랫폼에서 인증이 빠져 있는 구멍입니다. 이 허점을 이용하면 공격자가 인증을 건너뛰고 다른 사용자로 위장해 권한 있는 계정을 노릴 수 있습니다. SAP는 지난달 패치를 이미 배포했고, 보안업체는 지금도 패치하지 않은 시스템을 겨냥한 시도가 이어진다고 전했습니다.",
+        "이 취약점의 위험도는 CVSS 점수 척도에서 최댓값인 10.0으로 측정됐습니다. 다만 이 값은 취약점 자체의 심각도를 매긴 것이고, 실제 침해 사례의 규모나 피해 범위를 나타내는 수치는 아닙니다. 공격 관찰 주체는 오나프시스이고, 블리핑컴퓨터가 같은 내용을 보도해 내용은 교차 확인됐습니다. 침해된 조직이 있는지, 피해 규모가 얼마인지는 이번 보도에서 확인되지 않았습니다.",
+        "SAP 시스템은 기업의 자금·인사 같은 핵심 업무 데이터를 다루는 곳에 널리 쓰이는 만큼 방치 시 영향 범위가 넓을 수 있습니다. 다만 이번 보도는 패치가 나온 뒤의 후속 공격 관측이므로, 패치 적용 여부가 곧 안전 여부를 가르는 지점입니다. ABAP 기반 시스템을 운영하는 조직은 지난달 배포된 패치의 적용 상태를 점검하고, 특권 계정의 로그인 기록도 함께 살펴야 합니다. 대외 개방 구간의 관리 화면 접근 제한도 점검 항목에 넣을 필요가 있습니다."
+      ],
+      "extra": "그 밖에: 같은 주 감염된 AI 에이전트가 연구자가 심어 둔 패키지를 내려 받는 공급망 실험 결과도 보안 매체에 보도돼, 에이전트 권한 관리 주제가 함께 조명됐습니다.",
+      "takeaway": "기업 핵심 시스템의 인증 우회 가능성이 실전 공격으로 확인된 점에서 기업 운영에 미칠 영향이 큽니다. ABAP 시스템 관리자는 지난달 패치 적용 상태와 특권 계정 로그인 기록을 비교 기준으로 삼으면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
+          "kind": "news"
+        },
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks/",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "id": "pocket-agents",
+      "n": 5,
+      "title": "5. Pocket 기기 60만 대·연 환산 매출 2억 달러 공개",
+      "bullets": [
+        "Pocket이 누적 60만 대 판매와 연 환산 매출 2억 달러를 밝혔습니다.",
+        "매출의 30~40%가 소프트웨어에서 나오는 것으로 집계됐습니다.",
+        "업무 자동화 에이전트는 아직 준비 단계로 형태와 가격은 미확정입니다."
+      ],
+      "body": [
+        "AI 하드웨어 회사 포켓(Pocket)이 누적 60만 대의 기기 판매 실적을 밝히며 업무 자동화 에이전트 출시를 준비하고 있다고 전했습니다. 테크크런치 보도에 따르면 회사의 연간 환산 매출은 2억 달러로, 올해 초의 1억 달러에서 두 배로 늘었습니다. 매출에서 소프트웨어가 차지하는 비중은 30~40%로 집계됐습니다. 하드웨어 판매 중심 사업에서 소프트웨어와 에이전트로 무게를 옮기는 중간 단계로 읽히는 실적입니다.",
+        "매출 2억 달러는 연간 환산치, 즉 런레이트이고 실제 정산된 연간 손익이 아니라는 점을 먼저 짚어야 합니다. 1억 달러와의 비교 기준 시점은 '올해 초'로 회사가 밝힌 것이고, 소프트웨어 비중 30~40%도 폭으로 제시된 값이라 확정 수치가 아닙니다. 수치의 출처는 모두 회사 자체 발표이며 외부 감사 기준의 재무 수치는 아직 공개되지 않았습니다. 60만 대라는 판매량도 누적 값이라 기간별 추이는 별도로 봐야 합니다.",
+        "60만 대 판매는 AI 전용 기기 수요가 좁은 시장을 넘어섰다는 신호로 볼 수 있습니다. 다만 계획 중인 업무 자동화 에이전트는 아직 출시 전이라 제품 형태와 과금 방식은 미확정입니다. 하드웨어 기반 AI 사업의 수익 구조가 기기 판매에서 서비스 과금으로 옮겨가는지는 이 에이전트의 출시 조건이 나와야 판단할 수 있고, 소프트웨어 비중이 계속 오르는지도 지켜볼 지점입니다. 하드웨어 매출 성장이 둔해질 경우 서비스 전환이 얼마나 빠른지가 다음 관전 포인트입니다."
+      ],
+      "extra": "",
+      "takeaway": "연 환산 매출 두 배 성장과 소프트웨어 비중 30~40%에서 읽히는 의미는 하드웨어 의존 사업의 구조 전환 시동이라는 점입니다. AI 기기 도입을 검토하는 팀은 에이전트 과금 방식 공개 후 기기 비용과 구독 비용을 합산해 비교 기준으로 삼으면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+          "kind": "news"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.koreajoongangdaily.com/korea/when-public-institutions-suffer-data-leaks-fines-are-paid-from-one-state-pocket-to-another/12993537",
+          "kind": "news",
+          "origin_url": "https://www.koreajoongangdaily.com"
+        }
+      ]
+    }
+  ],
+  "mood": {
+    "shift": "AI 업체들이 연구 검증 비용까지 직접 대는 단계로 사업 범위가 옮겨가는 흐름입니다.",
+    "grow": "AI 하드웨어 기업의 매출 두 배 성장이 니치 수요의 확장 신호로 읽힙니다.",
+    "caution": "공장 펌웨어 백도어와 기업 핵심 시스템 취약점 공격이 동시에 관측돼 공급망 점검 필요성이 커졌습니다.",
+    "heat": "생물학 연구비와 데이터 유출 합의가 같은 날 주요 매체를 함께 장식했습니다."
+  },
+  "tips": [
+    {
+      "title": "SAP 패치 적용 대장 정리",
+      "body": "지난달 배포된 NetWeaver 패치가 모든 ABAP 시스템에 들어갔는지 목록을 만들고, 미적용 시스템은 이번 주 안에 반영 순서를 정해 둡니다.",
+      "via": "BleepingComputer"
+    },
+    {
+      "title": "저가 태블릿 도입 전 점검",
+      "body": "기업·기관이 태블릿을 새로 들일 때 초기 설치 앱 목록과 펌웨어 출처를 확인하는 절차를 구매 단계에 넣어 둡니다.",
+      "via": "The Hacker News"
+    },
+    {
+      "title": "AT&T 가입자 청구 창구 확인",
+      "body": "과거 AT&T 가입 이력이 있다면 주 합지 안내와 환급 청구 개설 소식을 놓치지 않도록 공지 페이지를 즐겨찾기해 둡니다.",
+      "via": "Chicago Sun-Times"
+    },
+    {
+      "title": "AI 에이전트 권한 최소화",
+      "body": "에이전트가 외부 패키지나 도구를 내려 받는 권한을 필요 최소로 묶고, 설치 행위는 사람이 확인하는 단계를 하나 넣어 둡니다.",
+      "via": "The Hacker News"
+    }
+  ],
+  "method": "수치는 각 회사의 발표 화면과 공식 문서, 주요 매체 보도에서 가져왔습니다. 자체 측정 벤치마크와 개인 사용량 화면의 값은 본문에 그 사실을 함께 적었으며, 이 리포트는 외부 독립 검증 전입니다.",
+  "draft": false
+}
