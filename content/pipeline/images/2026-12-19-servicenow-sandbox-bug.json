@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-19",
+  "analysis": "servicenow-sandbox-bug",
+  "title": "4. ServiceNow AI 플랫폼 취약점, 이미 공격에 악용",
+  "src": "/img/2026-12-19/servicenow-sandbox-bug-c5cbc2d1.webp",
+  "model": "Muse media pipeline (media.image_gen)",
+  "prompt": "Abstract editorial illustration, 16:9 wide composition: a glowing geometric glass cube with one wall panel pried open from inside, a jagged red shard of light escaping through the opening into dark space, clean translucent patch plates hovering nearby not yet attached, dark slate and cyan palette with one red accent, flat modern illustration with subtle grain. Absolutely no text, no letters, no numbers, no people, no faces, no logos, no charts, no graphs, no code symbols.",
+  "prompt_hash": "c5cbc2d1",
+  "alt": "유리 상자 벽이 안쪽에서 열리며 붉은 빛 조각이 빠져나가는 추상 일러스트"
+}

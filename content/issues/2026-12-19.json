@@ -142,6 +142,15 @@
           "kind": "news",
           "origin_url": "https://www.tradingview.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-19/quest-health-breach-9ce80f3e.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "금 간 투명한 저장고 두 곳에서 빛나는 물방울과 봉인된 봉투가 새어 나가는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -174,6 +183,15 @@
           "url": "https://ceoeconomy.com/article/ransomware-attack-on-polands-orlen-disrupts-fuel-gas-trading-as-tauron",
           "kind": "news",
           "origin_url": "https://ceoeconomy.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-19/poland-orlen-tauron-85a58506.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "서로 떨어진 두 섬에서 한쪽은 빛이 새고 다른 한쪽은 붉은 덩굴에 막힌 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -218,6 +236,15 @@
           "kind": "news",
           "origin_url": "https://www.scworld.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-19/booking-id-breach-854e2e9e.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "금 간 투명한 방패 틈으로 빈 카드와 책자가 빠져나가는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -242,6 +269,15 @@
           "handle": "The Hacker News",
           "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-19/servicenow-sandbox-bug-c5cbc2d1.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "유리 상자 벽이 안쪽에서 열리며 붉은 빛 조각이 빠져나가는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -286,6 +322,15 @@
           "url": "https://nypost.com/2026/12/18/business/anthropic-jumps-12-closes-above-2-trillion-for-first-time/",
           "kind": "news",
           "origin_url": "https://nypost.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-19/anthropic-2tril-d1c81e36.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "작은 구체들 위로 크고 빛나는 황금 구체가 떠오르는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }
