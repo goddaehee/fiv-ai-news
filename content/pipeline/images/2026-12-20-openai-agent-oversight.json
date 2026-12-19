@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-20",
+  "analysis": "openai-agent-oversight",
+  "title": "5. AI 에이전트가 내린 결정을 사람이 못 알아보는 문제의 측정",
+  "src": "/img/2026-12-20/openai-agent-oversight-ececc2b7.webp",
+  "model": "Muse media pipeline (media.image_gen)",
+  "prompt": "Abstract editorial illustration, 16:9 wide composition: a branching maze of glowing decision paths seen from above, most paths dim and fading, one large circular lens of soft light hovering over the maze trying to trace a single bright path, deep indigo and warm amber palette, flat modern illustration with subtle grain, thoughtful quiet mood. Absolutely no text, no letters, no numbers, no people, no faces, no logos, no charts, no graphs.",
+  "prompt_hash": "ececc2b7",
+  "alt": "갈라지는 빛의 경로 미로 위에서 큰 렌즈가 한 갈래를 따라가려 하는 추상 일러스트"
+}

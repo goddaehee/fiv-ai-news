@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-20",
+  "analysis": "anthropic-claude-limits",
+  "title": "6. 스페인 철도 사업자 침해로 개인정보 노출",
+  "src": "/img/2026-12-20/anthropic-claude-limits-4df67272.webp",
+  "model": "Muse media pipeline (media.image_gen)",
+  "prompt": "Abstract editorial illustration, 16:9 wide composition: elegant curved railway tracks passing through translucent station arches, a cracked glass data vault beside the tracks leaking glowing particles into the air, a blank smooth train silhouette waiting far in the distance, warm terracotta, slate and soft gold palette, flat modern illustration with subtle grain. Absolutely no text, no letters, no numbers, no people, no faces, no logos, no charts, no graphs.",
+  "prompt_hash": "4df67272",
+  "alt": "역 아치 아래 철길 옆 금 간 유리 보관함에서 빛나는 입자가 새어 나가는 추상 일러스트"
+}
