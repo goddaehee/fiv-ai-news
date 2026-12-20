@@ -75,7 +75,7 @@ PROMPT = """당신은 '5분 AI 뉴스' 편집장입니다. 영어 RSS 묶음을 
 - 각 analysis는 extra 필드를 가질 수 있습니다: '그 밖에: '로 시작하는 한 문단. 본문에서 못 다룬 관련 소식이 해당 항목의 sources에 있을 때만 2~3문장으로 짧게 쓰고, 없으면 빈 문자열로 둡니다. 본문·다른 항목과 겹치지 않게.
 - keynums는 3개 이상. **keynums의 수치는 analysis로 작성한 기사의 본문·bullets에 실제로 등장하는 것에서만 뽑습니다.** analysis가 없는 이야기의 수치를 keynums에 넣으면 홈 카드와 기사가 어긋나 호 전체가 폐기됩니다. number_mentions에서 확인된 수치만 넣습니다. sub에 '초안', '교차검증 전' 같은 문구를 적지 않습니다. 확인 안 된 수치는 keynums에 넣지 않습니다.
 - intro 첫 문장은 입력 JSON의 date_ko 값으로 시작합니다(예: '10월 15일 수요일 발행.'). 이어서 오늘 호 항목에서 나온 맥락 한 문장을 붙입니다. 맥락이 없으면 날짜만 씁니다.
-- timeline.t는 해당 item의 published_ko를 한 글자도 바꾸지 않고 복사합니다. 값이 없으면 그 칸을 생략합니다. "01", "02" 같은 순번을 만들지 않습니다. timeline은 3개 이상.
+- timeline.t는 해당 item의 published_ko를 한 글자도 바꾸지 않고 복사합니다. 값이 없으면 그 칸을 생략합니다. "01", "02" 같은 순번을 만들지 않습니다. timeline은 3개 이상, 시간 오름차순으로 씁니다.
 [작성 예시 — 형식 참고용. 숫자와 시각은 입력에 있던 값만 씁니다]
 body: "A사가 새 모델을 공개했다. 응답은 2배 빨라지고 가격은 30% 내렸다. 새 모델은 기존 모델과 같은 API로 호출할 수 있고, 입력 길이 제한은 그대로 유지된다. 회사는 이번 공개를 개발자 대상 행사에서 발표했으며, 적용 대상은 API 이용자 전체라고 밝혔다. 문서도 같은 날 함께 열렸고, 가격은 API 호출 기준으로 정해진다. 기존 모델을 쓰던 이용자는 설정을 바꾸지 않고도 새 모델을 선택할 수 있다. 공개 범위와 적용 시점은 회사가 밝힌 안내를 기준으로 읽어야 하고, 기존 계약 조건이 달라지는지도 함께 확인해야 한다.\n\n이번 수치는 회사가 공개한 과제 묶음으로 잰 값이다. 과제 묶음은 영어 과제로 구성돼 있고, 긴 문서 과제나 다른 언어 과제는 포함되지 않았다. 응답 속도 2배와 가격 30% 인하는 같은 과제 묶음에서 나온 값이라, 실제 업무에 쓰는 조건과는 다를 수 있다. 가격은 구독 요금이 아니라 API 호출 기준이며, 호출량에 따라 달라진다. 회사가 밝힌 기준선은 이전 모델이고, 비교 조건은 같은 과제 묶음이다.\n\n이전 모델이 기준선이었다. 외부 독립 측정은 아직 공개되지 않았고, 회사가 밝힌 수치만으로 실제 효과를 단정할 수는 없다. 다만 평가는 영어 과제뿐이라 다른 언어에서도 같은 폭으로 오르는지는 확인되지 않았다. 도입을 검토하는 쪽은 영어 외 과제 점수와 실제 호출량을 함께 확인하면 된다. 가격이 내려도 호출량이 늘면 총비용은 달라지므로, 적용 전에 자기 사용량을 먼저 재는 것이 순서다. 결국 이번 공개의 값은 속도·가격 수치 자체보다, 실제 과제에서 같은 조건으로 재현되는지에 달려 있다."
 takeaway: "응답 속도와 가격이 함께 바뀐 점이 도입 비용 판단에 중요하다. 다음 분기 적용 전에 영어 외 과제 점수도 확인하면 됩니다."
@@ -2036,6 +2036,41 @@ def _fill_missing_summaries(briefing: list, analysis: list) -> int:
     return filled
 
 
+_TIMELINE_T_RE = re.compile(
+    r"^(\d{1,2})[/-](\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?$")
+
+
+def _sort_timeline(timeline: list, issue_date: str = "") -> list:
+    """P57: 타임라인을 시간 오름차순으로 정렬한다.
+
+    발행본 77호 중 9호가 시간순이 아니었고 최근에도 12-12·12-15·
+    12-18호에서 반복됐다 (12-18호: 07:29 → 02:32 → 05:24 →
+    12/16 19:24 → 02:00). LLM이 쓴 순서를 normalize가 그대로
+    통과시키고 validate는 포맷만 봤다. 정렬은 결정적으로 한다.
+    파싱할 수 없는 항목이 하나라도 있으면 원순서를 유지한다
+    (추측 정렬 금지). 연초 호의 12월 항목은 전년으로 본다.
+    """
+    keys = []
+    issue_month = 0
+    m = re.match(r"^\d{4}-(\d{2})-\d{2}", str(issue_date or ""))
+    if m:
+        issue_month = int(m.group(1))
+    for t in timeline or []:
+        mm = _TIMELINE_T_RE.match(str((t or {}).get("t") or "").strip())
+        if not mm:
+            return list(timeline or [])
+        month, day = int(mm.group(1)), int(mm.group(2))
+        hour = int(mm.group(3)) if mm.group(3) is not None else 0
+        minute = int(mm.group(4)) if mm.group(4) is not None else 0
+        if not (1 <= month <= 12 and 1 <= day <= 31
+                and 0 <= hour <= 23 and 0 <= minute <= 59):
+            return list(timeline or [])
+        year_offset = -1 if (issue_month == 1 and month == 12) else 0
+        keys.append((year_offset, month, day, hour, minute))
+    return [t for _, t in sorted(zip(keys, timeline),
+                                  key=lambda pair: pair[0])]
+
+
 def normalize(issue: dict, snap: dict | None = None,
               final_attempt: bool = False,
               allow_missing_summary: bool = False,
@@ -2166,6 +2201,8 @@ def normalize(issue: dict, snap: dict | None = None,
         d = _text(t.get("d") or t.get("event") or t.get("text") or t.get("what"))
         if when and d:
             timeline.append({"t": when, "d": d})
+    # P57: LLM이 쓴 순서 그대로 내보내지 않고 시간순으로 정렬한다.
+    timeline = _sort_timeline(timeline, _text(issue.get("date")))
 
     tips = []
     for t in _list(issue.get("tips")):
@@ -3120,7 +3157,9 @@ def skeleton(snap: dict) -> dict:
         "keywords": [b[0] for b in buckets[:5]],
         "mainEvent": briefing[0]["headline"],
         "keynums": keynums[:8] or [{"val": str(snap["count"]), "lab": "수집 항목", "sub": "RSS+HN"}],
-        "timeline": (timeline or [{"t": "00:00", "d": "수집"}])[:8],
+        # P57: 버킷 순서가 아니라 시간순으로 (skeleton도 같은 규칙).
+        "timeline": _sort_timeline(
+            timeline or [{"t": "00:00", "d": "수집"}], date)[:8],
         "intro": "이 파일은 자동 초안입니다. 공식 문서 숫자와 출처 URL을 채운 뒤 발행합니다.",
         "analysis": analysis,
         "mood": {
