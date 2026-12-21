@@ -143,6 +143,15 @@
           "kind": "news",
           "origin_url": "https://www.anthropic.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-21/anthropic-declaud-2ff82f13.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "닫힌 문 너머로 빛나는 신경망 노드들이 보이는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -196,6 +205,15 @@
           "kind": "news",
           "origin_url": "https://www.sec.gov"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-21/quest-breach-ad052197.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "갈라진 보호막 틈으로 봉투가 빠져나가는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -244,6 +262,15 @@
           "url": "https://enterpriseai.economictimes.indiatimes.com/news/industry/canadas-alberta-province-says-cyberattack-may-affect-350000-people/136893169",
           "kind": "news",
           "origin_url": "https://enterpriseai.economictimes.indiatimes.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-21/alberta-breach-f78f6300.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "공공 건물 실루엣을 둘러싼 보호 고리가 갈라진 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -300,6 +327,15 @@
           "kind": "news",
           "origin_url": "https://www.faa.gov"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-21/faa-atc-da1c5284.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "관제탑과 레이더 원, 빛나는 비행 경로가 보이는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -337,6 +373,15 @@
           "kind": "news",
           "origin_url": "https://fortune.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-21/anthropic-stock-7307293e.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "두 개의 큰 구가 빛나는 작은 핵심 구를 함께 받치고 있는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -373,6 +418,15 @@
           "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
           "kind": "news",
           "origin_url": "https://www.cnbc.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-21/senate-chips-9ab75bf1.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "회로가 빛나는 반도체 칩 앞을 국경 차단봉이 막고 있는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -422,6 +476,15 @@
           "url": "https://www.straitstimes.com/singapore/ikea-customer-info-exposed-after-data-breach-at-third-party-vendor-yotpo",
           "kind": "news",
           "origin_url": "https://www.straitstimes.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-21/ikea-yotpo-0675a52f.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "가구와 리뷰 별 모양 옆에서 봉투와 이름표가 흩어져 나가는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }

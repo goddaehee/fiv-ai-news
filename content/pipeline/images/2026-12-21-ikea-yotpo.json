@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-21",
+  "analysis": "ikea-yotpo",
+  "title": "7. 이케아 리뷰 작성자 이름·이메일·주문번호 노출 사고",
+  "src": "/img/2026-12-21/ikea-yotpo-0675a52f.webp",
+  "model": "Muse media pipeline (media.image_gen)",
+  "prompt": "Simple flat furniture shapes like a chair and a lamp beside a row of glowing review stars, with small sealed envelopes and blank tags drifting away from an open box, symbolizing customer review data leaking through a third-party service. Flat abstract editorial illustration, wide 16:9 composition, muted teal and warm amber palette, soft geometric shapes, no text, no letters, no numbers, no people, no faces, no logos, no charts, no graphs, no user interface.",
+  "prompt_hash": "0675a52f",
+  "alt": "가구와 리뷰 별 모양 옆에서 봉투와 이름표가 흩어져 나가는 추상 일러스트"
+}

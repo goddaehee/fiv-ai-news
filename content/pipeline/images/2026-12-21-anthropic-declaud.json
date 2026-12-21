@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-21",
+  "analysis": "anthropic-declaud",
+  "title": "1. 차기 Opus의 대규모 언어모델 사전학습 연구 제한 예고",
+  "src": "/img/2026-12-21/anthropic-declaud-2ff82f13.webp",
+  "model": "Muse media pipeline (media.image_gen)",
+  "prompt": "A vast glowing neural network of interconnected nodes behind a tall closed gate with a heavy latch, a few loose threads of light stopping at the gate, symbolizing restricted access to large-scale machine learning research. Flat abstract editorial illustration, wide 16:9 composition, muted teal and warm amber palette, soft geometric shapes, no text, no letters, no numbers, no people, no faces, no logos, no charts, no graphs, no user interface.",
+  "prompt_hash": "2ff82f13",
+  "alt": "닫힌 문 너머로 빛나는 신경망 노드들이 보이는 추상 일러스트"
+}
