@@ -1108,6 +1108,13 @@ def attach_sources(issue: dict, snap: dict,
     # 도메인으로 겹쳐 QUOTA-001을 넘겼다 (run 39901814043 실측:
     # BleepingComputer 보충 2건 + 1차 선택 2건 = 7개 중 4개, 57%).
     states: list[tuple[dict, list, list]] = []
+    # P58: 분석 간 출처 URL 소유 — 먼저 붙은 분석이 URL을 소유한다.
+    # 2026-12-21호 실측: anthropic-declaud의 CNBC 앤스로픽 기사가
+    # senate-chips의 두 번째 출처로도 붙었다. 본문 마지막 문단이 그
+    # 소식을 '별개 소식'으로 언급해 P16 겹침 필터를 통과했고, 중복
+    # 제거는 분석 내부(used)에서만 동작해 분석 간 중복은 남았다.
+    # 같은 기사가 두 분석의 출처로 세어지면 출처 평균이 부풀려진다.
+    claimed: dict[str, str] = {}
     for a in analyses:
         picked = []
         picked_items: list[dict] = []
@@ -1137,6 +1144,16 @@ def attach_sources(issue: dict, snap: dict,
                 continue
             used.add(ref)
             it = table[ref]
+            # P58: 다른 분석이 이미 소유한 URL은 두 번째 이후 출처로
+            # 다시 붙이지 않는다. 첫 출처(앵커)로 고른 경우는 같은
+            # 기사가 두 이야기의 중심일 수 있어 유지한다 — 빈 출처로
+            # 만들어 호 전체를 죽이지 않기 위해서다.
+            core = url_core(str(it.get("url") or ""))
+            if core and core in claimed and picked:
+                print(f"attach_sources: '{a.get('id')}' 분석 간 중복 출처 "
+                      f"제외 (소유: {claimed[core]}): "
+                      f"{str(it.get('url') or '')[:80]}")
+                continue
             # P49: 신디케이션 중복 제거 — 같은 이야기가 여러 도메인에
             # 동일 경로·동일 제목으로 퍼진 경우 첫 1건만 남긴다.
             if _is_syndication_copy(it, picked_items):
@@ -1191,6 +1208,9 @@ def attach_sources(issue: dict, snap: dict,
                 for it in cands:
                     if len(picked) >= 2:
                         break
+                    # P58: 복구도 다른 분석이 소유한 URL을 붙이지 않는다.
+                    if url_core(str(it.get("url") or "")) in claimed:
+                        continue
                     # P49: 복구도 신디케이션 복사본을 2건으로 채우지 않는다.
                     if _is_syndication_copy(it, picked_items):
                         continue
@@ -1199,6 +1219,11 @@ def attach_sources(issue: dict, snap: dict,
                 if picked:
                     print(f"attach_sources: '{a.get('id')}' 빈 출처 복구: "
                           f"{[str(it.get('title') or '')[:40] for it in picked_items]}")
+        # P58: 정합 필터를 살아남은 1차 선택만 소유로 등록한다.
+        for it in picked_items:
+            core = url_core(str(it.get("url") or ""))
+            if core:
+                claimed.setdefault(core, str(a.get("id") or ""))
         states.append((a, picked, picked_items))
     # QUOTA-001 시드: 1차 선택만으로 이미 등장한 분석 수를 도메인별로 집계
     domain_counts: dict[str, int] = {}
@@ -1240,6 +1265,9 @@ def attach_sources(issue: dict, snap: dict,
                     break
                 core = url_core(str(cand.get("url") or ""))
                 if not core or core in have:
+                    continue
+                # P58: 보충도 다른 분석이 소유한 URL을 붙이지 않는다.
+                if core in claimed:
                     continue
                 # P49: 보충이 같은 이야기의 신디케이션 복사본을
                 # '교차보도'로 채우지 않게 거른다.
@@ -1286,6 +1314,9 @@ def attach_sources(issue: dict, snap: dict,
                 core = url_core(str(cand.get("url") or ""))
                 if not core or core in have:
                     continue
+                # P58: 2차 보충도 다른 분석이 소유한 URL을 붙이지 않는다.
+                if core in claimed:
+                    continue
                 # P49: 2차 보충도 신디케이션 복사본을 채우지 않는다.
                 if _is_syndication_copy(cand, picked_items):
                     continue
@@ -1304,6 +1335,12 @@ def attach_sources(issue: dict, snap: dict,
                 print(f"attach_sources: '{a.get('id')}' 같은 이야기 출처 2차 보충: "
                       f"{str(cand.get('title') or '')[:50]}")
         a["sources"] = picked
+        # P58: 보충으로 붙은 URL도 이 분석 소유로 등록해 뒤 분석의
+        # 보충이 같은 URL을 다시 붙이지 않게 한다.
+        for it in picked_items:
+            core = url_core(str(it.get("url") or ""))
+            if core:
+                claimed.setdefault(core, str(a.get("id") or ""))
         # QUOTA 카운트 갱신: 보충으로 새로 들어온 도메인만 반영 (1차분은 시드済)
         for d in {_item_domain(it) for it in picked_items if _item_domain(it)} - counted:
             domain_counts[d] = domain_counts.get(d, 0) + 1
