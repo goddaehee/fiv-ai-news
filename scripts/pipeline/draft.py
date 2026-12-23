@@ -1713,7 +1713,12 @@ def normalize_num_text(text: str) -> str:
     # (2026-12-13호 두 실행 8 attempt 중 6번, 전부 "1인당 배분 규모는
     # 확인되지 않았다"류의 미확인 서술). 더 큰 수의 일부("11인당")는
     # 실제 수량이라 건드리지 않는다.
-    return re.sub(r"(?<![\d.,])1인당", "인당", t)
+    t = re.sub(r"(?<![\d.,])1인당", "인당", t)
+    # P60: "N점대" 마스킹. 버전·등급의 구간 표현("기존 5점대 제품군")인데
+    # NUM_RE가 "5점"을 점수 수치로 뽑아 차단했다 (2026-12-22호
+    # attempt3, 입력은 Claude Opus 5.6). 구간 표현은 정밀한 수치 주장이
+    # 아니라서 면제하고, "4.5점" 같은 정밀 점수는 그대로 검증한다.
+    return re.sub(r"(?<=\d)점대", "세대", t)
 
 
 # ---------------------------------------------------------------------------
@@ -2159,8 +2164,13 @@ def normalize(issue: dict, snap: dict | None = None,
         if not isinstance(a, dict):
             continue
         hid = _text(a.get("id")) or (brief[i - 1]["id"] if i - 1 < len(brief) else f"s{i}")
-        title = _text(a.get("title") or a.get("headline")) or hid
-        if not _text(a.get("title") or a.get("headline")):
+        # P60: 제목 키 별칭(heading/name/h)도 받는다. 전량 누락이 키
+        # 이름 변경 때문이면 합성 없이 실제 제목을 살리는 쪽이 안전하다.
+        _raw_title = _text(a.get("title") or a.get("headline")
+                           or a.get("heading") or a.get("name")
+                           or a.get("h"))
+        title = _raw_title or hid
+        if not _raw_title:
             # P27: 헤드라인 누락 카운트 (전량 누락 시 아래에서 SchemaError).
             # ID 폴백 제목은 렌더링·겹침 판정을 오염시키므로, 전량 누락은
             # 합성하지 않고 재시도 피드백으로 돌린다 (P10 패턴).
@@ -3137,6 +3147,259 @@ def _write_body_repair_sidecar(pipe: Path, date: str, attempt: int,
         print(f"[draft] body repair sidecar skipped: {e}", file=sys.stderr)
 
 
+# P60: 게이트 실패의 결정적 부분 구제. 2026-12-22호는 근거 없는 수치
+# 1~2건과 중복 게이트 때문에 attempt 3개가 전부 죽었다. 본문 길이
+# 부족을 덧붙이기 수리로 해결한 것과 같은 철학으로, 나쁜 문장만 걷어내고
+# 나머지를 살린다. 게이트 기준은 건드리지 않는다 — 구제본도 validate가
+# 그대로 판정한다. 패널 4석(2026-12-23) 조건부 찬성의 공통 조건 반영:
+# analysis 단위 트랜잭션(새 depth error가 생기면 그 analysis만 되돌림),
+# 교차 인용 고정점 재계산, 제거 상한, 첫 문장·지시어 연쇄 보호,
+# takeaway가 비면 되돌림, 수치 구제 뒤에 DUP 충전(요약에 나쁜 수치가
+# 옮겨 타지 않게), 멱등.
+# 상한은 2026-12-22호 재생 실측으로 잡았다: 같은 나쁜 수치가 불릿·본문에
+# 3번 반복된 경우(att-settlement 5900만)는 걷어내도 글이 서지만, 서로
+# 다른 나쁜 수치가 3종 이상이면 초안 자체가 흔들리는 신호라 되돌린다.
+_SALVAGE_MAX_REMOVED = 4
+_SALVAGE_MAX_BAD_CANONS = 2
+_SALVAGE_MAX_BODY_RATIO = 0.30
+_SALVAGE_ORPHAN_PREFIXES = (
+    "이는", "이 때문에", "그 결과", "반면", "한편", "또한",
+    "이 수치는", "이 숫자는", "그래서", "따라서",
+)
+
+
+def _bad_numbers_in(text: str, allowed: set[str]) -> list[str]:
+    """문장 안 수치 중 허용 canon 집합 밖에 있는 표기 목록."""
+    return [m.group(0) for m in NUM_RE.finditer(normalize_num_text(text))
+            if _num_canon(m.group(0)) not in allowed]
+
+
+def _try_salvage_analysis(a: dict, allowed: set[str]):
+    """analysis 하나에서 근거 없는 수치가 든 문장만 제거해 본다.
+
+    반환: (적용 여부, 제거 기록 목록, 되돌린 사유). 적용이 False면
+    a는 건드리지 않는다 — 상한·보호 규칙에 걸리면 원본 그대로 게이트
+    판정에 맡긴다(구제가 새 실패를 만들면 안 된다)."""
+    from validate import _slot_status
+
+    removals: list[dict] = []
+
+    def _record(field: str, sent: str, bad: list[str]) -> None:
+        removals.append({"id": _text(a.get("id")), "field": field,
+                         "sentence": sent, "bad": bad})
+
+    # bullets: 나쁜 수치가 든 불릿은 통째로 뺀다. 최소 2개는 남아야 한다.
+    bullets = [_text(x) for x in _list(a.get("bullets")) if _text(x)]
+    kept_bullets = []
+    for b in bullets:
+        bad = _bad_numbers_in(b, allowed)
+        if bad:
+            _record("bullets", b, bad)
+        else:
+            kept_bullets.append(b)
+    if removals and len(kept_bullets) < 2:
+        return False, removals, "bullets-min"
+
+    # body: 문단별 문장 단위 제거. 첫 문장이 대상이면 되돌리고,
+    # 제거한 문장 뒤 문장이 지시어·접속어로 시작해도 되돌린다.
+    body = [_text(x) for x in _list(a.get("body")) if _text(x)]
+    flat = [(pi, s) for pi, p in enumerate(body)
+            for s in _split_sentences(p)]
+    bad_idx = {i for i, (_pi, s) in enumerate(flat)
+               if _bad_numbers_in(s, allowed)}
+    if bad_idx:
+        # 되돌림 기록이 남도록 문제 문장을 먼저 기록한다.
+        for i in sorted(bad_idx):
+            _record("body", flat[i][1],
+                    _bad_numbers_in(flat[i][1], allowed))
+        if 0 in bad_idx:
+            return False, removals, "first-sentence"
+        for i in sorted(bad_idx):
+            if i + 1 < len(flat) and flat[i + 1][1].startswith(
+                    _SALVAGE_ORPHAN_PREFIXES):
+                return False, removals, "orphan-follow"
+        removals = [r for r in removals if r["field"] != "body"]
+    kept_paras: list[str] = []
+    removed_body_chars = 0
+    for pi, p in enumerate(body):
+        sents = _split_sentences(p)
+        kept = []
+        for s in sents:
+            bad = _bad_numbers_in(s, allowed)
+            if bad:
+                _record("body", s, bad)
+                removed_body_chars += len(s)
+            else:
+                kept.append(s)
+        if kept:
+            kept_paras.append(" ".join(kept))
+    if bad_idx and not kept_paras:
+        return False, removals, "body-empty"
+    body_total = _body_total(a)
+    if body_total and removed_body_chars / body_total > _SALVAGE_MAX_BODY_RATIO:
+        return False, removals, "cap-ratio"
+
+    # takeaway: why 슬롯을 맡는 필드라 제거 뒤 비거나 짧아지면 되돌린다.
+    take = _text(a.get("takeaway"))
+    kept_take = []
+    take_removed = False
+    for s in _split_sentences(take):
+        bad = _bad_numbers_in(s, allowed)
+        if bad:
+            _record("takeaway", s, bad)
+            take_removed = True
+        else:
+            kept_take.append(s)
+    new_take = " ".join(kept_take)
+    # validate 시사점 규칙(60자 이상·종결 어미)을 원래 만족했는데
+    # 구제로 깨지면 새 hard 에러를 만드는 것이라 되돌린다
+    # (2026-12-22호 attempt3 재생에서 실측).
+    if take_removed and len(take) >= 60 and (
+            len(new_take) < 60
+            or new_take.count("다.") + new_take.count("요.") < 1):
+        return False, removals, "takeaway-empty"
+
+    # extra: 선택 필드라 비어도 된다.
+    extra = _text(a.get("extra"))
+    kept_extra = []
+    for s in _split_sentences(extra):
+        bad = _bad_numbers_in(s, allowed)
+        if bad:
+            _record("extra", s, bad)
+        else:
+            kept_extra.append(s)
+    new_extra = " ".join(kept_extra)
+
+    if not removals:
+        return False, [], None
+    if len(removals) > _SALVAGE_MAX_REMOVED:
+        return False, removals, "cap-count"
+    bad_canons = {_num_canon(b) for r in removals for b in r["bad"]}
+    if len(bad_canons) > _SALVAGE_MAX_BAD_CANONS:
+        return False, removals, "cap-distinct"
+
+    # depth 연쇄 검사: 구제로 슬롯 결손이 새로 error 수준(2개 이상)이
+    # 되면 되돌린다. 판정은 validate의 _slot_status를 그대로 쓴다.
+    before_missing = sum(1 for v in _slot_status(a).values() if not v)
+    cand = dict(a)
+    cand["bullets"] = kept_bullets
+    cand["body"] = kept_paras
+    cand["takeaway"] = new_take
+    cand["extra"] = new_extra
+    after_missing = sum(1 for v in _slot_status(cand).values() if not v)
+    if after_missing >= 2 and after_missing > before_missing:
+        return False, removals, "depth"
+
+    a["bullets"] = kept_bullets
+    a["body"] = kept_paras
+    a["takeaway"] = new_take
+    a["extra"] = new_extra
+    return True, removals, None
+
+
+def _salvage_gate_failures(issue: dict, snap: dict | None) -> list[dict]:
+    """P60 결정적 구제 패스. 수치 문장 제거(교차 인용 고정점) →
+    DUP-001 요약 재충전 → DUP-002 중복 tip 제거 순서로 돈다.
+    반환: 제거·되돌림 기록 목록(sidecar용). 멱등 — 두 번 돌려도 같다."""
+    from validate import _issue_number_context
+
+    report: list[dict] = []
+    analyses = [a for a in _list(issue.get("analysis"))
+                if isinstance(a, dict)]
+    items = (snap or {}).get("items") or []
+    by_core: dict[str, dict] = {}
+    for it in items:
+        if isinstance(it, dict) and it.get("url"):
+            by_core.setdefault(url_core(str(it["url"])), it)
+
+    if analyses and by_core:
+        rolled_back: set[str] = set()
+        # 교차 인용 연쇄: A에서 지운 문장이 B의 유일한 근거였으면 B의
+        # 수치도 새로 근거를 잃는다. 허용 집합을 다시 계산해 더
+        # 줄어들지 않을 때까지 반복한다(고정점).
+        for _round in range(len(analyses) + 2):
+            ctx = _issue_number_context(analyses, by_core)
+            changed = False
+            for a, (nums, _raw, matched, extra) in zip(analyses, ctx):
+                if not matched:
+                    continue
+                aid = _text(a.get("id"))
+                if aid in rolled_back:
+                    continue
+                allowed = set(nums) | set(extra)
+                applied, removals, reason = _try_salvage_analysis(a, allowed)
+                if applied:
+                    changed = True
+                    report.extend(removals)
+                elif removals:
+                    rolled_back.add(aid)
+                    report.append({"id": aid, "field": "rollback",
+                                   "reason": reason,
+                                   "sentences": len(removals)})
+            if not changed:
+                break
+
+    # DUP-001: headline과 거의 같은 summary는 누락으로 취급해 결정적
+    # 충전으로 바꾼다. 수치 구제 뒤에 돌아야 나쁜 수치가 든 문장이
+    # 요약으로 옮겨 타지 않는다. 충전 후보가 없으면 원본을 되돌린다.
+    briefing = [b for b in _list(issue.get("briefing"))
+                if isinstance(b, dict)]
+    dup_cleared: list[tuple[dict, str]] = []
+    for b in briefing:
+        headline = _text(b.get("headline") or b.get("title"))
+        summary = _text(b.get("summary"))
+        if summary and _summary_is_dup(headline, summary):
+            dup_cleared.append((b, summary))
+            b["summary"] = ""
+    if dup_cleared:
+        _fill_missing_summaries(briefing, analyses)
+        for b, orig in dup_cleared:
+            headline = _text(b.get("headline") or b.get("title"))
+            new = _text(b.get("summary"))
+            if not new or _summary_is_dup(headline, new):
+                b["summary"] = orig
+                report.append({"id": _text(b.get("id")),
+                               "field": "rollback",
+                               "reason": "dup-summary-no-candidate"})
+            else:
+                report.append({"id": _text(b.get("id")),
+                               "field": "summary", "sentence": orig,
+                               "bad": ["DUP-001"]})
+
+    # DUP-002: 제목과 본문이 거의 같은 tip은 뺀다. tip이 1개뿐이면
+    # 지우지 않는다(최소 1개 요구) — 게이트가 판정한다.
+    tips = [t for t in _list(issue.get("tips")) if isinstance(t, dict)]
+    if len(tips) > 1:
+        kept_tips = []
+        for t in tips:
+            title = _text(t.get("title"))
+            body = _text(t.get("body"))
+            if _summary_is_dup(title, body) and (
+                    len(kept_tips) + (len(tips) - len(kept_tips) - 1) >= 1):
+                report.append({"id": title[:40], "field": "tips",
+                               "sentence": body, "bad": ["DUP-002"]})
+                continue
+            kept_tips.append(t)
+        if kept_tips and len(kept_tips) < len(tips):
+            issue["tips"] = kept_tips
+
+    return report
+
+
+def _write_salvage_sidecar(pipe: Path, date: str, attempt: int,
+                           report: list) -> None:
+    """P60: 구제·되돌림 기록을 남긴다. 구제가 일상적으로 일어나면
+    프롬프트 품질이 떨어졌다는 신호라 추적할 수 있어야 한다."""
+    try:
+        path = pipe / f"{date}.salvage.attempt{attempt}.json"
+        rep = {"date": date, "attempt": attempt, "records": report}
+        path.write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n",
+                        encoding="utf-8")
+        print(f"[draft] salvage sidecar written: {path}", flush=True)
+    except Exception as e:
+        print(f"[draft] salvage sidecar skipped: {e}", file=sys.stderr)
+
+
 def skeleton(snap: dict) -> dict:
     date = snap["date"]
     ranked = rank_buckets(cluster(snap["items"]))
@@ -3382,14 +3645,21 @@ def _repair_existing_issue(issue: dict, snap: dict, chat_fn,
         _fill_missing_summaries(_list(issue.get("briefing")),
                                 _list(issue.get("analysis")))
     summary_still = _missing_summary_ids(issue)
+    attached = _attach_must_cover_sources(issue, snap)
+    # P60: 수치·중복 구제를 keynums 수리보다 먼저 — 본문에서 빠진
+    # 수치와 끊긴 keynums 연결을 뒤의 수리가 다시 맞춘다.
+    salvage_report = _salvage_gate_failures(issue, snap)
     kn_before = len(issue.get("keynums") or [])
     issue["keynums"] = _repair_keynums(
         issue.get("keynums") or [], _list(issue.get("analysis")), snap,
         max_per_analysis=3)
-    attached = _attach_must_cover_sources(issue, snap)
     # P59: 출처 부착 뒤에 판정해야 새로 붙은 출처의 수치까지 허용
     # 집합에 들어간다.
     extra_dropped = _drop_ungrounded_extra(issue, snap)
+    # P60 구제가 먼저 extra 문장을 걷어낸 경우도 같은 기록으로 합친다.
+    for r in salvage_report:
+        if r.get("field") == "extra" and r.get("id") not in extra_dropped:
+            extra_dropped.append(r["id"])
     body_fixed = 0
     body_report: list = []
     if chat_fn is not None:
@@ -3402,7 +3672,7 @@ def _repair_existing_issue(issue: dict, snap: dict, chat_fn,
     return {"keynums": f"{kn_before}->{len(issue.get('keynums') or [])}",
             "must_cover_attached": attached,
             "extra_dropped": extra_dropped, "body_fixed": body_fixed,
-            "body_report": body_report,
+            "body_report": body_report, "salvage_report": salvage_report,
             "summary_before": summary_before, "summary_still": summary_still}
 
 
@@ -3471,6 +3741,9 @@ def main() -> int:
         if _applied.get("body_report"):
             _write_body_repair_sidecar(pipe, snap["date"], args.attempt,
                                        _applied["body_report"])
+        if _applied.get("salvage_report"):
+            _write_salvage_sidecar(pipe, snap["date"], args.attempt,
+                                   _applied["salvage_report"])
         issue["date"] = snap["date"]
         issue["draft"] = True
     elif creds:
@@ -3668,6 +3941,16 @@ def main() -> int:
         # 근거 확보보다 먼저). 게이트는 그대로 둔다.
         if _final:
             _attach_must_cover_sources(issue, snap)
+        # P60: 근거 없는 수치 문장·중복 게이트의 결정적 구제. 출처
+        # 부착 뒤(허용 집합 확정) 본문 수리 전(길이 재충전)에 돈다.
+        _salvage_report = _salvage_gate_failures(issue, snap)
+        if _salvage_report:
+            _applied_n = sum(1 for r in _salvage_report
+                             if r.get("field") != "rollback")
+            print(f"[draft] salvage: {_applied_n} applied, "
+                  f"{len(_salvage_report) - _applied_n} rolled back")
+            _write_salvage_sidecar(pipe, snap["date"], args.attempt,
+                                   _salvage_report)
         # 본문 수리는 모든 attempt에서 돈다 (2단계 개편). 재시도가 전면
         # 재작성이라 잘 나온 분석까지 흔들리는 구조를 줄이려면, 짧은
         # 본문을 그 attempt 안에서 덧붙이기로 채워 다음 재작성의 재료
