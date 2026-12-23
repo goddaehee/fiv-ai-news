@@ -3326,6 +3326,45 @@ def _attach_must_cover_sources(issue: dict, snap: dict) -> list[str]:
     return fixed
 
 
+def _drop_ungrounded_extra(issue: dict, snap: dict) -> list[str]:
+    """P59: 미근거 수치가 든 extra(그 밖에)를 통째로 비운다.
+
+    extra는 프롬프트상 해당 항목 sources에 있는 소식만 쓰는 칸인데,
+    2026-12-23호 attempt 1은 extra에 인용 출처에 없는 Guitar Center
+    유출 "400만 명"을 써서 hard 게이트가 그 수치 하나뿐인 채로
+    막혔다. 최고 attempt 수리 단계 전용 결정적 수리로, validate와
+    같은 허용 집합(_issue_number_context — 교차 인용 포함)으로
+    판정해 extra에만 미근거 수치가 있으면 extra를 비운다.
+    본문·불릿·시사점의 수치는 건드리지 않는다 — 핵심 수치를 지우면
+    제목·브리핑과 어긋나 이야기가 무너지므로 그쪽은 게이트가
+    계속 막는 편이 낫다. 비운 analysis id 목록을 돌려준다."""
+    analyses = [a for a in _list(issue.get("analysis"))
+                if isinstance(a, dict)]
+    if not any(_text(a.get("extra")) for a in analyses):
+        return []
+    by_url: dict[str, dict] = {}
+    for it in (snap or {}).get("items") or []:
+        if isinstance(it, dict) and it.get("url"):
+            by_url.setdefault(url_core(str(it["url"])), it)
+    if not by_url:
+        return []
+    from validate import _canon_num, _issue_number_context
+    dropped: list[str] = []
+    contexts = _issue_number_context(analyses, by_url)
+    for a, (nums, _raw, matched, extra_allowed) in zip(analyses, contexts):
+        extra = _text(a.get("extra"))
+        if not extra or not matched:
+            continue
+        allowed = set(nums) | set(extra_allowed or set())
+        bad = {_canon_num(m.group(0))
+               for m in NUM_RE.finditer(normalize_num_text(extra))}
+        if bad - allowed:
+            a["extra"] = ""
+            dropped.append(_text(a.get("id")))
+            print(f"[draft] ungrounded extra dropped: {a.get('id')}")
+    return dropped
+
+
 def _repair_existing_issue(issue: dict, snap: dict, chat_fn,
                            *, summary_chat_fn=None) -> dict:
     """P46: 최고 attempt 선택 단계 전용 — 이미 만들어진 초안에 남은
@@ -3348,6 +3387,9 @@ def _repair_existing_issue(issue: dict, snap: dict, chat_fn,
         issue.get("keynums") or [], _list(issue.get("analysis")), snap,
         max_per_analysis=3)
     attached = _attach_must_cover_sources(issue, snap)
+    # P59: 출처 부착 뒤에 판정해야 새로 붙은 출처의 수치까지 허용
+    # 집합에 들어간다.
+    extra_dropped = _drop_ungrounded_extra(issue, snap)
     body_fixed = 0
     body_report: list = []
     if chat_fn is not None:
@@ -3358,7 +3400,8 @@ def _repair_existing_issue(issue: dict, snap: dict, chat_fn,
     # 600자 미만 분석을 결정적으로 구제한다.
     _merge_bullets_last_resort(issue)
     return {"keynums": f"{kn_before}->{len(issue.get('keynums') or [])}",
-            "must_cover_attached": attached, "body_fixed": body_fixed,
+            "must_cover_attached": attached,
+            "extra_dropped": extra_dropped, "body_fixed": body_fixed,
             "body_report": body_report,
             "summary_before": summary_before, "summary_still": summary_still}
 
@@ -3422,6 +3465,7 @@ def main() -> int:
         print(f"[draft] repair-from {args.repair_from.name}: "
               f"keynums={_applied['keynums']} "
               f"must_cover={_applied['must_cover_attached']} "
+              f"extra_dropped={_applied.get('extra_dropped')} "
               f"body_fixed={_applied['body_fixed']} "
               f"summary_remaining={len(_applied['summary_still'])}")
         if _applied.get("body_report"):
