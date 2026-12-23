@@ -1782,6 +1782,12 @@ _MONTH_DAY_RE = re.compile(
     rf"|\b(\d{{1,2}})\s+(?:of\s+)?{_MONTHS}\b"
 )
 
+# P59: 영어 요일명 → weekday() 인덱스 (월요일=0).
+_WEEKDAY_INDEX = {
+    "Monday": 0, "Tuesday": 1, "Wednesday": 2, "Thursday": 3,
+    "Friday": 4, "Saturday": 5, "Sunday": 6,
+}
+
 # P20: 영어 수 단어 (입력 스캔 전용). "one"은 대명사 용법이 압도적이라 제외.
 _NUM_WORDS = {
     "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
@@ -2099,6 +2105,59 @@ def _scan_allowed_numbers(a: dict, collected_by_url: dict | None):
                 if norm not in input_nums:
                     input_nums.add(norm)
                     allowed_raw.append(m.group(0))
+            # P59: 규모 약어 "mn/mln"(백만)·"bn/bln"(십억) 보강 (입력
+            # 스캔 전용). 2026-12-23호 attempt 3은 hard 게이트가
+            # NUMBERS-UNGROUNDED '7,500만' 하나뿐이었다 — 인용 출처
+            # 제목이 "AT&T to invest $75 mn in cybersecurity..."인데
+            # NUM_RE가 "$75"까지만 잡아 mag:75가 됐고, 정확한 환산
+            # 7,500만(mag:75000000)이 미근거로 차단됐다. 같은 수집본에
+            # "8.5 mn people's personal data"도 있었다.
+            for m in re.finditer(
+                    r"(?<![\d.,])(\d+(?:\.\d+)?)\s*(mn|mln|bn|bln)\b",
+                    text, re.IGNORECASE):
+                scale = 6 if m.group(2).lower() in ("mn", "mln") else 9
+                try:
+                    val = Decimal(m.group(1)) * (Decimal(10) ** scale)
+                    norm = f"mag:{int(val.to_integral_value())}"
+                except InvalidOperation:
+                    continue
+                if norm not in input_nums:
+                    input_nums.add(norm)
+                    allowed_raw.append(m.group(0))
+            # P59: 요일명 → 날짜 '일' 숫자 보강 (입력 스캔 전용).
+            # 2026-12-23호 attempt 2는 hard 게이트가 '21일' 하나뿐이었다
+            # — 출처 요약 "Apple on Monday released...", 발행일
+            # 2026-12-22(화)이라 LLM의 "12월 21일 월요일"은 정확한
+            # 변환인데 요일명에는 숫자가 없어 차단됐다. 발행일 기준
+            # 가장 최근 해당 요일(발행일 포함)의 '일' 숫자로 연결한다.
+            # 미래 요일(next/by/before Monday 등)은 연결하지 않는다.
+            _pub59 = re.match(r"^(\d{4})-(\d{2})-(\d{2})",
+                              str(it.get("published") or ""))
+            if _pub59:
+                try:
+                    _pub_date59 = datetime(
+                        int(_pub59.group(1)), int(_pub59.group(2)),
+                        int(_pub59.group(3))).date()
+                except ValueError:
+                    _pub_date59 = None
+                if _pub_date59 is not None:
+                    for m in re.finditer(
+                            r"\b(Monday|Tuesday|Wednesday|Thursday|"
+                            r"Friday|Saturday|Sunday)\b", text):
+                        _before59 = text[max(0, m.start() - 16):m.start()]
+                        if re.search(
+                                r"\b(next|coming|upcoming|by|before|"
+                                r"until|through)\s+$",
+                                _before59, re.IGNORECASE):
+                            continue
+                        _wd59 = _WEEKDAY_INDEX[m.group(1)]
+                        _delta59 = (_pub_date59.weekday() - _wd59) % 7
+                        _day59 = (_pub_date59
+                                  - timedelta(days=_delta59)).day
+                        norm = f"{_day59}일"
+                        if norm not in input_nums:
+                            input_nums.add(norm)
+                            allowed_raw.append(m.group(0))
             # P20: 영어 수 단어. "Each of the seven co-founders" → 7.
             # "one"은 대명사 용법("one of the...")이 압도적이라 제외한다.
             for m in _NUM_WORD_RE.finditer(text):
