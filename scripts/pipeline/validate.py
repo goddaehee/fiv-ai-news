@@ -1401,6 +1401,7 @@ def check_quality(
     monitor: bool = False,
     attempt: int | None = None,
     attempts_total: int | None = None,
+    correction_citations: frozenset[tuple[int, int, str]] = frozenset(),
 ) -> tuple[list[str], list[str]]:
     """내용 품질 게이트. (errors, warnings) — warnings는 실패시키지 않는다."""
     errors: list[str] = []
@@ -1442,9 +1443,9 @@ def check_quality(
         for i, a in enumerate(issue.get("analysis") or []):
             if not isinstance(a, dict):
                 continue
-            for s in a.get("sources") or []:
+            for j, s in enumerate(a.get("sources") or []):
                 u = str((s or {}).get("url") or "")
-                if u and url_core(u) not in collected_urls:
+                if u and url_core(u) not in collected_urls and (i, j, u) not in correction_citations:
                     errors.append(f"analysis[{i}].sources: 수집되지 않은 URL {u[:70]}")
 
     # 4. 전날 호 재탕 (warning — 이어지는 이슈도 있으므로)
