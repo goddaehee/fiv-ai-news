@@ -252,11 +252,30 @@ norm = normalize(raw, None)
 ok("heading 별칭 제목 채택",
    "매출 발표와 성장률" in norm["analysis"][0]["title"])
 
-# 14. "N점대" 구간 표현은 수치로 뽑지 않고, 정밀 점수는 그대로 뽑는다
+# 14. 기존 제품군의 후속 세대를 뜻하는 표현만 제외하고 점수는 검증한다
 ok("5점대 마스킹",
    not NUM_RE.search(normalize_num_text("기존 5점대 제품군의 뒤를 잇는다")))
 ok("4.5점 유지",
    bool(NUM_RE.search(normalize_num_text("평점 4.5점을 받았다"))))
+
+
+# 점수 구간은 제품 버전과 달리 출처의 수치와 대조한다.
+for label, claim, source, expected in [
+    ("만족도 무근거", "고객 만족도는 4점대다.", "조사를 마쳤다.", False),
+    ("버전은 만족도 근거가 아님", "고객 만족도는 5점대다.", "Claude Opus 5.6 출시", False),
+    ("구간으로 정확한 점수를 뒷받침하지 않음", "만족도는 4점이다.", "고객 만족도는 4점대다.", False),
+    ("수량으로 점수 구간을 뒷받침하지 않음", "만족도는 4점대다.", "4개 제품을 비교했다.", False),
+    ("원문 점수 구간 유지", "고객 만족도는 4점대다.", "조사 결과 만족도는 4점대였다.", True),
+    ("평점별 제품군은 버전 아님", "평점 4점대 제품군이 인기를 끌었다.", "제품군 비교", False),
+    ("기존 제품군이어도 평점은 검증", "기존 4점대 제품군은 평점이 낮았다.", "제품군 비교", False),
+    ("평점 기준의 후속 제품군", "평점 기준 기존 4점대 제품군의 뒤를 잇는다.", "제품군 비교", False),
+    ("기존 제품군 표현 유지", "기존 5점대 제품군의 뒤를 잇는다.", "Claude Opus 5.6 출시", True),
+]:
+    snap = _snap()
+    snap["items"][0]["summary"] = source
+    article = _analysis(body=[claim], bullets=[], takeaway="조사 결과다.")
+    result, _ = _numbers_grounded(article, _by_core(snap))
+    ok(label, result == expected)
 
 print(f"P60 salvage: {PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)

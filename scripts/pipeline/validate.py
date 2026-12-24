@@ -1657,7 +1657,7 @@ try:
 except ImportError:
     # standalone 실행 시 fallback (draft.py와 동일한 패턴)
     NUM_RE_VALIDATE = re.compile(
-        r"(?<![A-Za-z0-9\-])\d+(?:\.\d+)?\s*(?:%|배|달러|조(?=원|달러|엔|유로|\d|\s|$|[,.\)\]\"])|억|만|천|점|분기|분|시간|일|명|인|개)"
+        r"(?<![A-Za-z0-9\-])\d+(?:\.\d+)?\s*(?:%|배|달러|조(?=원|달러|엔|유로|\d|\s|$|[,.\)\]\"])|억|만|천|점대|점|분기|분|시간|일|명|인|개)"
         r"|\$\d+(?:\.\d+)?\s*(?:B|M|K|T|billion|million|trillion)?(?![0-9A-Za-z])"
         r"|(?<![A-Za-z0-9\-])\d+(?:\.\d+)?\s*(?:B|M|K|T)(?![0-9A-Za-z])"
         r"|(?<![A-Za-z0-9\-])\d+(?:\.\d+)?\s*(?:million|billion|trillion|thousand|times)(?![0-9A-Za-z])"
