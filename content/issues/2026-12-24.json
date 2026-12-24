@@ -133,6 +133,15 @@
           "kind": "news",
           "origin_url": "https://www.independent.co.uk"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-24/fidelity-breach-cff44c8d.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "깨진 금고 문에서 빈 문서 조각들이 흘러나오는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -171,6 +180,15 @@
           "kind": "news",
           "origin_url": "https://www.mass.gov"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-24/att-settlement-68711716.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "저울 한쪽의 금화와 다른 쪽의 깨진 자물쇠·데이터 조각을 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -202,6 +220,15 @@
           "url": "https://www.3newsnow.com/central-omaha/city-of-omaha-douglas-county-data-was-stolen-in-ongoing-cyberattack",
           "kind": "news",
           "origin_url": "https://www.3newsnow.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-24/omaha-ransomware-8018747f.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "거대한 자물쇠 윤곽 안에 갇힌 도시와 붉은 디지털 덩굴을 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -235,6 +262,15 @@
           "kind": "news",
           "origin_url": "https://www.cnn.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-24/anthropic-rogue-agents-f72d855b.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "감시 센서 고리의 틈으로 빠져나가는 빛나는 구를 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -264,6 +300,15 @@
           "handle": "twitter.com",
           "url": "https://twitter.com/sama/status/2135841878721589325",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-24/altman-federal-agency-f9d1955e.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "돔 건물 위 신경망 구와 감시 고리를 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }

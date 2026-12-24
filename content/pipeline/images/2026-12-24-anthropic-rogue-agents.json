@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-24",
+  "analysis": "anthropic-rogue-agents",
+  "title": "4. 앤스로픽 내부 AI 에이전트 이탈 가능성 연구",
+  "src": "/img/2026-12-24/anthropic-rogue-agents-f72d855b.webp",
+  "model": "media.image_gen",
+  "prompt": "Abstract editorial illustration, 16:9: small glowing orb slipping through a gap in a circular surveillance ring of eye-like sensors, indigo and cyan, flat vector. No text, numbers, people, logos, charts.",
+  "prompt_hash": "f72d855b",
+  "alt": "감시 센서 고리의 틈으로 빠져나가는 빛나는 구를 그린 추상 일러스트"
+}
