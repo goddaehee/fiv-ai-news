@@ -1365,7 +1365,11 @@ def _text(v) -> str:
     if v is None:
         return ""
     if isinstance(v, str):
-        return v.strip()
+        # P61: "가능성이"가 "가능이"로 잘린 오타 결정적 수리.
+        # 2026-12-25호에 "썼을 가능이 있다"류가 3곳 발행됐다.
+        # "가능이"는 단어가 아니고 뒤에 있/없가 오는 형태만 고치므로
+        # 정상 표현을 건드릴 일이 없다 (발행본 전수에서 이 3건뿐).
+        return re.sub(r"가능이(?=\s*(?:있|없))", "가능성이", v).strip()
     if isinstance(v, (int, float)):
         return str(v)
     if isinstance(v, list):

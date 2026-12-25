@@ -798,6 +798,12 @@ _TYPO_CJK_ALLOW = frozenset("美立法")
 _TYPO_MIXED2 = re.compile(r"[가-힣][a-z]{2,}")
 _TYPO_SELF_CORRECT = re.compile(r"[가-힣]\.\.\.")
 
+# P61: "가능성이"가 "가능이"로 잘린 오타 (2026-12-25호 3곳 발행).
+# draft._text가 결정적으로 고치지만, 수리 경로 등 _text를 안 거치는
+# 텍스트가 남으면 게이트가 잡아 재작성 피드백으로 돌린다.
+# 발행본 전수에서 이 패턴은 결함 3건뿐이고 정상 표기는 0건이다.
+_TYPO_GANEUNGI = re.compile(r"가능이(?=\s*(?:있|없))")
+
 
 def _typo_findings(issue: dict) -> list[dict]:
     """오타 검출 상세. 반환: [{loc, field, token}] (loc은 사람이 읽는 위치)."""
@@ -822,7 +828,8 @@ def _typo_findings(issue: dict) -> list[dict]:
         for m in _TYPO_MIXED.finditer(t):
             out.append({"loc": loc, "field": field, "token": token_around(m)})
         # P55: 한글+영문 소문자 혼합 표기와 "..." 자기수정 흔적.
-        for pat in (_TYPO_MIXED2, _TYPO_SELF_CORRECT):
+        # P61: "가능이 있다"류 잘린 오타.
+        for pat in (_TYPO_MIXED2, _TYPO_SELF_CORRECT, _TYPO_GANEUNGI):
             for m in pat.finditer(t):
                 out.append({"loc": loc, "field": field,
                             "token": token_around(m)})
