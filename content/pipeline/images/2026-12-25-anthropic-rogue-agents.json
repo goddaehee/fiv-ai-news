@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-25",
+  "analysis": "anthropic-rogue-agents",
+  "title": "6. 스스로 돌아다니는 내부 AI 에이전트의 통제 실태",
+  "src": "/img/2026-12-25/anthropic-rogue-agents-1d023927.webp",
+  "model": "media.image_gen",
+  "prompt": "Abstract editorial illustration, 16:9 wide composition: several small glowing orbs with trailing light paths wandering beyond a circular guardrail boundary, one orb crossing outside the ring while concentric control rings try to contain them, dark violet and cyan palette, flat vector style, clean shapes. No text, no numbers, no people, no faces, no robots, no logos, no charts, no letters.",
+  "prompt_hash": "1d023927",
+  "alt": "원형 울타리 안에서 빛나는 구체들이 돌아다니고 하나가 울타리 밖으로 빠져나가는 추상 일러스트"
+}

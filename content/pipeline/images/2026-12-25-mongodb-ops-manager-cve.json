@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-25",
+  "analysis": "mongodb-ops-manager-cve",
+  "title": "2. 최고 권한 계정 암호를 무단 초기화하는 취약점",
+  "src": "/img/2026-12-25/mongodb-ops-manager-cve-8208b98a.webp",
+  "model": "media.image_gen",
+  "prompt": "Abstract editorial illustration, 16:9 wide composition: a large open padlock with a glowing broken keyhole hovering over stacked translucent database cylinders, a thin unauthorized light beam slipping through the keyhole, dark navy and lime green palette, flat vector style, clean shapes. No text, no numbers, no people, no faces, no logos, no charts, no letters.",
+  "prompt_hash": "8208b98a",
+  "alt": "열린 자물쇠의 깨진 열쇠구멍에서 빛줄기가 데이터베이스 원통으로 스며드는 추상 일러스트"
+}
