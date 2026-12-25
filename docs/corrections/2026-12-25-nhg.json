@@ -1,0 +1,122 @@
+{
+  "base": "43ac4886893ad5b005481ac14f65f456bd8e4ea9",
+  "day": "2026-12-25",
+  "story": "singapore-nhg-breach",
+  "run": 51694431245,
+  "artifact": 17811908366,
+  "snapshotSHA256": "4e5e3d0ad231da5d7ad0880f3690134c370ea9a10095b168fff13b2b4ec0e921",
+  "attempt": 1,
+  "total": 3,
+  "candidateSHA256": "de01732535ff303fceffcbd65603317ecc77312058b1b08b2455141af86be909",
+  "sources": {
+    "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system": {
+      "locator": "발표문 날짜 및 첫 네 문단: 공동 조사·CRM 범위·무단 접근 개인정보·접근하지 않은 별도 시스템",
+      "claim": "2026-12-24 공식 공동발표 날짜, CRM 약 110만 명 개인정보 무단 접근 범위, 의료 기록·신용카드·은행 정보 미접근 및 정확한 원인 조사 중",
+      "reviewer": "Astra 초안 작성자 직접 열람; 독립 검수 별도",
+      "sourceDate": "2026-12-24",
+      "reviewedAt": "2026-12-25T01:25:33.317451+00:00"
+    }
+  },
+  "fields": [
+    {
+      "path": [
+        "analysis",
+        0,
+        "body"
+      ],
+      "old": [
+        "싱가포르의 공공의료 그룹인 NHG 헬스가 데이터 유출 사건을 공시했습니다. 이번 침해로 약 110만 명의 개인정보가 노출된 것으로 알려졌고, 싱가포르 보건 장관은 위협 행위자가 공격에 AI 도구를 사용했을 가능이 있다는 취지를 밝혔습니다. 공개 시점은 회사 공시를 기준으로 하며, 피해 범위는 현재까지 약 110만 명으로 집계된 수치입니다. 관련 경위는 조사 중인 단계라 확정 사실과 의혹을 구분해 읽어야 합니다.",
+        "110만 명이라는 규모는 NHG 측이 공시한 추정치이고, 로이터 보도는 100만 명이 넘는 주민 데이터가 유출됐을 가능이 있다고 전했습니다. 두 매체의 표현 폭이 조금씩 다른 점은 아직 정확한 분모가 확정되지 않았다는 뜻으로 읽을 수 있습니다. BleepingComputer도 같은 사건을 보도하며 회사 공시 내용을 전달했고, 여러 매체가 동시에 다룬 사건이라 기본 사실의 무게는 큽니다. 다만 유출된 데이터 항목이 무엇인지는 공개 요약에 확인되지 않습니다.",
+        "이 사건의 관심 포인트는 규모보다 AI 도구가 침해에 쓰였다는 의혹입니다. 공격자가 AI를 어디에, 어떻게 썼는지는 아직 확인되지 않았고, 장관 발언도 가능성 수준으로 표현됐습니다. AI 도구의 역할이 조사에서 확정되면 보건·의료 분야의 위협 모델에 영향을 줄 수 있습니다. 반대로 의혹에 그친다면 규모 중심의 대응으로 돌아가게 되므로, 후속 조사 발표를 기준 삼아 판단하는 것이 순서입니다. 유출 통보 대상인지, 사건 확정 수치인지는 기관 안내를 따라 확인해야 합니다."
+      ],
+      "new": [
+        "싱가포르의 공공의료 그룹인 NHG 헬스가 고객관계관리(CRM) 시스템에 대한 무단 접근 사건을 발표했습니다. 약 110만 명의 개인정보에 무단으로 접근한 것으로 파악됐고, 싱가포르 보건 장관은 위협 행위자가 공격에 AI 도구를 사용했을 가능성이 있다는 취지를 밝혔습니다. NHG 헬스와 시냅스(Synapxe)의 공동 발표는 싱가포르 현지 날짜 12월 24일에 게시됐습니다. 타임라인의 12월 25일 시각은 블리핑컴퓨터의 보도 시각(한국 시간)입니다. 관련 경위는 조사 중인 단계라 확정 사실과 의혹을 구분해 읽어야 합니다.",
+        "110만 명이라는 규모는 NHG 측이 공시한 추정치이고, 로이터 보도는 100만 명이 넘는 주민 데이터가 유출됐을 가능이 있다고 전했습니다. 두 표현은 서로 모순되지 않으며, 구체적인 규모는 공동 발표의 약 110만 명을 기준으로 읽어야 합니다. BleepingComputer도 같은 사건을 보도하며 회사 공시 내용을 전달했고, 여러 매체가 동시에 다룬 사건이라 기본 사실의 무게는 큽니다. 공동 발표에 따르면 이름, 연락처, 신분증 번호, 나이, 만성질환 관련 행정 코드 등이 무단 접근 대상이었습니다. 별도 시스템에 보관된 환자 의료 기록과 신용카드·은행 정보에는 접근하지 않았다고 밝혔습니다. 정확한 원인과 접근 경위는 조사 중입니다.",
+        "이 사건의 관심 포인트는 규모보다 AI 도구가 침해에 쓰였다는 의혹입니다. 공격자가 AI를 어디에, 어떻게 썼는지는 아직 확인되지 않았고, 장관 발언도 가능성 수준으로 표현됐습니다. AI 도구의 역할이 조사에서 확정되면 보건·의료 분야의 위협 모델에 영향을 줄 수 있습니다. 반대로 의혹에 그친다면 규모 중심의 대응으로 돌아가게 되므로, 후속 조사 발표를 기준 삼아 판단하는 것이 순서입니다. 유출 통보 대상인지, 사건 확정 수치인지는 기관 안내를 따라 확인해야 합니다."
+      ],
+      "claim": "공식 발표 날짜와 기사 보도 시각 구분; 확인된 개인정보 범위 및 별도 시스템 미접근; 원본 수집자료 items[66] https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/ published=2026-12-25T05:35+09:00",
+      "urls": {
+        "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system": "발표문 날짜 및 첫 네 문단: 공동 조사·CRM 범위·무단 접근 개인정보·접근하지 않은 별도 시스템"
+      }
+    },
+    {
+      "path": [
+        "analysis",
+        0,
+        "sources"
+      ],
+      "old": [
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+          "kind": "news"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.reuters.com/legal/litigation/singapore-healthcare-group-targeted-suspected-ai-hack-over-1-million-residents-2026-12-24/",
+          "kind": "news",
+          "origin_url": "https://www.reuters.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.scworld.com/brief/singapore-health-provider-reports-data-breach-affecting-1-1-million-people",
+          "kind": "news",
+          "origin_url": "https://www.scworld.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.mlex.com/mlex/amp/articles/2571100",
+          "kind": "news",
+          "origin_url": "https://www.mlex.com"
+        }
+      ],
+      "new": [
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+          "kind": "news"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.reuters.com/legal/litigation/singapore-healthcare-group-targeted-suspected-ai-hack-over-1-million-residents-2026-12-24/",
+          "kind": "news",
+          "origin_url": "https://www.reuters.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.scworld.com/brief/singapore-health-provider-reports-data-breach-affecting-1-1-million-people",
+          "kind": "news",
+          "origin_url": "https://www.scworld.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.mlex.com/mlex/amp/articles/2571100",
+          "kind": "news",
+          "origin_url": "https://www.mlex.com"
+        },
+        {
+          "handle": "NHG Health / Synapxe",
+          "url": "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system",
+          "kind": "doc"
+        }
+      ],
+      "claim": "공식 발표 직접 확인 가능하도록 링크 한 개 추가",
+      "urls": {
+        "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system": "발표문 날짜 및 첫 네 문단: 공동 조사·CRM 범위·무단 접근 개인정보·접근하지 않은 별도 시스템"
+      }
+    },
+    {
+      "path": [
+        "timeline",
+        4,
+        "d"
+      ],
+      "old": "NHG 헬스, 유출 규모 공개",
+      "new": "블리핑컴퓨터, NHG 고객관리시스템 개인정보 무단 접근 보도",
+      "claim": "12월 25일 05:35는 공동 발표 시각이 아니라 원본 수집자료 속 BleepingComputer 보도 시각; 원본 수집자료 items[66] https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/ published=2026-12-25T05:35+09:00",
+      "urls": {
+        "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system": "공동 발표 원문 날짜 24 Dec 2026"
+      }
+    }
+  ]
+}
