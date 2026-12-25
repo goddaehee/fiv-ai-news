@@ -1820,8 +1820,11 @@ html[data-theme="sepia"] {
     padding-top:4px;
     padding-bottom:4px;
   }
-  .feed,.feed-card,.sub-card,.keynum,.site-footer {
+  .feed,.feed-card,.keynum,.site-footer {
     grid-template-columns:1fr;
+  }
+  .sub-card {
+    grid-template-columns:minmax(0,1fr);
   }
   .feed-card {
     padding-left:0;
