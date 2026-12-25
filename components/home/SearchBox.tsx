@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useMemo, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import { allTokensIn, highlightTerms, tokenize } from "@/lib/search";
 
@@ -27,6 +27,8 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
   const [q, setQ] = useState("");
   const [chips, setChips] = useState<string[]>([]);
   const [active, setActive] = useState(-1);
+  const prefix = useId();
+  const listId = prefix + "-list";
   const router = useRouter();
 
   useEffect(() => {
@@ -76,6 +78,11 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
     return [...news, ...repos];
   }, [query, tokens, newsIndex, repoIndex]);
 
+  const activeId = active >= 0 && results[active] ? listId + "-" + active : undefined;
+  useEffect(() => {
+    if (activeId) document.getElementById(activeId)?.scrollIntoView({ block: "nearest" });
+  }, [activeId]);
+
   const go = (href: string) => {
     setQ("");
     setChips([]);
@@ -101,6 +108,7 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
       if (e.shiftKey) {
         const term = q.trim();
         if (term.length >= 2 && !chips.includes(term)) {
+          setActive(-1);
           setChips((c) => [...c, term]);
           setQ("");
         }
@@ -113,7 +121,10 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
       if (results[0]) go(results[0].href);
       return;
     }
-    if (e.key === "Backspace" && !q && chips.length) setChips((c) => c.slice(0, -1));
+    if (e.key === "Backspace" && !q && chips.length) {
+      setActive(-1);
+      setChips((c) => c.slice(0, -1));
+    }
     if (e.key === "Escape") {
       setQ("");
       setChips([]);
@@ -135,7 +146,9 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
           role="combobox"
           aria-autocomplete="list"
           aria-expanded={results.length > 0}
-          aria-controls="search-listbox"
+          aria-controls={results.length ? listId : undefined}
+          aria-describedby={prefix + "-help"}
+          aria-activedescendant={activeId}
           value={q}
           onChange={(e) => {
             setQ(e.target.value);
@@ -158,13 +171,13 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
           </button>
         ) : null}
       </div>
-      <p id="search-help" className="sr-only">
+      <p id={prefix + "-help"} className="sr-only">
         위아래 화살표로 결과를 고르고 Enter로 엽니다. Shift+Enter는 지금 검색어를 고정하고 그 결과 안에서 다시 찾습니다.
       </p>
       {chips.length ? (
         <div className="search-chips">
           {chips.map((c) => (
-            <button key={c} type="button" className="search-chip" onClick={() => setChips((all) => all.filter((x) => x !== c))}>
+            <button key={c} type="button" className="search-chip" onClick={() => { setActive(-1); setChips((all) => all.filter((x) => x !== c)); }}>
               {c} ×
             </button>
           ))}
@@ -180,6 +193,7 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
             onClick={() => {
               const term = q.trim();
               if (term.length >= 2 && !chips.includes(term)) {
+                setActive(-1);
                 setChips((c) => [...c, term]);
                 setQ("");
               }
@@ -195,13 +209,15 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
         </div>
       ) : null}
       {results.length > 0 ? (
-        <div className="search-results" id="search-listbox" role="listbox">
+        <div className="search-results" id={listId} role="listbox">
           {results.map((r, i) => (
             <button
               key={r.href + r.title}
               type="button"
               className="search-hit search-opt"
               role="option"
+              id={listId + "-" + i}
+              tabIndex={-1}
               aria-selected={i === active}
               onClick={() => go(r.href)}
             >
