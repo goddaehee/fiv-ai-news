@@ -1504,6 +1504,10 @@ html[data-theme="sepia"] {
   padding:16px;
   display:grid;
 }
+@media (max-width: 480px) {
+  .meta-box { grid-template-columns: max-content minmax(0, 1fr); }
+  .meta-box dd { margin-inline-start: 0; overflow-wrap: anywhere; }
+}
 .meta-box dt {
   color:var(--color-muted);
   font-size:13px;
