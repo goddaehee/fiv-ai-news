@@ -1,0 +1,370 @@
+{
+  "date": "2026-12-26",
+  "title": "KFC 일본 1,745만 명 정보 유출, 세관·의료 해킹까지 연쇄",
+  "heroline": "KFC 일본 1,745만 명 유출 경고",
+  "dek": "연말 하루에 세 건의 대규모 유출이 이어졌고, 공격에 AI 도구가 쓰였다는 의심도 나왔다. 반도체·안전 쪽 소식도 함께 정리했다.",
+  "tag": "보안",
+  "briefMin": 3,
+  "readMin": 12,
+  "briefing": [
+    {
+      "id": "kfc-japan",
+      "headline": "KFC 일본 1,745만 명 정보 유출 경고",
+      "summary": "KFC 일본이 앱 이용자 최대 1,745만 명의 개인정보가 외부 클라우드 분석 서비스 침해로 노출됐다고 공개했다."
+    },
+    {
+      "id": "korea-customs",
+      "headline": "한국 세관 해킹 86만 명 데이터 유출",
+      "summary": "한국 관세청 유출 사건에서 공격에 AI 도구가 쓰였다는 의심이 보도됐다. 해외 매체 기준 피해 규모는 86만 명이다."
+    },
+    {
+      "id": "nhg-health",
+      "headline": "싱가포르 의료기구 해킹 110만 명 피해",
+      "summary": "싱가포르 NHG Health가 약 110만 명 영향의 유출을 공개했고, 보건장관은 공격자의 AI 도구 사용 가능성을 언급했다."
+    },
+    {
+      "id": "spacex-nvidia",
+      "headline": "SpaceX 엔비디아 칩 2,500억 달러 규모 보도",
+      "summary": "SpaceX가 엔비디아 AI 반도체를 2,500억 달러 규모로 사들일 것이라는 보도가 나왔다. 공식 확인은 아직 없다."
+    },
+    {
+      "id": "anthropic-revenue",
+      "headline": "Anthropic 매출 9개월 1,200% 성장",
+      "summary": "Anthropic의 9개월 매출이 1,200% 늘었지만 1,040억 달러 규모 적자도 함께 보도됐다."
+    },
+    {
+      "id": "cerebras-chip",
+      "headline": "Cerebras 대형 칩 수명 논란 소송 제기",
+      "summary": "월퍼 스케일 칩의 실제 수명이 1.5년에서 2.5년에 불과하고 대기 전력이 정격의 80%라는 주장이 소송으로 공개됐다."
+    },
+    {
+      "id": "pope-ai",
+      "headline": "교황 성탄 메시지 AI 경고",
+      "summary": "교황 레오 14세가 성탄 메시지에서 AI 위험과 전쟁의 어둠을 언급하며 각성 촉구를 했다."
+    },
+    {
+      "id": "ai-safety-talent",
+      "headline": "AI 안전 인력난, 연봉 68만 7,000달러에도 부족",
+      "summary": "AI 안전 단체가 높은 연봉과 지원자 급증에도 채움에 어려움을 겪고 있다는 보도가 나왔다."
+    }
+  ],
+  "keywords": [
+    "데이터 유출",
+    "KFC 일본",
+    "AI 보안",
+    "엔비디아",
+    "Anthropic"
+  ],
+  "mainEvent": "KFC 일본 고객 정보 유출 공개",
+  "keynums": [
+    {
+      "val": "1,745만",
+      "lab": "KFC 일본 영향 가능 상한",
+      "sub": "앱 이용자 기준"
+    },
+    {
+      "val": "86만",
+      "lab": "한국 세관 유출 피해",
+      "sub": "해외 매체 보도"
+    },
+    {
+      "val": "110만",
+      "lab": "NHG Health 영향 인원",
+      "sub": "싱가포르 보건 당국 공개"
+    },
+    {
+      "val": "2,500억 달러",
+      "lab": "SpaceX 칩 구매 규모",
+      "sub": "보도 기준 미확정"
+    },
+    {
+      "val": "1,200%",
+      "lab": "Anthropic 9개월 매출 증가",
+      "sub": "투자 분석 보도"
+    },
+    {
+      "val": "80%",
+      "lab": "Cerebras 칩 대기 전력 비중",
+      "sub": "소송 측 주장"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "12/24 23:00",
+      "d": "KFC 일본 유출 공개"
+    },
+    {
+      "t": "12/25 05:35",
+      "d": "싱가포르 NHG Health 유출 공개"
+    },
+    {
+      "t": "12/25 18:32",
+      "d": "한국 세관 해킹 AI 의심 보도"
+    },
+    {
+      "t": "12/25 21:30",
+      "d": "Cerebras 칩 소송 보도"
+    },
+    {
+      "t": "12/25 23:00",
+      "d": "SpaceX 엔비디아 칩 거래 보도"
+    },
+    {
+      "t": "12/25 23:22",
+      "d": "Anthropic 매출·적자 보도"
+    }
+  ],
+  "intro": "12월 26일 토요일 발행. 하루 사이 외식·의료·세관에서 대규모 정보 유출이 잇따랐고, 공격에 AI 도구가 쓰였다는 의심도 함께 나왔다.",
+  "analysis": [
+    {
+      "id": "kfc-japan",
+      "n": 1,
+      "title": "1. KFC 일본 1,745만 명 정보 유출 경고",
+      "bullets": [
+        "침해 지점은 KFC 자체 시스템이 아니라 외부 클라우드 데이터 분석 서비스였다.",
+        "최대 1,745만 명은 앱 이용자 전체를 분모로 한 영향 가능성 상한 값이다.",
+        "유출 항목 상세와 확정 인원은 회사 추가 안내를 기다려야 하는 상태다."
+      ],
+      "body": [
+        "KFC 일본이 앱 이용자 최대 1,745만 명의 개인정보가 유출됐다고 밝혔다. 공격자는 회사가 사용하던 외부 클라우드 기반 데이터 분석 서비스를 침해한 것으로 공개됐다. 유출된 정보의 세부 항목과 침해 시점은 회사 공식 안내를 통해 확인해야 한다. 공식 발표는 12월 24일 밤에 나왔고 앱 사용자 대상 통지가 진행 중이다. 제3자 서비스 침해라는 점에서 KFC 자체 시스템 침해 여부와는 별도로 구분해 읽어야 한다.",
+        "이번 수치의 분모는 KFC 일본 앱 이용자 전체다. 회사는 영향 규모를 최대 1,745만 명으로 안내했는데, 이는 확정된 유출 인원이 아니라 영향 가능성의 상한이라는 뜻이다. 침해 경로도 KFC 내부망이 아니라 외부 분석 서비스였다. 외부 조사 결과와 유출 항목 목록은 아직 공개가 제한적이다. 그래서 이 수치를 피해 확정 규모로 그대로 읽는 것은 주의가 필요하다.",
+        "외주 분석 서비스를 통한 유출은 유통과 외식 업계에서 반복되는 침해 경로다. 앱 회원 정보는 결제와 쿠폰, 주소 데이터가 묶여 있어 2차 피해 가능성이 높다. 다만 결제 수단 정보 포함 여부 같은 핵심 사항은 이번 발표에서 확인되지 않았다. 이용자 쪽으로는 회사 공식 안내 채널 외의 문자와 이메일을 조심하고 비밀번호 변경과 이상 거래 점검이 먼저다. 회사 쪽으로는 제3자 벤더 감사와 데이터 최소 보관 정책 재검토가 남는다. 사건 경과에 따라 안내 범위가 늘어날 수도 있다."
+      ],
+      "extra": "",
+      "takeaway": "침해 경로가 제3자 벤더로 확인된 점이 외주 데이터 관리 방식의 중요성을 다시 보여준다. 앱 서비스를 운영하는 회사는 벤더가 보관하는 정보의 범위부터 목록으로 정리해 두시면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
+          "kind": "news"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://aa.com.tr/en/europe/swiss-railway-subsidiary-hit-by-data-breach-affecting-31-000-customers/4170918",
+          "kind": "news",
+          "origin_url": "https://aa.com.tr"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://ceoeconomy.com/article/kfc-japan-warns-breach-of-third-party-cloud-vendor-may-expose-up-to-17",
+          "kind": "news",
+          "origin_url": "https://ceoeconomy.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://gbhackers.com/kfc-japan-data-breach/",
+          "kind": "news",
+          "origin_url": "https://gbhackers.com"
+        }
+      ]
+    },
+    {
+      "id": "korea-customs",
+      "n": 2,
+      "title": "2. 한국 세관 해킹 86만 명 데이터 유출",
+      "bullets": [
+        "해외 매체 기준 피해 규모는 한국 방문 여행자 86만 명 데이터다.",
+        "공격에 AI 도구가 쓰였다는 의심이 제기됐지만 확정된 조사 결과는 아니다.",
+        "여행자 정보는 식별력이 높아 피싱 같은 2차 피해 가능성이 크다."
+      ],
+      "body": [
+        "한국 세관 관련 정보 유출 사건이 해외 매체에서 잇달아 보도됐다. 피해 규모는 한국을 여행한 86만 명의 데이터로 안내됐다. 일부 보도는 공격 과정에서 AI 도구가 사용됐을 가능성을 제기했다. 유출 시점과 정보 항목에 대한 세부 사실은 보도 간 확인 범위가 다르다. 국내 당국의 공식 발표와 대조해 읽는 단계가 필요하다.",
+        "이번 사건의 특징은 표적이 여행자 데이터라는 점이다. 여권과 입출국 정보는 개인 식별력이 높아 2차 피해 위험이 크다. AI 도구 사용 의심은 여러 매체가 공통으로 전했지만, 확정된 조사 결과로 공개된 것은 아니다. 공격 방식과 침해 경로에 대해서는 국내 조사 결과가 나오기 전까지 미확정으로 남는다. 그래서 AI 개입 주장을 확립된 사실로 받아들이는 것은 이르다.",
+        "연말 여행 성수기를 앞둔 시점의 유출이라 이용자 불안이 커질 수 있다. 해외 매체가 먼저 다룬 사건이라 수치와 해석이 국내 발표보다 앞서 퍼질 수 있다는 점도 유의해야 한다. 다만 AI 도구를 쓴 공격이 실재한다면 표적 선정과 정찰 단계에서 공격 비용이 낮아진다는 의미다. 여행자 쪽으로는 출처 불명의 통지와 전화를 걸러내고 공식 채널로 확인하는 습관이 필요하다. 관계 기관 쪽으로는 유출 경위와 이용자 보호 조치를 빠르게 공개하는 일이 남는다. 후속 조사 결과가 나오면 피해 범위가 수정될 수 있다."
+      ],
+      "extra": "",
+      "takeaway": "유출 사실이 해외 매체에서 먼저 보도된 점이 국내 공개 절차와 속도의 격차를 보여준다. 국내 당국의 공식 발표를 비교 기준으로 삼으면 되고, AI 개입 여부는 조사 결과가 나올 때까지 미확정으로 두는 것이 순서다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea",
+          "kind": "news",
+          "origin_url": "https://www.aljazeera.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.independent.co.uk/asia/east-asia/south-korea-cyber-hack-data-breach-b3108380.html",
+          "kind": "news",
+          "origin_url": "https://www.independent.co.uk"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.nationthailand.com/news/world/40075065",
+          "kind": "news",
+          "origin_url": "https://www.nationthailand.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://shattered.io/korea-customs-suspected-ai-hack-860000-travellers-dec-25/",
+          "kind": "news",
+          "origin_url": "https://shattered.io"
+        }
+      ]
+    },
+    {
+      "id": "nhg-health",
+      "n": 3,
+      "title": "3. 싱가포르 의료기구 해킹 110만 명 피해",
+      "bullets": [
+        "NHG Health는 약 110만 명 영향의 유출을 12월 25일 공식 공개했다.",
+        "보건장관은 공격자의 AI 도구 사용 가능성을 제기했으나 추정 단계다.",
+        "의료 데이터는 진료 기록과 신원 정보가 묶여 2차 피해 위험이 높다."
+      ],
+      "body": [
+        "싱가포르 의료기구 NHG Health가 약 110만 명에게 영향을 주는 정보 유출을 공개했다. 공식 공개는 12월 25일 아침에 이뤄졌고 주요 보안 매체가 같은 날 보도했다. 유출 경로와 침해된 시스템의 세부 사항은 기구 측 공개 범위 안에서만 확인된다. 의료 데이터는 진료 기록과 신원 정보가 묶여 있어 민감도가 높다. 피해 규모는 국가 단위 의료 서비스 이용자 수와 비교해도 큰 편이다.",
+        "이번 공개에서 주목할 부분은 보건장관의 언급이다. 장관은 공격자가 AI 도구를 사용했을 가능성을 제기했다. 다만 이는 조사가 끝나기 전 단계의 추정이며 확정된 결론으로 보도된 것은 아니다. 영향 인원은 약 110만 명으로 기구가 공식 안내한 값이다. AI 개입 여부와 유출 정보 항목은 후속 조사를 통해 확정되어야 한다. 그래서 이 사건은 확정된 피해 규모와 미확정된 공격 방식을 분리해서 읽어야 한다.",
+        "의료 기관을 향한 표적 공격은 이번 사건 이전에도 여러 나라에서 반복됐다. 진료 데이터는 금전적 가치가 높고 서비스 중단 시 환자 안전에 직결되기 때문이다. 다만 AI 도구 사용 의심이 사실이라 해도 공격의 근본 원인은 표면적 도구가 아니라 접근 통제와 방어 체계의 빈틈이다. 의료 서비스를 운영하는 쪽으로는 외부 접근 경로 점검과 유출 시 통지 절차를 체크리스트에 넣어 두시면 됩니다. 이용자 쪽으로는 기구 공식 안내 외의 연락을 조심하는 것이 우선이다. 후속 조사에 따라 영향 범위가 조정될 가능성은 열려 있다."
+      ],
+      "extra": "",
+      "takeaway": "공격 방식의 추정과 확정된 피해 규모가 섞여 전달된 점이 의료 유출 보도를 읽는 기준이 달라진 대목입니다. 의료 기관 담당자는 접근 통제 점검 일정을 이번 달 안에 확정해 두시면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+          "kind": "news"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://beinsure.com/news/nhg-health-discloses-data-breach-affecting-1-1-mn-people/",
+          "kind": "news",
+          "origin_url": "https://beinsure.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.techtimes.com/articles/333001/20261225/singapore-health-data-breach-intruder-accessed-11-million-peoples-details.htm",
+          "kind": "news",
+          "origin_url": "https://www.techtimes.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://pasqualepillitteri.it/en/news/47212/singapore-nhg-health-data-breach",
+          "kind": "news",
+          "origin_url": "https://pasqualepillitteri.it"
+        }
+      ]
+    },
+    {
+      "id": "spacex-nvidia",
+      "n": 4,
+      "title": "4. SpaceX 엔비디아 칩 2,500억 달러 규모 보도",
+      "bullets": [
+        "SpaceX의 엔비디아 AI 반도체 구매 규모가 2,500억 달러로 보도됐다.",
+        "이 내용은 회사 공식 발표가 아니라 미확정 보도 단계에 머물러 있다.",
+        "분석 매체는 거래 규모에 비례하는 자본 부담을 위험으로 지적했다."
+      ],
+      "body": [
+        "SpaceX가 엔비디아의 AI 반도체를 2,500억 달러 규모로 구매할 것이라는 보도가 나왔다. 이 내용은 투자 분석 매체를 통해 전해졌고 회사 측 공식 발표는 확인되지 않았다. 보도 자체가 미확정인 만큼 거래의 실제 범위와 일정은 이후 확인 사항이다. 여러 매체가 같은 규모를 인용했지만 출처가 되는 원보도의 근거 수준까지는 공개되지 않았다. 그래서 이번 이야기는 확정 계약 소식이 아니라 시장에 퍼진 보도로 분류해야 한다.",
+        "보도된 규모는 2,500억 달러로 단일 회사의 반도체 구매액으로는 매우 큰 값이다. 분석 매체들은 이 거래에 담긴 위험 요소를 함께 다뤘다. 지적된 위험은 거래 규모에 비례하는 자본 부담과 수요 예측 불확실성이다. 다만 이들 평가는 보도된 규모가 사실이라는 전제 위에 세워진 해석이다. 전제 자체가 미확정인 만큼 평가 내용도 조건부로 읽어야 한다.",
+        "AI 인프라 투자 규모가 커질수록 반도체 수급과 가격에 미치는 영향도 커진다. 이번 보도는 그 흐름의 강도를 보여주는 사례로 읽힌다. 하지만 규모가 큰 보일 플레이 거래는 확정 전에 수차례 수정되는 경우도 흔하다. 투자 판단을 앞두고 있다면 회사 공식 공시를 비교 기준으로 삼으면 됩니다. 공시가 나오기 전까지는 보도 규모를 자산 배분의 근거로 쓰지 않는 것이 안전하다. 거래가 실제로 확정되면 반도체 공급망 배분에도 파장이 예상된다."
+      ],
+      "extra": "",
+      "takeaway": "미확정 보도가 시장 해석을 먼저 주도하는 점이 정보 판단 순서에서 달라진 지점입니다. 투자 검토자는 회사 공식 공시가 나올 때까지 이 수치를 근거에서 빼 두시면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News AI",
+          "url": "https://finance.yahoo.com/technology/ai/articles/spacex-reportedly-buying-250-billion-142002268.html",
+          "kind": "news",
+          "origin_url": "https://finance.yahoo.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://247wallst.com/investing/2026/12/25/buy-alphabet-stock-and-you-get-364-billion-of-spacex-and-anthropic-thrown-in/",
+          "kind": "news",
+          "origin_url": "https://247wallst.com"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-revenue",
+      "n": 5,
+      "title": "5. Anthropic 매출 9개월 1,200% 성장",
+      "bullets": [
+        "Anthropic의 9개월 매출 성장률이 1,200%로 보도됐다.",
+        "같은 보도에서 1,040억 달러 규모 적자도 함께 언급됐다.",
+        "성장률은 9개월 기준이라 연간 수치와 분모가 다르다."
+      ],
+      "body": [
+        "Anthropic의 9개월 매출이 1,200% 늘었다는 분석 기사가 나왔다. 같은 기사들은 1,040억 달러 규모의 적자도 함께 언급했다. 두 수치는 투자 분석 매체의 보도이며 회사 공식 실적 발표로 확인된 범위는 본문에서 구분해 읽어야 한다. 매출 급성장과 대규모 적자가 동시에 전해진 것은 AI 기업 재무 구조의 전형을 보여준다. 2027년 주가 가치를 묻는 제목까지 나온 것은 시장 관심의 온도를 나타낸다.",
+        "수치의 측정 조건을 먼저 떼어놓아야 한다. 1,200%는 9개월 기준 성장률로, 연간 수치와 분모가 다르다. 1,040억 달러 적자 역시 누적 개념인지 기간 적자인지 보도 내 확인이 필요하다. 성장률은 기준 시점 값이 작으면 비율이 크게 나오는 성질이 있다. 그래서 이 두 수치는 절대 규모와 함께 읽어야 판단 오류가 줄어든다.",
+        "AI 기업 평가 논쟁은 매출 성장 속도와 소요 자본의 균형으로 수렴되고 있다. 이번 보도는 그 논쟁의 양쪽 값을 한 화면에 놓은 사례다. 다만 분석 기사의 전망은 특정 시점 정보에 기반한 견해이며 확정된 실적 자료가 아니다. 투자 검토자는 회사 공식 재무 공개를 우선 근거로 삼아야 한다. 성장률 수치만으로 기업 가치를 판단하면 분모 착시에 걸리기 쉽다. 결국 이 이야기의 값은 성장이 적자를 얼마나 빨리 좁히는가에 달려 있다."
+      ],
+      "extra": "",
+      "takeaway": "매출 급성장과 대규모 적자가 한 화면에 놓인 점이 AI 기업 평가 기준의 중요해진 이유입니다. 투자 검토자는 공식 실적 공개에서 적자의 계산 방식부터 확인하면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.nasdaq.com/articles/anthropics-revenue-grew-1200-nine-months-so-did-104-billion-loss-its-stock-worth-buying",
+          "kind": "news",
+          "origin_url": "https://www.nasdaq.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.nasdaq.com/articles/anthropic-just-joined-nasdaq-100-while-coreweave-was-kicked-out-heres-1-id-buy-2027",
+          "kind": "news",
+          "origin_url": "https://www.nasdaq.com"
+        }
+      ]
+    },
+    {
+      "id": "cerebras-chip",
+      "n": 6,
+      "title": "6. Cerebras 대형 칩 수명 논란 소송 제기",
+      "bullets": [
+        "Cerebras 칩의 실제 수명이 1.5년에서 2.5년이라는 소송 주장이 나왔다.",
+        "대기 전력이 정격의 80%라는 측정치가 엔비디아 GPU 20%와 비교됐다.",
+        "수치는 소송 제기 측 주장으로 확정된 기술 평가가 아니다."
+      ],
+      "body": [
+        "세계 최대 크기 AI 칩을 만드는 Cerebras의 제품 내구성을 둘러싼 주장이 소송 형태로 공개됐다. 소송을 제기한 측은 실제 수명이 1.5년에서 2.5년 수준이라고 주장했다. 같은 주장에서 워퍼 스케일 시스템의 대기 전력이 정격의 80%에 이른다는 측정치도 나왔다. 이는 같은 조건에서 엔비디아 GPU가 20%를 기록했다는 비교와 함께 전해졌다. 회사가 투자자에게 알려준 내용과 차이가 난다는 것이 주장의 골자다.",
+        "주장의 성격을 구분할 필요가 있다. 이 수치들은 소송을 제기한 측이 제시한 측정과 해석이며, 회사 측 반박 자료와는 아직 대조되지 않았다. 대기 전력 비교도 측정 조건이 공개된 것인지 확인이 필요하다. 수명 주장 역시 법정 다툼 과정에서 제기된 견해로 확정된 기술 평가가 아니다. 그래서 이번 이야기는 입증된 사실이 아니라 공방이 시작된 사건으로 읽어야 한다.",
+        "워퍼 스케일(웨이버 한 장을 통째로 칩처럼 쓰는 방식)은 대형화로 얻는 이점과 운영 비용 사이의 균형이 관건이다. 대기 전력이 높다는 주장이 사실이라면 실질 운영 원가 계산이 달라진다. 하지만 측정 환경과 조건이 공개되기 전까지는 비교 자체를 신뢰하기 어렵다. 조달을 검토하는 기관은 소송 진행과 함께 양측이 내놓는 측정 조건을 비교 기준으로 삼으면 됩니다. 반도체 투자자는 내구성 주장이 재무 가정에 미치는 영향을 별도로 계산해야 한다. 판결 전까지 양쪽 주장 모두 조건부로 두는 것이 안전하다."
+      ],
+      "extra": "",
+      "takeaway": "내구성과 전력 소모 주장이 소송으로 공개된 점이 고가 AI 하드웨어 조달 판단에 미칠 영향이 큽니다. 조달 담당자는 양측 측정 조건의 공개 범위를 체크리스트에 넣어 두시면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News AI",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/worlds-largest-chip-is-wearing-out-far-faster-than-cerebras-told-investors-lawsuit-alleges-short-seller-pegs-real-lifespan-at-1-5-to-2-5-years-wafer-scale-system-measured-idling-at-80-percent-of-its-rated-power-versus-20-percent-for-nvidia-gpus",
+          "kind": "news",
+          "origin_url": "https://www.tomshardware.com"
+        }
+      ]
+    }
+  ],
+  "mood": {
+    "shift": "유출 통지가 제3자 벤더 경로로 재확인됨",
+    "grow": "AI 인프라 투자 규모 논쟁 확대",
+    "caution": "AI 개입 공격 주장은 아직 추정 단계",
+    "heat": "연말 보안 사건 집중 발생"
+  },
+  "tips": [
+    {
+      "title": "유출 통지를 받았을 때의 순서",
+      "body": "공식 앱이나 홈페이지에서 공지를 직접 확인한 뒤 비밀번호 변경과 2단계 인증 설정부터 마친다. 출처 불명 문자로 안내된 링크는 열지 않는다.",
+      "via": "BleepingComputer"
+    },
+    {
+      "title": "제3자 벤더 데이터 점검",
+      "body": "회사 서비스를 운영한다면 외부 벤더가 보관하는 고객 정보의 항목과 보관 기간을 목록으로 만든다. 불필요한 데이터는 삭제 주기를 정해 둔다.",
+      "via": "BleepingComputer"
+    },
+    {
+      "title": "AI 활용 공격에 대한 인식",
+      "body": "공격자의 AI 도구 사용 가능성이 여러 사건에서 제기됐다. 정찰과 표적 선정이 쉬워졌다는 전제로 직원 대상 보안 교육을 갱신한다.",
+      "via": "Reuters"
+    },
+    {
+      "title": "연말 계정·백업 점검",
+      "body": "연휴 전에 주요 계정의 접근 권한과 백업 복구 절차를 한 번 돌려본다. 유출 사건 후 이상 로그인 알림 설정 여부도 확인한다.",
+      "via": "Business Insider"
+    }
+  ],
+  "method": "수치는 각 회사의 발표 화면과 공식 문서, 주요 매체 보도에서 가져왔습니다. 자체 측정 벤치마크와 개인 사용량 화면의 값은 본문에 그 사실을 함께 적었으며, 이 리포트는 외부 독립 검증 전입니다.",
+  "draft": false
+}
