@@ -1012,6 +1012,23 @@ def normalize_headline(s: str | None) -> str:
     return re.sub(r"[^\w가-힣]", "", s)
 
 
+def headline_collisions(issue: dict):
+    """Yield the first and repeated field coordinates; never export headline text."""
+    seen = {}
+    for section, field in (("briefing", "headline"), ("analysis", "title")):
+        for index, row in enumerate(issue.get(section) or []):
+            if not isinstance(row, dict):
+                continue
+            key = normalize_headline(row.get(field))
+            if not key:
+                continue
+            location = (section, index, field)
+            if key in seen:
+                yield seen[key], location
+            else:
+                seen[key] = location
+
+
 def url_core(u: str) -> str:
     try:
         p = urlparse(u.strip())
@@ -1429,21 +1446,8 @@ def check_quality(
         )
 
     # 2. 헤드라인 중복 (정규화 후 비교)
-    heads: list[tuple[str, str]] = []
-    for b in issue.get("briefing") or []:
-        if isinstance(b, dict):
-            heads.append(("briefing", normalize_headline(b.get("headline"))))
-    for a in issue.get("analysis") or []:
-        if isinstance(a, dict):
-            heads.append(("analysis", normalize_headline(a.get("title"))))
-    seen: dict[str, str] = {}
-    for kind, h in heads:
-        if not h:
-            continue
-        if h in seen:
-            errors.append(f"headline-dup: {kind} 항목이 {seen[h]} 항목과 중복")
-        else:
-            seen[h] = kind
+    for first, repeated in headline_collisions(issue):
+        errors.append(f"headline-dup: {repeated[0]} 항목이 {first[0]} 항목과 중복")
 
     # 3. 출력 URL ⊆ 수집 URL (환각 URL 방지)
     if collected_urls is not None:
@@ -2360,6 +2364,11 @@ def collect_structured_errors(issue: dict, collected_by_url: dict | None) -> lis
     P24: KEYNUMS-SEMANTIC (keynums 의미 오류) 추가.
     """
     errors: list[dict] = []
+    for first, repeated in headline_collisions(issue):
+        errors.append({
+            "code": "HEADLINE-DUP",
+            "fields": [f"{section}[{index}].{field}" for section, index, field in (first, repeated)],
+        })
     analyses = [a for a in (issue.get("analysis") or []) if isinstance(a, dict)]
     # P15: 분석 개수 하한 미달 — 어느 briefing에 analysis가 없는지까지 실어
     # 다음 attempt가 정확히 그 항목을 채우게 한다.
