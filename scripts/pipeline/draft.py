@@ -231,18 +231,6 @@ def render_feedback(sidecar) -> str:
     for e in errors:
         if not isinstance(e, dict):
             continue
-        if e.get("code") == "HEADLINE-DUP":
-            paths = e.get("fields")
-            if isinstance(paths, list) and len(paths) == 2 and all(
-                isinstance(p, str) and re.fullmatch(r"(?:briefing\[[0-9]+\]\.headline|analysis\[[0-9]+\]\.title)", p)
-                for p in paths
-            ):
-                blocks.append(
-                    f"- 이전 초안에서 {paths[1]} 제목이 {paths[0]} 제목과 중복됐습니다. 새 초안은 순서가 달라질 수 있으니 "
-                    "위치만 보고 고치지 말고 제목들을 다시 비교하세요. 이미 다르면 그대로 두세요. 중복이 남았다면 항목을 삭제하지 말고 "
-                    "해당 출처가 뒷받침하는 사실로 두 제목을 구별하세요. 새로운 주장을 만들지 마세요."
-                )
-            continue
         # P15: 분석 개수 하한 미달 — 없는 briefing id를 짚어 정확히 채우게 한다.
         if e.get("code") == "ANALYSIS-COUNT":
             missing = ", ".join(str(x) for x in (e.get("missing_ids") or [])) or "상위 briefing"
@@ -880,6 +868,12 @@ _RARE_STOPLIST = _SIG_STOPLIST | {
     "records", "record", "customers", "customer",
     "users", "user", "exposed", "exposes", "exposure",
     "suffers", "suffer", "suffered", "stolen", "compromised",
+    # P62: 사건 일반 동사의 빠진 변형 — affected·exposed·compromised는
+    # 있었지만 affecting·exposing 같은 -ing 변형이 빠져 있었다.
+    # 2026-12-26호 실측: KFC 일본 유출 분석에 스위스 철도 자회사 유출
+    # 기사가 'affecting' 공유만으로 희귀 토큰 판정을 통과해 붙었다.
+    "affect", "affects", "affecting",
+    "expose", "exposing", "compromise", "compromising",
     "incident", "incidents", "affected", "victims", "victim",
     "launch", "launches", "launched", "introduce", "introduces",
     "introduced", "hit", "hits", "target", "targets", "targeted",
