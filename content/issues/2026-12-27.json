@@ -141,6 +141,15 @@
           "kind": "news",
           "origin_url": "https://ciso.economictimes.indiatimes.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-27/korea-customs-ed460687.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "국경 검문 아치 앞 깨진 방패 틈으로 빛나는 데이터 점들이 빠져나가는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -185,6 +194,15 @@
           "url": "https://www.islamtimes.com/en/news/1320310/japan-investigates-data-breach-affecting-300-000-mynaportal-users",
           "kind": "news",
           "origin_url": "https://www.islamtimes.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-27/japan-mynumber-5c10d17a.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "열린 포털에서 빈 디지털 신분 카드와 미완성 서류가 흘러나오는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -231,6 +249,15 @@
           "kind": "news",
           "origin_url": "https://www.cp24.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-27/rogers-breach-57ffae41.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "가정용 공유기에서 퍼지는 통신 신호와 앞에 놓인 깨진 자물쇠의 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -264,6 +291,15 @@
           "kind": "news",
           "origin_url": "https://finance.yahoo.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-27/anthropic-marketcap-5dbc6ce1.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "도시 위로 솟은 기하학 블록 산 정상에서 빛줄기가 위로 쏘아 오르는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -289,6 +325,15 @@
           "handle": "The Hacker News",
           "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-27/interpol-haechi-59b58fbf.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "네트워크 지구본 아래 금빛 그물이 흩어진 동그라미들을 잡아내는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -322,6 +367,15 @@
           "url": "https://www.tribstar.com/ai-q-a-part-1-artificial-intelligence-history-definitions-and-uses/article_d4713f02-ebc4-4214-9916-a8f841b91303.html",
           "kind": "news",
           "origin_url": "https://www.tribstar.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-27/ai-qa-ec51dbdf.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "빈 신문 페이지 위로 회로 무늬 뇌 모양과 빈 말풍선이 떠 있는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }
