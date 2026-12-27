@@ -1,0 +1,364 @@
+{
+  "date": "2026-12-27",
+  "title": "12월 27일 AI 뉴스: 세관 해킹과 마이넘버 유출",
+  "heroline": "86만 명·30만 명 정보 유출 우려, Anthropic 2조 달러",
+  "dek": "한국 세관 해킹과 일본 행정 포털 유출이 같은 날 터졌고, Anthropic은 상장 후 2조 달러 시가총액을 기록했다.",
+  "tag": "AI·보안",
+  "briefMin": 3,
+  "readMin": 10,
+  "briefing": [
+    {
+      "id": "korea-customs",
+      "headline": "세관 해킹, 여행자 86만 명 정보 유출 의심",
+      "summary": "한국 세관 시스템을 노린 사이버 공격으로 여행자 86만 명의 정보 노출 가능성이 보도됐고, 수사가 시작됐다."
+    },
+    {
+      "id": "japan-mynumber",
+      "headline": "마이넘버 포털 개인정보, 최대 30만 명 유출 우려",
+      "summary": "일본 마이넘버 포털의 미완성 신청서를 둘러싼 정보 유출 가능성이 제기됐고 최대 30만 명이 해당할 수 있다."
+    },
+    {
+      "id": "rogers-breach",
+      "headline": "캐나다 Rogers, 해킹으로 고객 데이터 접근 경고",
+      "summary": "캐나다 통신사 Rogers가 인터넷·TV 이용자 계정 정보가 노출됐을 가능성을 인정하고 조사에 들어갔다."
+    },
+    {
+      "id": "anthropic-marketcap",
+      "headline": "Anthropic, 상장 후 시가총액 2조 달러 돌파",
+      "summary": "Anthropic의 시가총액이 IPO 이후 2조 달러를 넘어서며 AI 기업 가치 평가의 새 기준선이 됐다는 보도가 나왔다."
+    },
+    {
+      "id": "interpol-haechi",
+      "headline": "인터폴 사이버 사기 합동 수사, 1억 4,200만 달러 압수",
+      "summary": "오퍼레이션 해치 VII가 5개월간 진행돼 용의자 5,760명을 특정하고 약 1억 4,200만 달러를 압수했다."
+    },
+    {
+      "id": "ai-qa",
+      "headline": "AI 기초 상식 3부작 Q&A 지역 신문 연재",
+      "summary": "미국 지역 신문들이 AI의 역사·정의·활용과 과학·로봇·경제를 질의응답 형식으로 풀어내는 연재를 실었다."
+    },
+    {
+      "id": "spacex-nvidia",
+      "headline": "SpaceX, 엔비디아 AI 칩 2,500억 달러 구매 보도",
+      "summary": "SpaceX가 엔비디아 AI 칩을 2,500억 달러 규모로 구매한다는 보도가 나왔으며, 일부 논평은 규모의 부담을 지적했다."
+    }
+  ],
+  "keywords": [
+    "마이넘버 포털",
+    "세관 해킹",
+    "인터폴 합동 수사",
+    "Anthropic 시가총액",
+    "Rogers 해킹"
+  ],
+  "mainEvent": "한국 세관 사이버 공격과 일본 마이넘버 포털 정보 유출",
+  "keynums": [
+    {
+      "val": "86만 명",
+      "lab": "노출 의심 여행자",
+      "sub": "한국 세관 해킹"
+    },
+    {
+      "val": "30만 명",
+      "lab": "유출 가능 대상",
+      "sub": "마이넘버 포털"
+    },
+    {
+      "val": "1억 4,200만 달러",
+      "lab": "압수 자산",
+      "sub": "오퍼레이션 해치 VII"
+    },
+    {
+      "val": "5,760명",
+      "lab": "특정 용의자",
+      "sub": "인터폴 합동 수사"
+    },
+    {
+      "val": "2조 달러",
+      "lab": "시가총액",
+      "sub": "Anthropic 상장 후"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "12/26 18:31",
+      "d": "한국 세관 공격 수사 착수 보도"
+    },
+    {
+      "t": "12/26 21:00",
+      "d": "AI 기초 Q&A 3부 연재"
+    },
+    {
+      "t": "12/27 07:00",
+      "d": "Anthropic 시총 2조 달러 보도"
+    },
+    {
+      "t": "12/27 08:08",
+      "d": "마이넘버 포털 유출 보도"
+    }
+  ],
+  "intro": "12월 27일 일요일 발행. 한국 세관 해킹과 일본 행정 포털 유출 등 개인정보 사고가 하루에 여러 건 이어지고, Anthropic의 2조 달러 시가총액 보도가 같은 날 겹쳤습니다.",
+  "analysis": [
+    {
+      "id": "korea-customs",
+      "n": 1,
+      "title": "1. 세관 해킹, 여행자 86만 명 정보 유출 의심",
+      "bullets": [
+        "세관 시스템을 겨냥한 침해 사고로 여행자 86만 명의 정보 노출 가능성이 보도됐다.",
+        "공격이 AI 기술을 활용했는지는 아직 수사 당국의 확인 단계에 있지 않다.",
+        "여러 매체가 동시에 다룬 당일 최대 관심 보안 사건으로 후속 발표가 이어질 전망이다."
+      ],
+      "body": [
+        "한국 세관 시스템을 노린 사이버 공격이 접수됐고, 여행자 86만 명의 정보가 노출됐을 가능성이 제기됐다. 수사 당국은 공격 경로와 유출 범위를 확인하는 조사를 시작했다. 일부 보도는 이번 공격이 AI 기술을 활용했을 가능성도 언급했다. 유출이 확인되는 대상과 항목은 조사 결과에 따라 달라질 수 있다. 피해 규모가 늘어나거나 줄어들 가능성도 열려 있다.",
+        "이번 사건은 여러 매체가 같은 시점에 보도하며 당일 보안 뉴스 가운데 관심이 가장 높은 이야기가 됐다. 보도마다 초점이 조금씩 다르지만, 공통으로 다루는 것은 세관 데이터베이스를 겨냥한 침해 사고라는 점이다. 여행자 정보가 어떤 항목까지 포함하는지는 매체별로 전달된 내용이 조금씩 다르다. 정부 측 공식 확인이 발표될 때까지 유출 항목은 확정된 것으로 읽지 않는 것이 안전하다.",
+        "AI를 활용한 공격이라는 의혹은 아직 검증된 단계가 아니다. 공격 도구와 방식이 확인되기 전에는 기술 측면의 단정을 피해야 한다. 다만 공공기관 데이터를 겨냥한 침해 시도가 이어진다는 흐름을 고려하면 접근 권한 관리와 로그 점검의 중요성은 커진다. 유출 가능성이 있는 여행자는 이후 안내되는 확인 절차와 알림 설정을 따라가는 것이 우선이다.",
+        "해외 매체들도 이번 사건을 외신으로 전하며 국제적인 관심 사건이 됐다. 공격 경로가 어떤 시스템 취약점을 통했는지는 수사 결과가 나와야 알 수 있고, 그 전까지 관련 수치나 방식에 대한 추측성 전달은 걸러서 읽을 필요가 있다."
+      ],
+      "extra": "그 밖에: 같은 사건을 다룬 여러 매체가 AI 활용 공격 여부를 수사 당국의 확인 사항으로 함께 짚었습니다.",
+      "takeaway": "공공기관 데이터 침해에서 유출 항목 확정 전까지의 정보 공백이 가장 달라진 지점입니다. 수사 발표와 정부 안내를 순서대로 확인해 두시면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News AI",
+          "url": "https://ukrmedia.news/en/world/south-korea-customs-cyberattack-860000-travelers/",
+          "kind": "news",
+          "origin_url": "https://ukrmedia.news"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://thediplomaticinsight.com/south-korea-probes-ai-cyberattack-exposing-data-860000-travellers/",
+          "kind": "news",
+          "origin_url": "https://thediplomaticinsight.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://frenchbreaches.com/en/blog/south-korea-cyberattack-customs-data-leak-860000-travelers",
+          "kind": "news",
+          "origin_url": "https://frenchbreaches.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://ciso.economictimes.indiatimes.com/news/data-breaches/data-of-860000-people-likely-exposed-in-ai-assisted-hack-of-s-korea-customs-site/137052488",
+          "kind": "news",
+          "origin_url": "https://ciso.economictimes.indiatimes.com"
+        }
+      ]
+    },
+    {
+      "id": "japan-mynumber",
+      "n": 2,
+      "title": "2. 마이넘버 포털 개인정보, 최대 30만 명 유출 우려",
+      "bullets": [
+        "마이넘버 포털의 미완성 신청서가 유출 우려의 지점으로 지목됐다.",
+        "최대 30만 명이 해당될 수 있다는 집계가 보도됐지만 범위는 확정되지 않았다.",
+        "실제 악용 사례는 아직 확인되지 않아 이후 공식 발표에 따라 판단이 달라진다."
+      ],
+      "body": [
+        "일본 행정 포털 마이넘버 포털(마이나포탈)에서 개인정보가 유출됐을 가능성이 제기됐다. 최대 30만 명의 정보가 해당될 수 있다는 보도가 나왔다. 문제 지점은 작성이 끝나지 않은 신청서 양식으로 알려졌다. 일본 정부는 유출 범위와 원인을 확인하는 중이다.",
+        "마이넘버는 일본에서 개인에게 부여되는 행정 번호이고, 포털에서는 세금과 사회보장 관련 신청을 온라인으로 처리한다. 유출 가능성이 지적된 것은 미완성 상태로 남아 있던 신청서에 담긴 정보다. 입력을 완료하지 않은 양식도 시스템에 저장돼 있었다는 점이 보도의 핵심이다. 사고 범위 집계가 이어지는 만큼 수치는 이후 발표에서 바뀔 수 있다.",
+        "이번 사건은 온라인 행정 서비스의 저장 정책이 바뀐 대목에서 읽히는 의미가 크다. 사용자가 중단한 입력도 남는다는 사실은 보통 이용자가 쉽게 인지하지 못한다. 다만 실제 열람이나 악용 사례는 아직 확인되지 않았다. 포털 계정을 쓰는 이용자는 미완성 신청서를 정리하고 공식 안내에 따라 이상 징후를 점검해 두면 됩니다.",
+        "보도에 따르면 관련 정보 일부가 일본 우체국 은행 계좌와 연결된 사례도 언급됐는데, 유출된 정보가 금융 서비스와 맞닿아 있는 만큼 이용자 확인 절차가 중요해진다. 일본 정부는 집계를 진행하며 최종 확정 수치를 별도로 발표할 예정이고, 이번 사건은 온라인 행정 시스템 설계에서 입력 중단 데이터의 보관 정책을 다시 점검하는 계기가 될 전망이다."
+      ],
+      "extra": "",
+      "takeaway": "중단한 입력도 저장되는 행정 시스템 특성이 사고 범위를 넓힌 점이 중요한 의미입니다. 포털 이용자는 미완성 양식 정리부터 확인하면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://www.briefs.co/news/japan-says-personal-data-from-my-number-portal-may-have-leak/",
+          "kind": "news",
+          "origin_url": "https://www.briefs.co"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://blog.gridinsoft.com/mynaportal-data-breach-unfinished-forms/",
+          "kind": "news",
+          "origin_url": "https://blog.gridinsoft.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://shattered.io/japan-post-bank-remittance-breach-45000-registered-379-senders-confirmed-dec-26/",
+          "kind": "news",
+          "origin_url": "https://shattered.io"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.islamtimes.com/en/news/1320310/japan-investigates-data-breach-affecting-300-000-mynaportal-users",
+          "kind": "news",
+          "origin_url": "https://www.islamtimes.com"
+        }
+      ]
+    },
+    {
+      "id": "rogers-breach",
+      "n": 3,
+      "title": "3. 캐나다 Rogers, 해킹으로 고객 데이터 접근 경고",
+      "bullets": [
+        "Rogers가 인터넷·TV 이용자 계정 번호 노출 가능성을 인정하고 조사에 들어갔다.",
+        "접근 가능성 단계의 발표라 유출 규모와 항목은 아직 확정되지 않았다.",
+        "계정 정보를 재료로 한 피싱과 사칭이 후속 리스크로 남는다."
+      ],
+      "body": [
+        "캐나다 통신사 Rogers는 해킹 사고로 고객 데이터에 접근이 이뤄졌을 가능성을 인정하는 경고를 내보냈다. 대상은 인터넷과 TV 서비스 이용자이고, 계정 번호가 노출됐을 수 있다는 안내가 나왔다. 회사는 조사를 진행하며 영향 받은 고객에게 별도 통보를 하고 있다.",
+        "같은 사건을 다룬 보도가 여러 매체에서 이어지며 통신사 보안 사고에 관심이 모였다. 보도들은 접근 가능성이 확인된 단계라는 점을 공통으로 전한다. 노출 항목이 계정 번호에 머무는지, 더 민감한 정보까지 포함되는지는 조사 결과에 따라 정리될 것이다. 통신사 계정은 결제 정보와 연결되는 경우가 많아 후속 확인이 중요하다.",
+        "다만 회사 발표가 가능성 수준에 머물러 있는 만큼 실제 유출 규모와 항목은 아직 확정되지 않았다. 계정 번호만으로 직접 금융 피해가 이어지는 사례는 제한적이지만, 피싱이나 사칭의 재료로 쓰일 수 있다는 점이 리스크다. 해당 서비스 이용자는 발신자를 확인하지 않은 연락에 응답하지 않는 수칙을 체크리스트에 넣어 두시면 됩니다. 공식 채널 안내 외의 링크는 열지 않는 것이 안전하다.",
+        "이번 사건은 캐나다 주요 통신사가 공식 경고 형식으로 고객에게 직접 안내를 내보냈다는 점에서 의미가 있다. 해킹 시도가 실제 접근으로 이어졌는지는 회사 조사와 후속 공시를 통해 정리되겠지만, 통신사 계정은 연락처와 결제 수단 정보가 묶여 있는 만큼 노출 정보가 사회공학적 공격의 출발점으로 쓰이지 않도록 이용자 측 점검이 필요하다."
+      ],
+      "extra": "",
+      "takeaway": "가능성 단계의 침해 발표에서 확정 전 과잉 대응의 균형이 달라진 지점입니다. 회사 공식 통보 여부를 먼저 확인하는 절차를 반영해 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://www.independent.co.uk/news/world/americas/rogers-cyberattack-customer-data-hack-b3108729.html",
+          "kind": "news",
+          "origin_url": "https://www.independent.co.uk"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.ctvnews.ca/video/2026/12/26/rogers-warns-customer-data-likely-accessed-in-cyber-security-breach/",
+          "kind": "news",
+          "origin_url": "https://www.ctvnews.ca"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://ca.news.yahoo.com/cyberattack-rogers-may-accessed-customer-191131713.html",
+          "kind": "news",
+          "origin_url": "https://ca.news.yahoo.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.cp24.com/news/canada/2026/12/26/rogers-reports-cyber-security-incident-warns-customer-data-may-have-been-accessed/",
+          "kind": "news",
+          "origin_url": "https://www.cp24.com"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-marketcap",
+      "n": 4,
+      "title": "4. Anthropic, 상장 후 시가총액 2조 달러 돌파",
+      "bullets": [
+        "Anthropic의 시가총액이 상장 후 2조 달러를 넘어섰다는 보도가 나왔다.",
+        "공개 시장 평가는 매일 변동하므로 단일 시점 수치로 단정하기 어렵다.",
+        "분기 실적과 경쟁 모델 비교가 이후 평가를 다시 움직일 요인이 된다."
+      ],
+      "body": [
+        "Anthropic의 시가총액이 상장 후 2조 달러를 넘어섰다는 보도가 나왔다. IPO(기업공개) 이후 주가 흐름이 이어지며 AI 기업 가치 평가의 새로운 기준선이 됐다는 평가가 함께 전해졌다. 같은 흐름 속에서 OpenAI에 주는 시사점을 묻는 분석도 이어진다.",
+        "보도의 초점은 시가총액 규모 자체보다 상장 이후 평가가 유지되는가에 있다. 공개 시장에서 거래되는 가치이므로 매일 변동하며, 단일 시점의 수치로 성격을 고정하기는 어렵다. 회사 실적과 매출 성장 같은 기초 지표가 공시될수록 평가의 근거도 구체화된다. 투자 관점에서는 시총 수치와 함께 유동 주식 매물과 공매도 비중 같은 시장 구조 지표를 함께 읽는 흐름도 있다.",
+        "2조 달러 규모는 AI 기업 가치가 공개 시장에서 최상위권 점수를 받았다는 의미를 갖는다. 다만 이는 어디까지나 시장이 매긴 가격이며, 기술 우위나 수익성이 증명된 결과는 아니다. 앞으로 분기 실적과 경쟁 모델의 성능 비교가 평가를 다시 움직일 요인이다. 관련 종목을 지켜보는 투자자는 하방 지표도 비교 기준으로 삼으면 됩니다.",
+        "보도 가운데는 IPO 당시 주당 83달러에 매수한 투자자 입장에서 2027년 말까지의 예상 가치를 평가하는 월스트리트 전망도 함께 전해졌다. 상장 직후 시총이 2조 달러에 도달했다는 것은 공개 시장이 AI 기업 성장에 부여하는 기대 수준이 한 단계 올라갔다는 신호로, 이후 OpenAI 등 경쟁 기업의 상장 계획과 자금 조달 환경에도 영향을 줄 수 있다."
+      ],
+      "extra": "",
+      "takeaway": "AI 기업 가치 평가의 기준선이 상장 후에도 유지되는가가 이 보도에서 읽히는 의미입니다. 실적 공시 일정을 캘린더에 반영해 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.newsbreak.com/tradingkey-331884976/5092706085643-anthropic-market-cap-tops-2-trillion-after-ipo-what-lessons-for-openai",
+          "kind": "news",
+          "origin_url": "https://www.newsbreak.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://finance.yahoo.com/technology/ai/articles/bought-anthropic-83-ipo-price-104801830.html",
+          "kind": "news",
+          "origin_url": "https://finance.yahoo.com"
+        }
+      ]
+    },
+    {
+      "id": "interpol-haechi",
+      "n": 5,
+      "title": "5. 인터폴 사이버 사기 합동 수사, 1억 4,200만 달러 압수",
+      "bullets": [
+        "인터폴 주도 합동 수사가 5개월간 진행돼 용의자 5,760명을 특정했다.",
+        "약 1억 4,200만 달러의 자산이 압수됐고 대상은 보이스피싱 등 금융 사기였다.",
+        "수법은 AI 음성 합성 등으로 계속 진화하므로 이용자 수칙이 여전히 유효하다."
+      ],
+      "body": [
+        "인터폴이 주도한 국제 합동 수사 오퍼레이션 해치 VII(사이버 금융범죄 단속)가 마무리됐다. 2026년 7월부터 11월까지 5개월간 진행됐고, 용의자 5,760명을 특정했으며 약 1억 4,200만 달러의 자산을 압수했다. 보이스피싱과 로맨스 스캠 같은 사이버 금융 사기가 주요 단속 대상이었다.",
+        "합동 수사는 여러 나라 경찰이 계좌와 자금 흐름을 공유해 단속 범위를 넓히는 방식으로 진행된다. 압수 규모와 용의자 수는 범죄 조직이 국경을 넘어 자금을 옮기는 구조가 얼마나 커졌는지를 보여주는 값이다. 5개월간의 집중 단속 기간 동안 사기 유형별 현황도 함께 집계됐다. 결과는 각국 수사기관에 공유돼 후속 수사로 이어진다.",
+        "압수와 검거는 사기 수익 구조를 건드리는 효과가 있지만, 단속 이후에도 수법이 AI 음성 합성 등으로 계속 바뀌는 흐름은 남아 있다. 다만 이번 결과는 국제 공조가 실제 회수 성과로 이어진다는 점을 보여준 셈이다. 이용자 쪽에서는 출처 불명의 투자 제안과 전화 요청에 응답하지 않는 기본 수칙이 여전히 유효하다.",
+        "이번 단속은 오퍼레이션 해치 시리즈가 이어져 온 정기적인 국제 공조 틀 안에서 진행됐고, 보이스피싱과 로맨스 스캠 외에도 여러 유형의 사이버 금융 사기를 표적으로 삼았다. 압수된 자산의 환수 절차와 피해자 환급은 각국 법 체계에 따라 진행되며, 수사 결과가 취합되면 유형별 사기 현황과 자금 세탁 경로에 대한 후속 보고도 발표될 것으로 보인다."
+      ],
+      "extra": "",
+      "takeaway": "국제 공조가 압수라는 회수 성과로 이어진 점이 사기 대응 구조에서 달라진 지점입니다. 가족·직장 공유용으로 출처 불명 투자 제안 차단 수칙을 반영해 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "id": "ai-qa",
+      "n": 6,
+      "title": "6. AI 기초 상식 3부작 Q&A 지역 신문 연재",
+      "bullets": [
+        "미국 지역 신문 두 곳이 AI 역사와 경제를 질의응답 형식으로 연재했다.",
+        "1부는 역사·정의·활용, 3부는 과학·로봇·경제를 각각 다뤘다.",
+        "기술 보도 독자층이 일반 시민으로 넓어지는 흐름을 보여주는 사례다."
+      ],
+      "body": [
+        "미국 지역 신문들이 AI를 일반 독자용 질의응답 형식으로 풀어내는 연재를 이어갔다. Terre Haute 지역지와 New Castle 지역지가 각각 1부와 3부를 실었고, 1부는 AI의 역사와 정의와 활용을 다뤘다. 3부는 과학과 로봇과 경제로 주제를 넓혔다.",
+        "연재 형식은 전문 용어 대신 독자의 질문에 답하는 구조로 짜였다. 지역 신문이 AI를 일상 주제로 다루는 것은 기술 보도의 독자층이 전문가에서 일반 시민으로 넓어지는 흐름을 보여준다. 경제와 일자리 같은 생활 밀접 주제가 후반부에 배치된 것도 같은 맥락이다. 이런 기초 해설은 정책 논의와 도입 판단의 공통 언어를 만드는 역할을 한다.",
+        "다만 신문 연재의 해설은 특정 시점의 스냅샷이라 모델과 가격 같은 세부는 빠르게 낡는다. 구체적 제품 선택에는 최신 공식 문서를 대조하는 절차가 여전히 필요하다. 일반 독자에게는 개념 정리용으로, 조직의 교육 자료로는 입문 레벨의 참고 자료로 활용 범위를 정하면 됩니다.",
+        "연재는 세 부문으로 나뉘어 진행됐고, 1부가 역사와 정의와 활용처럼 개념의 기초를 잡아 준 뒤 3부에서 과학과 로봇과 경제로 주제를 확장하는 순서로 짜였다. 질의응답 형식은 독자가 궁금해할 만한 질문을 그대로 제목처럼 내세우는 방식이라 AI에 익숙하지 않은 독자도 부담 없이 읽을 수 있고, 지역 신문이 이런 형식을 여러 회에 걸쳐 연재했다는 점은 일상 매체에서 AI가 상시 주제가 됐음을 보여준다."
+      ],
+      "extra": "",
+      "takeaway": "AI 해설 보도의 대상층이 일반 시민으로 넓어진 점에 미칠 영향이 큽니다. 조직 내 교육 자료 선정 시 입문 레벨 참고물로 반영해 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News AI",
+          "url": "https://www.ncnewsonline.com/news/local_news/ai-q-a-part-iii-artificial-intelligence-science-robots-and-the-economy/article_d2721184-03c6-5ef7-a670-8db247933c23.html",
+          "kind": "news",
+          "origin_url": "https://www.ncnewsonline.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://www.tribstar.com/ai-q-a-part-1-artificial-intelligence-history-definitions-and-uses/article_d4713f02-ebc4-4214-9916-a8f841b91303.html",
+          "kind": "news",
+          "origin_url": "https://www.tribstar.com"
+        }
+      ]
+    }
+  ],
+  "mood": {
+    "shift": "개인정보 침해 사고가 공공기관과 행정 포털까지 확대된 하루",
+    "grow": "Anthropic의 2조 달러 시총이 AI 기업 평가의 기준선을 다시 세움",
+    "caution": "유출 규모와 항목이 대부분 가능성 단계라 확정 발표 대기 필요",
+    "heat": "보안 뉴스 비중이 당일 전체에서 가장 높은 구간"
+  },
+  "tips": [
+    {
+      "title": "마이넘버 포털 신청서 정리",
+      "body": "미완성 신청서가 저장된다는 점이 유출 우려의 지점입니다. 계정에 로그인해 남아 있는 양식을 삭제하거나 완료해 두는 것부터 순서입니다.",
+      "via": "Gridinsoft"
+    },
+    {
+      "title": "Rogers 이용자 사칭 연락 주의",
+      "body": "계정 번호 노출 가능성이 나온 만큼 발신자를 확인하지 않은 문자와 전화에 응답하지 않는 수칙이 유효합니다. 공식 채널 안내 외의 링크는 열지 않는 것이 안전합니다.",
+      "via": "CTV News"
+    },
+    {
+      "title": "세관 해킹 후속 안내 추적",
+      "body": "유출 항목이 확정되기 전까지는 정부 발표가 유일한 근거입니다. 여행 이력이 있는 이용자는 공식 확인 절차 안내를 놓치지 않게 알림을 받아 둡니다.",
+      "via": "UkrMedia News"
+    },
+    {
+      "title": "투자 제안 전화 일차 차단",
+      "body": "합동 수사 결과가 보여주듯 보이스피싱과 로맨스 스캠은 수익 구조가 커져 있습니다. 출처 불명 투자 제안은 응답 전에 계좌와 발신 번호를 역으로 확인합니다.",
+      "via": "The Hacker News"
+    },
+    {
+      "title": "AI 입문 교육 자료 선정",
+      "body": "지역 신문 Q&A 연재는 개념 정리에 적합하지만 세부 수치는 빠르게 낡습니다. 교육 자료로 쓸 때는 최신 공식 문서와 대조하는 절차를 붙입니다.",
+      "via": "New Castle News"
+    }
+  ],
+  "method": "수치는 각 회사의 발표 화면과 공식 문서, 주요 매체 보도에서 가져왔습니다. 자체 측정 벤치마크와 개인 사용량 화면의 값은 본문에 그 사실을 함께 적었으며, 이 리포트는 외부 독립 검증 전입니다.",
+  "draft": false
+}
