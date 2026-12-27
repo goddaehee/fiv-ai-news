@@ -880,6 +880,12 @@ _RARE_STOPLIST = _SIG_STOPLIST | {
     "records", "record", "customers", "customer",
     "users", "user", "exposed", "exposes", "exposure",
     "suffers", "suffer", "suffered", "stolen", "compromised",
+    # P62: 사건 일반 동사의 빠진 변형 — affected·exposed·compromised는
+    # 있었지만 affecting·exposing 같은 -ing 변형이 빠져 있었다.
+    # 2026-12-26호 실측: KFC 일본 유출 분석에 스위스 철도 자회사 유출
+    # 기사가 'affecting' 공유만으로 희귀 토큰 판정을 통과해 붙었다.
+    "affect", "affects", "affecting",
+    "expose", "exposing", "compromise", "compromising",
     "incident", "incidents", "affected", "victims", "victim",
     "launch", "launches", "launched", "introduce", "introduces",
     "introduced", "hit", "hits", "target", "targets", "targeted",
