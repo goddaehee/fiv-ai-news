@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-28",
+  "analysis": "rogers-breach",
+  "title": "2. Rogers 내부 시스템 침해 경고 — 탐지에서 통보까지 6일",
+  "src": "/img/2026-12-28/rogers-breach-55e74278.webp",
+  "model": "media.image_gen",
+  "prompt": "Abstract editorial illustration, 16:9: a network of glowing connected nodes and signal rings, one central node fractured and dimming while warning ripples spread slowly outward through concentric circles, dark slate blue and coral palette, flat modern vector style, no text, no numbers, no people, no logos, no charts",
+  "prompt_hash": "55e74278",
+  "alt": "깨진 중심 노드에서 경고 파문이 천천히 퍼지는 네트워크 추상 일러스트"
+}

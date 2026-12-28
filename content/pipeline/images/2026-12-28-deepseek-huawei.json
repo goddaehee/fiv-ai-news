@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-28",
+  "analysis": "deepseek-huawei",
+  "title": "6. DeepSeek·Moonshot AI, 화웨이 칩 도입으로 엔비디아 의존 낮춤",
+  "src": "/img/2026-12-28/deepseek-huawei-abbeda49.webp",
+  "model": "media.image_gen",
+  "prompt": "Abstract editorial illustration, 16:9: a stylized circuit board where glowing pathways reroute from one central processor chip toward a second newly lit chip, two diverging streams of light, dark green and cyan palette with orange accents, flat modern vector style, no text, no numbers, no people, no logos, no charts",
+  "prompt_hash": "abbeda49",
+  "alt": "회로 기판에서 빛줄기가 다른 칩 쪽으로 갈라져 흐르는 추상 일러스트"
+}
