@@ -505,6 +505,18 @@ def render_feedback(sidecar) -> str:
                 "다른 이야기의 아이템으로 채우지 마세요."
             )
             continue
+        # P63: 유일 출처 개체 어긋남 — 분석 전체가 근거 없이 선다.
+        if e.get("code") == "SRC-ENTITY-001":
+            aid = e.get("analysis_id") or f"analysis[{e.get('analysis_index')}]"
+            blocks.append(
+                f'- analysis id "{aid}"의 유일한 출처가 다른 사건의 '
+                "아이템입니다 (제목 개체가 본문·id와 겹치지 않습니다). "
+                "호 전체가 폐기됩니다.\n"
+                "  입력 buckets에서 이 기사가 다루는 바로 그 이야기의 "
+                "아이템으로 교체하세요. 맞는 아이템이 없으면 이 분석을 "
+                "빼세요 — 다른 이야기의 아이템으로 채우지 마세요."
+            )
+            continue
         # P32 1단계: 고립 출처 피드백 (SRC-ORPHAN-001). 회사명만 겹치고
         # 사건이 다른 출처가 이 경우다 — 겹치는 회사명이 아니라 사건
         # (제품명·사건명)이 같은 아이템으로 교체하게 한다.
@@ -791,6 +803,32 @@ def _src_title_tokens(title) -> set[str]:
             and not (t.isdigit() and set(t) == {"0"})}
 
 
+# P63: 개체 대조에서 식별 신호로 치지 않는 약한 토큰 — 국가명·규모어·
+# 직함·일반 조직어. 실측 (2026-12-25~27호, 무관 출처 사흘 연속):
+# (1) KFC 재팬 분석에 솜포 유출 기사가 첫 출처와 'japan·million' 공유만으로
+# 희귀 토큰 판정을 통과했고, (2) 마이넘버 분석에 일본 우체국은행 송금
+# 침해 기사가 'japan' 공유만으로 통과했으며, (3) 오마하 랜섬웨어 분석에
+# MS CEO 기사가 본문의 'ceo' 한 단어 겹침으로 살았다. 국가명·규모어·
+# 직함은 같은 나라·같은 종류의 다른 사건 기사끼리도 공유하므로 개체
+# 식별 신호가 아니다. 같은 이야기의 교차보도는 회사·제품·사건명을
+# 공유하므로 이 제외가 정상 출처를 막지 않는다. 도시·주 이름(omaha,
+# alberta 등)은 사건 개체일 수 있어 남긴다.
+_WEAK_ENTITY_TOKENS = {
+    "japan", "japans", "japanese", "korea", "korean", "china", "chinese",
+    "india", "indian", "singapore", "taiwan", "hong", "kong", "australia",
+    "australian", "canada", "canadian", "america", "american", "europe",
+    "european", "britain", "british", "england", "france", "french",
+    "germany", "german", "russia", "russian", "ukraine", "israel",
+    "israeli", "iran", "turkey", "brazil", "mexico", "spain", "italy",
+    "netherlands", "dutch", "swiss", "switzerland", "sweden", "norway",
+    "denmark", "finland", "poland", "polish", "vietnam", "thailand",
+    "indonesia", "philippines", "malaysia", "pakistan", "bangladesh",
+    "egypt", "nigeria", "kenya", "africa", "south", "north",
+    "million", "billion", "trillion",
+    "ceo", "chief", "president", "chairman", "founder", "executive",
+    "boss", "bank", "post", "insurance", "giant",
+}
+
 # P53: 본문 겹침에서 제외할 일반 토큰. _SIG_STOPLIST에서 회사명만 빼고
 # (회사명 겹침은 P52 결정대로 1차 선택에서 유지 — theblock 사례) 취약점
 # 종류 약어·일반어를 더한다. 실측 (2026-12-12호): Citrix NetScaler 패치
@@ -809,7 +847,7 @@ _GENERIC_TOPIC_TOKENS = (_SIG_STOPLIST - {
     "allow", "allows", "allowed", "could", "may", "might",
     "details", "published", "fix", "fixes", "fixed", "patched",
     "patching", "release", "releases", "released",
-}
+} | _WEAK_ENTITY_TOKENS
 
 
 def _source_overlap(a: dict, item: dict) -> int:
@@ -924,6 +962,48 @@ def _shares_rare_token(item: dict, first: dict,
         return False
     thresh = max(3, int(0.05 * n_snap))
     return any(df.get(t, 0) <= thresh for t in shared)
+
+
+def _entity_tokens(item: dict) -> set[str]:
+    """P63: 출처 제목의 개체 토큰 — 회사·제품·인물·사건명 후보.
+
+    약한 토큰(국가명·규모어·직함)과 일반어·기능어·숫자를 뺀다.
+    회사명(openai 등)은 _RARE_STOPLIST와 달리 개체로 남긴다."""
+    generic = (_RARE_STOPLIST | _GENERIC_TOPIC_TOKENS) - {
+        "openai", "anthropic", "google", "microsoft", "meta", "nvidia",
+    }
+    return {t for t in _src_title_tokens(item.get("title"))
+            if t not in _WEAK_ENTITY_TOKENS
+            and t not in generic
+            and not t.isdigit() and len(t) <= 18
+            # 기사 ID 같은 영숫자 혼합 토큰은 개체가 아니다.
+            and not (len(t) >= 6 and any(c.isdigit() for c in t)
+                     and any(c.isalpha() for c in t))}
+
+
+def _entity_disjoint(a: dict, cand: dict, others: list[dict]) -> bool:
+    """P63: 후보 출처의 개체가 이 분석의 개체와 전혀 겹치지 않는가.
+
+    본문이 무관한 개체를 언급해 버리면 본문 겹침 판정은 통과하므로
+    (12-27호 마이넘버 본문이 우체국은행을 이어 붙인 사례), 후보 제목의
+    개체 토큰이 다른 출처들의 개체·분석 id 토큰과 하나도 겹치지 않고
+    본문 겹침도 약한 토큰뿐이면 별개 사건으로 본다. 개체 토큰이 비거나
+    대조 대상이 없으면 판정 불가로 False (오탐 방지). 공식 문서(doc)는
+    제목이 일반어뿐인 경우가 많아 호출 쪽에서 제외한다."""
+    cand_ent = _entity_tokens(cand)
+    if not cand_ent:
+        return False
+    anchor_ent: set[str] = set()
+    for o in others:
+        anchor_ent |= _entity_tokens(o)
+    anchor_ent |= {t for t in re.split(r"[^a-z0-9]+", str(a.get("id") or ""))
+                   if t and t not in _WEAK_ENTITY_TOKENS}
+    if not anchor_ent or (cand_ent & anchor_ent):
+        return False
+    toks = _src_title_tokens(cand.get("title")) - _GENERIC_TOPIC_TOKENS
+    text = _analysis_text(a, include_title=True).lower()
+    matched = {t for t in toks if t in text}
+    return matched <= _WEAK_ENTITY_TOKENS
 
 
 def payload_items(items: list[dict], limit: int = 6) -> list[tuple[dict, int]]:
@@ -1192,6 +1272,12 @@ def attach_sources(issue: dict, snap: dict,
         if len(picked) >= 2:
             kept = []
             for i, it in enumerate(picked_items):
+                # P63: 개체가 다른 출처·id와 전혀 겹치지 않으면 본문이
+                # 그 개체를 언급했더라도 별개 사건으로 보고 뗀다.
+                others = [x for j, x in enumerate(picked_items) if j != i]
+                if i > 0 and (it.get("kind") or "") != "doc" \
+                        and _entity_disjoint(a, it, others):
+                    continue
                 if (i == 0 or _source_overlap(a, it) > 0
                         or _shares_rare_token(it, picked_items[0], title_df, n_snap)):
                     kept.append(i)
@@ -1298,6 +1384,10 @@ def attach_sources(issue: dict, snap: dict,
                 if not (_source_overlap_specific(a, cand) > 0
                         or _shares_rare_token(cand, picked_items[0], title_df, n_snap)):
                     continue
+                # P63: 보충도 개체가 어긋난 후보는 붙이지 않는다.
+                if (cand.get("kind") or "") != "doc" \
+                        and _entity_disjoint(a, cand, picked_items):
+                    continue
                 cand_dom = _item_domain(cand)
                 if (cand_dom and cand_dom not in cur_doms
                         and domain_counts.get(cand_dom, 0) >= quota_cap):
@@ -1340,6 +1430,9 @@ def attach_sources(issue: dict, snap: dict,
                     continue
                 if not (_source_overlap(a, cand) > 0
                         and _shares_rare_token(cand, picked_items[0], title_df, n_snap)):
+                    continue
+                if (cand.get("kind") or "") != "doc" \
+                        and _entity_disjoint(a, cand, picked_items):
                     continue
                 cand_dom = _item_domain(cand)
                 if (cand_dom and cand_dom not in cur_doms
