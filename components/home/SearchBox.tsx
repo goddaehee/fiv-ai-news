@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import { allTokensIn, highlightTerms, tokenize } from "@/lib/search";
 
@@ -27,6 +27,10 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
   const [q, setQ] = useState("");
   const [chips, setChips] = useState<string[]>([]);
   const [active, setActive] = useState(-1);
+  const input = useRef<HTMLInputElement>(null);
+  const restoreKeyboardFocus = (detail: number) => {
+    if (detail === 0) input.current?.focus();
+  };
   const prefix = useId();
   const listId = prefix + "-list";
   const router = useRouter();
@@ -139,6 +143,7 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
       </div>
       <div style={{ position: "relative" }}>
         <input
+          ref={input}
           id="search-input"
           type="search"
           placeholder="기사 본문 · 레포 검색"
@@ -161,7 +166,8 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
             type="button"
             className="search-clear"
             aria-label="검색어 지우기"
-            onClick={() => {
+            onClick={(e) => {
+              restoreKeyboardFocus(e.detail);
               setQ("");
               setChips([]);
               setActive(-1);
@@ -177,7 +183,7 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
       {chips.length ? (
         <div className="search-chips">
           {chips.map((c) => (
-            <button key={c} type="button" className="search-chip" onClick={() => { setActive(-1); setChips((all) => all.filter((x) => x !== c)); }}>
+            <button key={c} type="button" className="search-chip" onClick={(e) => { restoreKeyboardFocus(e.detail); setActive(-1); setChips((all) => all.filter((x) => x !== c)); }}>
               {c} ×
             </button>
           ))}
@@ -190,9 +196,10 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
             type="button"
             className="search-refine"
             title="Shift+Enter"
-            onClick={() => {
+            onClick={(e) => {
               const term = q.trim();
               if (term.length >= 2 && !chips.includes(term)) {
+                restoreKeyboardFocus(e.detail);
                 setActive(-1);
                 setChips((c) => [...c, term]);
                 setQ("");
