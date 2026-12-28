@@ -476,6 +476,22 @@ _SRC_TOPIC_STOP = {
     "allow", "allows", "allowed", "could", "may", "might",
     "details", "published", "fix", "fixes", "fixed", "patched",
     "patching", "release", "releases", "released",
+    # P63: 국가명·규모어·직함·일반 조직어는 개체 식별 신호가 아니다
+    # (draft._WEAK_ENTITY_TOKENS와 같은 집합 — 12-25~27호 무관 출처가
+    # japan·million·ceo 겹침으로 통과했다).
+    "japan", "japans", "japanese", "korea", "korean", "china", "chinese",
+    "india", "indian", "singapore", "taiwan", "hong", "kong", "australia",
+    "australian", "canada", "canadian", "america", "american", "europe",
+    "european", "britain", "british", "england", "france", "french",
+    "germany", "german", "russia", "russian", "ukraine", "israel",
+    "israeli", "iran", "turkey", "brazil", "mexico", "spain", "italy",
+    "netherlands", "dutch", "swiss", "switzerland", "sweden", "norway",
+    "denmark", "finland", "poland", "polish", "vietnam", "thailand",
+    "indonesia", "philippines", "malaysia", "pakistan", "bangladesh",
+    "egypt", "nigeria", "kenya", "africa", "south", "north",
+    "million", "billion", "trillion",
+    "ceo", "chief", "president", "chairman", "founder", "executive",
+    "boss", "bank", "post", "insurance", "giant",
 }
 
 
@@ -540,6 +556,34 @@ def check_src_topic(
         f"출처 의심 ({f['title'][:50]})"
         for f in src_topic_findings(issue, collected_by_url)
     ]
+
+
+def src_entity_findings(
+    issue: dict, collected_by_url: dict | None = None
+) -> list[dict]:
+    """P63 SRC-ENTITY-001: 유일 출처의 개체가 분석과 어긋나는 경우.
+
+    출처가 여럿이면 무관한 것은 draft.attach_sources가 결정적으로
+    떼어내므로 warning으로 충분하지만, 유일 출처가 별개 사건이면 그
+    분석 전체가 근거 없이 서는 것이라 hard 게이트로 재작성에 태운다.
+    판정: 출처 제목의 핵심 토큰이 본문에 하나도 없고(SRC-TOPIC과 동일),
+    제목 개체 토큰이 분석 id 토큰과도 겹치지 않을 때만. 본문이 고유명사를
+    한글 음차한 경우(미네르바 등)는 id에 영문 개체가 남아 있어 걸리지
+    않는다. 반환: [{analysis_index, domain, title}]"""
+    if not collected_by_url:
+        return []
+    out: list[dict] = []
+    for f in src_topic_findings(issue, collected_by_url):
+        i = f["analysis_index"]
+        a = (issue.get("analysis") or [])[i]
+        if not isinstance(a, dict) or len(a.get("sources") or []) != 1:
+            continue
+        id_toks = {t for t in re.split(r"[^a-z0-9]+",
+                                       str(a.get("id") or "").lower()) if t}
+        if _title_key_tokens(f["title"]) & id_toks:
+            continue
+        out.append(f)
+    return out
 
 
 def _title_token_df(items) -> tuple[dict[str, int], int]:
@@ -1600,6 +1644,16 @@ def check_quality(
     # 15. P16: 출처-제목 정합 경고 (SRC-TOPIC) — warning 전용.
     warnings.extend(check_src_topic(issue, collected_by_url))
 
+    # 15a. P63: 유일 출처 개체 어긋남 (SRC-ENTITY-001) — hard.
+    # 여럿 중 하나가 무관한 것은 attach 단계에서 떼어내지만, 유일
+    # 출처가 별개 사건이면 분석 전체가 근거 없이 선다.
+    for f in src_entity_findings(issue, collected_by_url):
+        errors.append(
+            f"SRC-ENTITY-001 analysis[{f['analysis_index']}].sources: "
+            f"유일 출처의 개체가 분석과 어긋남 ({f['title'][:50]}) — "
+            "같은 이야기의 아이템으로 교체할 것"
+        )
+
     # 15b. P32 1단계: 고립 출처 경고 (SRC-ORPHAN-001) — warning 전용.
     # 희귀 토큰 기준으로 SRC-TOPIC이 못 잡는 회사명 겹침형 오염을 잡는다.
     for f in src_orphan_findings(issue, collected_by_url):
@@ -2647,6 +2701,14 @@ def collect_structured_errors(issue: dict, collected_by_url: dict | None) -> lis
     for f in src_topic_findings(issue, collected_by_url):
         errors.append({
             "code": "SRC-TOPIC",
+            "analysis_index": f["analysis_index"],
+            "analysis_id": _aid(f["analysis_index"]),
+            "domain": f["domain"],
+        })
+    # P63: 유일 출처 개체 어긋남은 hard — 재작성 피드백에 싣는다.
+    for f in src_entity_findings(issue, collected_by_url):
+        errors.append({
+            "code": "SRC-ENTITY-001",
             "analysis_index": f["analysis_index"],
             "analysis_id": _aid(f["analysis_index"]),
             "domain": f["domain"],
