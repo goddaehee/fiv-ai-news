@@ -1468,6 +1468,10 @@ def check_quality(
         for a in prev.get("analysis") or []:
             if isinstance(a, dict):
                 prev_heads.add(normalize_headline(a.get("title")))
+        heads = [("briefing", normalize_headline(b.get("headline")))
+                 for b in issue.get("briefing") or [] if isinstance(b, dict)]
+        heads += [("analysis", normalize_headline(a.get("title")))
+                  for a in issue.get("analysis") or [] if isinstance(a, dict)]
         for kind, h in heads:
             if h and h in prev_heads:
                 warnings.append(f"prev-dup: {kind} 헤드라인이 전날 호와 중복될 수 있음")
