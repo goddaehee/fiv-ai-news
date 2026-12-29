@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Issue, SourceKind } from "@/data/types";
 import { formatDotWeek } from "@/lib/utils";
@@ -60,6 +60,7 @@ export function ArticleView({
   newer?: { date: string; title: string };
   older?: { date: string; title: string };
 }) {
+  const article = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
   // P34 (6라운드 개선 3번): 목차는 모바일에서 기본 접힘 + 토글. 데스크톱은
   // CSS(display:contents)라 기존처럼 전부 펼쳐진다.
@@ -71,11 +72,39 @@ export function ArticleView({
 
   useEffect(() => {
     markRead(issue.date);
-    const jump = () => {
-      const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
-      if (!id) return;
-      document.getElementById(id)?.scrollIntoView({ block: "start" });
+    const page = article.current;
+    const header = document.querySelector<HTMLElement>(".topbar");
+    let frame = 0;
+    let settlingUntil = 0;
+    const measure = () => {
+      page?.style.setProperty("--article-header-height", `${header?.getBoundingClientRect().height ?? 0}px`);
     };
+    const align = () => {
+      let id: string;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      const target = id ? document.getElementById(id) : null;
+      if (target?.matches("section[id], aside[id]") && page?.contains(target)) {
+        target.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    };
+    const queueAlign = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(align);
+    };
+    const jump = () => {
+      settlingUntil = performance.now() + 500;
+      measure();
+      queueAlign();
+    };
+    const cancelSettle = () => { settlingUntil = 0; cancelAnimationFrame(frame); };
+    const observer = new ResizeObserver(() => {
+      measure();
+      if (performance.now() < settlingUntil) queueAlign();
+    });
+    if (header) observer.observe(header);
+    window.addEventListener("wheel", cancelSettle, { passive: true });
+    window.addEventListener("touchstart", cancelSettle, { passive: true });
+    window.addEventListener("keydown", cancelSettle);
     const onScroll = () => {
       const el = document.documentElement;
       const max = el.scrollHeight - el.clientHeight;
@@ -86,13 +115,18 @@ export function ArticleView({
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("hashchange", jump);
     return () => {
+      observer.disconnect();
+      cancelSettle();
+      window.removeEventListener("wheel", cancelSettle);
+      window.removeEventListener("touchstart", cancelSettle);
+      window.removeEventListener("keydown", cancelSettle);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("hashchange", jump);
     };
   }, [issue.date]);
 
   return (
-    <article className="prose-page">
+    <article className="prose-page" ref={article}>
       <div className="read-rail" style={{ width: `${progress}%` }} />
       <p className="issue-eyebrow">
         오늘의 AI 브리핑 · <time dateTime={issue.date}>{formatDotWeek(issue.date)}</time>
