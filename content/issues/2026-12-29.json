@@ -1,0 +1,378 @@
+{
+  "date": "2026-12-29",
+  "title": "예일대 병원 580만 명 유출 합의 700만 달러, 클로드 데스크톱 데이터 수집 논란",
+  "heroline": "병원 데이터 유출 3건이 하루에 겹친 날, 앤스로픽은 사용자 기기 정보를 수집하던 모듈을 걷었습니다",
+  "dek": "예일 뉴헤이븐 병원이 580만 명 정보 유출로 700만 달러 합의에 도달했고, 클리블랜드 대학병원은 랜섬웨어 조직의 자료 매매 주장에 직면했습니다. 앤스로픽은 클로드 데스크톱의 기기 정보 수집 모듈을 제거했고, 중국은 81개 조항 AI 법률안을 공개했습니다.",
+  "tag": "AI 데일리",
+  "briefMin": 3,
+  "readMin": 11,
+  "briefing": [
+    {
+      "id": "yale-breach-settlement",
+      "headline": "정보 유출 580만 명분에 대한 700만 달러 합의",
+      "summary": "미국 코네티컷주 예일 뉴헤이븐 병원이 환자 정보 유출 사건 배상으로 700만 달러를 지급하는 합의에 이르렀습니다."
+    },
+    {
+      "id": "uh-ransomware-data-sale",
+      "headline": "랜섬웨어 조직의 연구 자료 판매 주장과 병원의 유출 확인",
+      "summary": "클리블랜드 대학병원이 침해 사실을 인정한 가운데, 랜섬웨어 조직이 연구 자료를 판매한다고 주장했습니다."
+    },
+    {
+      "id": "claude-desktop-scanner",
+      "headline": "재판매 방지 실험으로 밝혀진 기기 정보 수집",
+      "summary": "앤스로픽이 사용자 기기 정보를 수집하던 클로드 데스크톱 모듈을 논란 뒤 제거했다고 보도됐습니다."
+    },
+    {
+      "id": "china-ai-law-draft",
+      "headline": "2017년부터 다듬어 온 81개 조항 법률안 첫 상정",
+      "summary": "중국이 포괄적 인공지능법 초안을 전국인민대표대회 상무위원회에 처음 상정했다고 전해졌습니다."
+    },
+    {
+      "id": "us-china-chip-curbs",
+      "headline": "거부 없이 자동 법률화될 대중국 반도체 규제",
+      "summary": "미 행정부가 대중국 AI 반도체 규제에 서명도 거부도 하지 않겠다고 밝혀, 연성이 그대로 법이 될 가능성이 커졌습니다."
+    },
+    {
+      "id": "ex-researchers-safety-claims",
+      "headline": "법정 문서에 담긴 7명의 안전 기준 완화 주장",
+      "summary": "전직 연구원들이 두 회사가 안전 기준을 낮추려 했다고 법정 문서에서 주장했다고 로이터가 전했습니다."
+    },
+    {
+      "id": "nvidia-nemotron-2t",
+      "headline": "2027년 출시 목표인 2조 파라미터 모델",
+      "summary": "NVIDIA가 2조 파라미터 규모의 네모트론 모델을 2027년 출시 목표로 개발 중이라는 보도가 나왔습니다."
+    }
+  ],
+  "keywords": [
+    "데이터 유출",
+    "개인정보",
+    "AI 규제",
+    "랜섬웨어",
+    "반도체 수출 규제"
+  ],
+  "mainEvent": "예일 뉴헤이븐 병원 데이터 유출 700만 달러 합의와 앤스로픽 클로드 데스크톱 논란",
+  "keynums": [
+    {
+      "val": "700만 달러",
+      "lab": "예일 뉴헤이븐 병원 합의금",
+      "sub": "WFSB·CT Insider 보도"
+    },
+    {
+      "val": "580만 명",
+      "lab": "유출 영향 환자 수",
+      "sub": "CT Insider 보도"
+    },
+    {
+      "val": "7명",
+      "lab": "안전 기준 완화 주장 전직 연구원",
+      "sub": "로이터 보도"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "12/28 18:52",
+      "d": "중국 AI 법률안 초안 공개 보도"
+    },
+    {
+      "t": "12/29 00:23",
+      "d": "클로드 앱 시스템 스캐너 제거 보도"
+    },
+    {
+      "t": "12/29 01:53",
+      "d": "예일 뉴헤이븐 병원 합의 보도"
+    },
+    {
+      "t": "12/29 03:38",
+      "d": "대중국 AI 반도체 규제 법률화 전망 보도"
+    },
+    {
+      "t": "12/29 05:49",
+      "d": "전직 연구원 법정 문장 주장 보도"
+    },
+    {
+      "t": "12/29 08:14",
+      "d": "클로드 데스크톱 모듈 제거 후속 보도"
+    }
+  ],
+  "intro": "12월 29일 화요일 발행. 미국 병원권에서 데이터 유출 합의와 랜섬웨어 자료 판매 주장이 하루에 겹치고, 앤스로픽은 클로드 데스크톱의 기기 정보 수집 논란으로 모듈을 걷었습니다. 규제 쪽에서는 중국의 포괄적 AI 법률안 초안과 미국의 대중국 반도체 규제 법률화 전망이 함께 나왔습니다.",
+  "analysis": [
+    {
+      "id": "yale-breach-settlement",
+      "n": 1,
+      "title": "580만 명분 유출에 700만 달러, 병원 배상의 기준선",
+      "bullets": [
+        "예일 뉴헤이븐 병원은 580만 명의 환자 정보가 유출된 사건의 배상으로 700만 달러를 지급하는 합의에 도달했습니다.",
+        "합의는 여러 매체가 같은 날 보도할 만큼 이날 보안 뉴스의 중심에 있던 사건입니다.",
+        "유출 대상이 환자 개인정보라는 점에서 금액보다 범위가 관심을 끄는 대목입니다."
+      ],
+      "body": [
+        "예일 뉴헤이븐 병원이 데이터 유출 사건의 합의금으로 700만 달러를 지급하기로 했습니다. 여러 지역 매체가 같은 날 이 합의를 보도했으며, 유출 영향을 받은 환자는 580만 명에 이른다고 알려졌습니다. 합의는 소송을 마무리하는 성격의 것이고, 병원 측이 합의 조건의 세부 내역까지 공개한 것은 아닙니다. 이 건은 미국 병원권에서 이어지고 있는 일련의 유출 사건 가운데 규모가 큰 축에 속합니다.",
+        "700만 달러라는 금액은 580만 명의 환자 정보가 흘러나간 사건에 대한 배상의 총액입니다. 이를 단순히 나눠 환자 1인당 얼마라는 계산이 실제 지급 구조와 같지는 않습니다. 합의 배상은 보통 신청 절차와 증빙에 따라 지급이 달라지고, 모든 피해자가 같은 금액을 받는 구조가 아닙니다. 합의 안에서 무엇을 기준으로 배상을 나누는지는 매체 요약에 상세히 담겨 있지 않아 미확정으로 두어야 합니다.",
+        "배경에는 병원 시스템을 겨냥한 침해가 잇따르고 있다는 흐름이 있습니다. 이날 같은 섹션에서는 클리블랜드 대학병원의 랜섬웨어 관련 소식도 함께 보도됐고, 병원 데이터는 개인정보와 진료·연구 자료가 섞여 있어 배상 규모가 커지기 쉽습니다. 다만 이번 합의가 향후 유사 사건의 배상 기준으로 그대로 쓰일지는 알 수 없습니다. 합의 금액은 사건마다 유출 범위와 주 관할에 따라 달라지기 때문입니다."
+      ],
+      "extra": "",
+      "takeaway": "580만 명 규모의 유출이 700만 달러 합의로 마무리된 점이 배상 기대치를 잡는 데 중요한 참고가 됩니다. 개인정보 담당자는 이 합의의 지급 절차 조건을 비교 기준으로 삼으면 됩니다.",
+      "tags": [
+        "데이터 유출",
+        "개인정보 보호",
+        "의료 보안"
+      ],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://www.wfsb.com/2026/12/28/yale-new-haven-health-pay-7-million-data-breach-settlement/",
+          "kind": "news",
+          "origin_url": "https://www.wfsb.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.ctinsider.com/news/article/yale-new-haven-health-data-breach-settlement-22599935.php",
+          "kind": "news",
+          "origin_url": "https://www.ctinsider.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://hartfordbusiness.com/article/yale-new-haven-health-to-pay-7m-to-settle-multistate-data-breach-investigation/",
+          "kind": "news",
+          "origin_url": "https://hartfordbusiness.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://greenwichfreepress.com/news/government/ct-attorney-general-tong-leads-7-million-settlement-with-yale-new-haven-health-over-data-breach-258787/",
+          "kind": "news",
+          "origin_url": "https://greenwichfreepress.com"
+        }
+      ]
+    },
+    {
+      "id": "uh-ransomware-data-sale",
+      "n": 2,
+      "title": "2. 랜섬웨어 조직의 연구 자료 판매 주장, 병원의 대응",
+      "bullets": [
+        "클리블랜드 소재 대학병원은 침해 사실을 확인하면서 랜섬웨어 조직의 자료 판매 주장과 맞닿았습니다.",
+        "조직이 판매 대상으로 언급한 자료는 연구 파일로 알려졌습니다.",
+        "매체 보도는 조직의 주장 자체를 확인한 것이 아니라 그 주장의 존재를 확인한 것입니다."
+      ],
+      "body": [
+        "클리블랜드의 대학병원이 사이버 보안 사고로 고객 데이터가 유출됐음을 확인했습니다. 랜섬웨어 조직 한 곳이 이 사고와 관련해 병원 자료를 판매한다고 주장했고, 대상 가운데 연구 파일이 포함된다고 알려졌습니다. 두 매체가 이 흐름을 각각 보도했으며, 병원이 조직의 주장 전부를 사실로 인정한 것은 아닙니다. 현재까지 공개된 것은 병원의 침해 확인과 조직 측의 판매 주장이라는 두 갈래의 진술입니다.",
+        "조직이 자료를 실제로 보유하고 있는지, 판매가 이뤄졌는지는 외부에서 확인되지 않았습니다. 랜섬웨어 조직의 주장은 협박 수단으로 쓰이는 경우가 많아, 주장과 사실을 구분해 읽어야 합니다. 매체 요약에 피해 범위의 구체적 수치는 담겨 있지 않아, 유출 규모는 미확정입니다. 병원이 확인한 침해 경로에 대한 상세도 아직 공개된 바가 없습니다.",
+        "의료 기관은 진료 정보와 연구 자료를 함께 두는 경우가 많아, 한 번의 침해가 개인정보와 연구 성과 두 방향으로 퍼질 수 있습니다. 연구 자료는 환자 정보와 달리 배상 대상이 아니라 경쟁·평판 문제로 번질 수 있어 대응이 달라집니다. 다만 이번 사건에서 연구 자료가 실제 유출됐는지는 조직 주장뿐이라 단정할 수 없습니다. 병원의 후속 발표에서 침해 범위가 정리되면 그때 영향을 다시 판단해야 합니다."
+      ],
+      "extra": "",
+      "takeaway": "병원의 침해 확인과 조직의 판매 주장이 별개라는 점이 이 사건을 읽는 지점입니다. 관련 연구 데이터를 다루는 쪽은 백업과 접근 기록 점검부터 확인하면 됩니다.",
+      "tags": [
+        "랜섬웨어",
+        "의료 보안",
+        "데이터 유출"
+      ],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://www.ideastream.org/health/2026-12-28/ransomware-group-claims-its-selling-university-hospitals-data-from-cybersecurity-incident",
+          "kind": "news",
+          "origin_url": "https://www.ideastream.org"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://hoodline.com/2026/12/cleveland-s-university-hospitals-confirms-data-breach-ransomware-gang-claims-research-files-for-sale/",
+          "kind": "news",
+          "origin_url": "https://hoodline.com"
+        }
+      ]
+    },
+    {
+      "id": "claude-desktop-scanner",
+      "n": 3,
+      "title": "3. 클로드 데스크톱이 기기 정보를 수집했던 경위",
+      "bullets": [
+        "앤스로픽은 클로드 데스크톱 앱에서 사용자 기기 정보를 수집하는 모듈을 제거했습니다.",
+        "수집은 계정 재판매를 막기 위한 실험이었다고 알려졌습니다.",
+        "모듈 제거 결정은 여러 매체가 보도할 만큼 반발이 컸던 뒤에 나왔습니다."
+      ],
+      "body": [
+        "앤스로픽이 데스크톱용 클로드 앱에서 사용자의 기기 데이터를 수집하던 모듈을 제거했습니다. 매체 보도에 따르면 이 수집은 클로드 계정의 무단 재판매를 막기 위한 실험 목적이었다고 합니다. 모듈은 기기 정보를 읽어 갔고, 이 사실이 알려지며 사용자들의 반발이 이어졌습니다. 결국 회사는 모듈을 걷어냈고, 이 흐름은 하루 사이 여러 매체에서 다뤄졌습니다.",
+        "회사 측이 설명한 목적은 재판매 방지였습니다. 재판매란 구독 계정을 다른 사람에게 되파는 행위로, 회사 입장에서는 요금 회피와 남용으로 이어지는 문제입니다. 다만 재판매 단속이라는 목적이 기기 정보 수집이라는 수단을 정당화하는지는 별개의 판단입니다. 수집 대상이 정확히 무엇이었는지, 얼마나 오래 이뤄졌는지는 매체 요약에 상세히 담겨 있지 않습니다. 그 부분은 아직 미확정으로 두고 읽어야 합니다.",
+        "배경에는 AI 데스크톱 앱이 로컬 파일과 시스템 정보에 접근하는 사례가 늘고 있다는 흐름이 있습니다. 데스크톱 앱은 브라우저보다 접근 범위가 넓어, 실험 목적의 수집이라도 사용자에게는 감시로 읽히기 쉽습니다. 앤스로픽이 모듈을 제거한 것은 대응이었지만, 신뢰가 이미 흔들렸다는 반론도 함께 제기됐습니다. 앞으로 유사한 실험이 어떤 절차로 안내되는지가 이 사건의 교훈으로 남습니다."
+      ],
+      "extra": "",
+      "takeaway": "보안 목적의 실험이라도 기기 정보 수집은 사용자 신뢰를 흔든다는 점이 바뀐 대목입니다. 클로드 데스크톱을 쓰는 팀은 앱 업데이트 내역과 수집 항목 고지 방식을 체크리스트에 넣어 두면 됩니다.",
+      "tags": [
+        "앤스로픽",
+        "프라이버시",
+        "AI 앱 보안"
+      ],
+      "sources": [
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/",
+          "kind": "news",
+          "origin_url": "https://siliconangle.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.theinformation.com/briefings/anthropic-desktop-app-collected-user-data-test-prevent-claude-reselling",
+          "kind": "news",
+          "origin_url": "https://www.theinformation.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+          "kind": "news",
+          "origin_url": "https://www.bleepingcomputer.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.scworld.com/brief/anthropic-removes-hidden-scanner-from-claude-desktop-app",
+          "kind": "news",
+          "origin_url": "https://www.scworld.com"
+        }
+      ]
+    },
+    {
+      "id": "china-ai-law-draft",
+      "n": 4,
+      "title": "4. 중국, 81개 조항 인공지능법 초안 첫 상정",
+      "bullets": [
+        "중국이 81개 조항으로 이뤄진 포괄적 인공지능법 초안을 상무위원회에 상정했습니다.",
+        "초안은 국제 협력을 강조하는 내용을 담고 있다고 전해졌습니다.",
+        "규제 기틀은 2017년부터 준비해 온 것으로 알려졌습니다."
+      ],
+      "body": [
+        "중국이 인공지능을 포괄적으로 다루는 법률 초안을 전국인민대표대회 상무위원회에 처음 상정했습니다. 초안은 81개 조항으로 구성돼 있고, 국제 협력을 촉구하는 문구를 담고 있다고 매체가 전했습니다. 규제 틀은 2017년부터 다듬어 온 것으로 알려졌으며, 이번 상정은 그간 부분별 규정으로 나뉘어 있던 방식을 하나의 법으로 묶는 시도로 읽힙니다. 여러 외신이 같은 날 이 초안을 보도했습니다.",
+        "초안의 구체적 조항 내용과 제재 수위는 아직 요약 수준에서 확인되지 않습니다. 초안이 법으로 확정되려면 심의 과정을 거쳐야 하므로, 현재 단계의 텍스트는 초안 그대로 시행된다고 보기 어렵습니다. 국제 협력 강조는 중국 규제가 단순히 통제만을 겨냥하는 게 아니라는 신호로 해석되기도 하지만, 이는 해석일 뿐 확정된 사실이 아닙니다. 조항별 상세는 원문 확인 후에 판단해야 합니다.",
+        "배경에는 미국과 유럽이 각자의 방식으로 AI 규제를 만들고 있다는 경쟁 구도가 있습니다. 중국이 81개 조항의 통합법을 먼저 상정하면, 다른 국가의 입법 논의에 영향을 줄 수 있습니다. 다만 초안 상정은 입법의 시작일 뿐이고, 시행 시점과 집행 방식은 앞으로 달라질 여지가 큽니다. 한국 기업 가운데 중국 시장에서 AI 서비스를 운영하는 곳은 확정본이 나올 때까지 조항 변화를 지켜보는 수순입니다."
+      ],
+      "extra": "",
+      "takeaway": "81개 조항의 통합 법률안이 상정됐다는 점에서 중국 AI 규제의 틀이 잡혀가고 있다는 의미가 큽니다. 중국 관련 서비스 담당자는 확정 전 개정 과정의 공개 자료부터 확인하면 됩니다.",
+      "tags": [
+        "AI 규제",
+        "중국",
+        "입법"
+      ],
+      "sources": [
+        {
+          "handle": "Google News AI",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/china-calls-for-international-cooperation-in-new-all-encompassing-ai-bill-draft-guardrails-have-been-in-development-since-2017",
+          "kind": "news",
+          "origin_url": "https://www.tomshardware.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://aa.com.tr/en/economy/china-unveils-landmark-draft-law-on-artificial-intelligence/4173228",
+          "kind": "news",
+          "origin_url": "https://aa.com.tr"
+        }
+      ]
+    },
+    {
+      "id": "us-china-chip-curbs",
+      "n": 5,
+      "title": "5. 서명도 거부도 없는 대중국 반도체 규제의 법률화",
+      "bullets": [
+        "트럼프 대통령은 새 대중국 AI 반도체 규제에 서명하지도 거부하지도 않겠다고 밝혔습니다.",
+        "규제는 다른 AI 법안과 묶여 내년 법률화될 가능성이 높다고 전해졌습니다.",
+        "통상 관계 악화 리스크가 언급된 보도입니다."
+      ],
+      "body": [
+        "미국의 트럼프 대통령이 대중국 AI 반도체 규제를 담은 법안에 서명하지도, 거부하지도 않겠다고 신호를 보냈습니다. 매체 보도에 따르면 이 규제는 다른 AI 관련 입법과 묶인 상태로, 내년에 거부권을 뒤집을 수 있는 다수로 통과될 가능성이 높습니다. 서명도 거부도 없으면 일정 조건 아래 법안은 그대로 법이 되는 구도입니다. 이는 행정부가 규제에 동의하면서도 정치적으로 서명을 피하는 경로로 읽힙니다.",
+        "규제의 대상은 중국을 향한 AI 반도체 수출 제한입니다. 매체는 이 조치가 미중 통상 관계에 부담을 줄 수 있다고 지적했습니다. 다만 구체적으로 어떤 칩 등급과 기업이 제한에 들어가는지는 요약에 상세히 담겨 있지 않아 미확정입니다. 번들 통과 시점도 보도 전망일 뿐, 의사 일정이 확정된 것은 아닙니다.",
+        "배경에는 앞선 행정부들의 대중국 반도체 제한이 이어져 온 흐름이 있습니다. 수출 규제가 반복되면 중국 쪽 자체 칩 개발을 자극해, 장기적으로는 제한의 실효성이 떨어질 수 있다는 반론도 있습니다. 규제가 법으로 굳어지면 공급망을 미중 사이에 둔 기업들의 부담이 커질 가능성이 크니다. 다만 이번 보도는 입법 경로에 관한 것이므로, 실제 제한 범위는 법 문본이 나오는 대로 다시 봐야 합니다.",
+        "서명을 하지 않으면서 거부권 행사도 피하는 방식은, 행정부가 자신의 정치적 입장과 규제의 실현을 동시에 확보하는 회피로 볼 수 있습니다. 보도에 따르 번들된 AI 관련 입법은 내년에 거부권을 뒤집을 수 없는 다수로 통과될 전망이어서, 행정부가 개입하지 않아도 규제가 성립하는 힘이 이미 마련돼 있습니다. 미중 통상 관계에 부담을 줄 수 있다는 지적은 이번 규제가 기술 통상의 쟁점으로 이어질 수 있음을 보여줍니다. 규제 내용이 아직 문본 수준에서 확정되지 않은 만큼, 공급망 담당자는 법률화 시점과 제한 품목 리스트를 함께 확인해 두는 것이 실무적 대응이 됩니다."
+      ],
+      "extra": "",
+      "takeaway": "행정부가 서명을 피하면서도 규제가 법으로 굳어지는 경로가 달라진 지점입니다. 반도체 조달 담당자는 번들 입법의 확정 시점과 제한 품목 리스트를 반영해 두면 됩니다.",
+      "tags": [
+        "반도체 수출 규제",
+        "미중 통상",
+        "AI 정책"
+      ],
+      "sources": [
+        {
+          "handle": "Google News AI",
+          "url": "https://news.bloomberglaw.com/artificial-intelligence/trump-signals-hell-allow-china-chip-restrictions-to-take-effect",
+          "kind": "news",
+          "origin_url": "https://news.bloomberglaw.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/donald-trump-says-he-wont-sign-or-veto-new-ai-chip-restrictions-on-china-but-its-set-to-become-law-anyway-bundled-ai-legislation-will-pass-in-2027-with-veto-proof-majority",
+          "kind": "news",
+          "origin_url": "https://www.tomshardware.com"
+        }
+      ]
+    },
+    {
+      "id": "ex-researchers-safety-claims",
+      "n": 6,
+      "title": "6. 전직 연구원 7명의 안전 기준 완화 주장",
+      "bullets": [
+        "오픈AI와 앤스로픽을 거친 전직 연구원 7명이 안전 기준 완화 노력을 법정 문서에서 폭로했습니다.",
+        "로이터가 법정 문서를 인용해 이 주장을 보도했습니다.",
+        "주장 자체는 법적 판단이 확정되기 전 단계입니다."
+      ],
+      "body": [
+        "오픈AI와 앤스로픽에서 일했던 전직 연구원들이 두 회사의 안전 기준을 낮추려는 내부 노력이 있었다고 주장했습니다. 주장을 담은 내용은 법정 문서에 등장했으며, 로이터가 이를 인용해 보도했습니다. 연구원 수는 7명으로 알려졌고, 그중 일부는 두 회사를 모두 거친 인물로 전해졌습니다. 주장은 회사들이 안전 심사를 통과시키기 어려운 기능을 풀어두기 위해 기준 자체를 낮췄다는 방향입니다.",
+        "이 주장은 법정 문서에 담긴 진술이라는 점에서 무게가 있지만, 법적 판단이 난 상태는 아닙니다. 문서에 담긴 주장은 어느 쪽 진술인지, 어떤 사건의 문서인지에 따라 증거력이 다르게 평가됩니다. 매체 요약에는 구체적으로 어떤 기준이 어떻게 낮아졌다는지에 상세가 담겨 있지 않습니다. 두 회사의 반박 여부도 이 시점 보도에서는 아직 정리되지 않았습니다.",
+        "배경에는 안전과 속도 사이의 긴장이 AI 업계 전반에서 커지고 있다는 흐름이 있습니다. 이날 앤스로픽은 클로드 데스크톱의 데이터 수집 논란과도 겹쳐, 신뢰 문제가 하루에 두 갈래로 제기된 모양새가 됐습니다. 다만 두 사건은 내용이 다르므로 하나로 묶어 판단하면 안 됩니다. 안전 기준 주장이 재판 과정에서 어떻게 뒷받침되는지가 앞으로 지켜볼 지점입니다.",
+        "법정 문서에 담긴 진술이라는 경로 덕분에 이 주장은 단순한 언론 폭로와 달리 공식 기록으로 남습니다. 연구원 7명 가운데 일부가 두 회사를 모두 거쳤다는 점은 주장의 폭이 특정 한 곳의 문제로 좁혀지지 않음을 시사합니다. 기준 완화가 안전 심사를 통과시키기 어려운 기능을 풀어두기 위한 것이었다는 진술은 기업의 내부 검토 절차가 어떻게 운영되는지에 대한 질문으로 직결됩니다. 이날 같은 회사의 데이터 수집 논란과 이 주장은 별개 사안이지만, 안전과 신뢰에 관한 공론화가 짧은 간격에 겹친 하루였다는 점은 업계 전반의 긴장을 보여줍니다."
+      ],
+      "extra": "",
+      "takeaway": "법정 문서라는 공식 경로로 안전 기준 논쟁이 공개됐다는 점이 이 사안에 미칠 영향이 큽니다. AI 도입을 검토하는 쪽은 두 회사의 공식 입장과 법정 진행 상황을 비교 기준으로 삼으면 됩니다.",
+      "tags": [
+        "AI 안전",
+        "오픈AI",
+        "앤스로픽"
+      ],
+      "sources": [
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/",
+          "kind": "news",
+          "origin_url": "https://www.reuters.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://shattered.io/ex-openai-anthropic-researchers-seven-declarations-lowered-safety-standards-dec-29/",
+          "kind": "news",
+          "origin_url": "https://shattered.io"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.theinformation.com/newsletters/ai-agenda/anthropic-alienates-safety-researchers-latest-blocks",
+          "kind": "news",
+          "origin_url": "https://www.theinformation.com"
+        }
+      ]
+    }
+  ],
+  "mood": {
+    "shift": "클로드 데스크톱 모듈 제거로 앤스로픽의 신뢰 문제가 표면화됐습니다",
+    "grow": "규제 입법이 미중 양쪽에서 동시에 진행 국면에 들어섰습니다",
+    "caution": "병원권 유출 사건이 하루에 겹치며 피해 범위 확인이 늦어지고 있습니다",
+    "heat": "전직 연구원들의 안전 기준 주장이 법정 문서로 올라왔습니다"
+  },
+  "tips": [
+    {
+      "title": "배상 합의 신청 기한 확인",
+      "body": "예일 뉴헤이븐 병원 합의처럼 대규모 유출 배상은 신청 기한과 증빙 절차가 지급 여부를 가릅니다. 관련 안내가 나오면 기한 전에 필요 서류를 정리해 두는 편이 안전합니다.",
+      "via": "WFSB·CT Insider"
+    },
+    {
+      "title": "데스크톱 AI 앱 권한 점검",
+      "body": "클로드 데스크톱 사례처럼 로컬 정보에 접근하는 AI 앱은 설치 후 접근 권한을 한 번 확인하는 습관이 필요합니다. 업데이트 때마다 수집 항목 고지가 바뀌는지 살펴보면 됩니다.",
+      "via": "SiliconANGLE"
+    },
+    {
+      "title": "중국 AI 법 초안 조항 추적",
+      "body": "81개 조항 초안은 심의를 거치며 달라질 수 있으므로 확정본이 나오기 전까지 개정 공개 자료를 지속적으로 확인하는 편이 좋습니다.",
+      "via": "Tom's Hardware"
+    },
+    {
+      "title": "연구 데이터 백업 점검",
+      "body": "랜섬웨어 조직의 판매 주장이 연구 파일을 겨냥한 만큼, 연구 자료를 보관한 조직은 백업 상태와 접근 기록을 주기적으로 점검해 둘 차례입니다.",
+      "via": "Ideastream·Hoodline"
+    }
+  ],
+  "method": "수치는 각 회사의 발표 화면과 공식 문서, 주요 매체 보도에서 가져왔습니다. 자체 측정 벤치마크와 개인 사용량 화면의 값은 본문에 그 사실을 함께 적었으며, 이 리포트는 외부 독립 검증 전입니다.",
+  "draft": false
+}
