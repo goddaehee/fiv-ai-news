@@ -2325,6 +2325,9 @@ html[data-theme="sepia"] {
   background: var(--color-ink);
   color: var(--color-bg);
 }
+.prose-page > :is(section, aside)[id] {
+  scroll-margin-top: calc(var(--article-header-height, 0px) + 12px);
+}
 .issue-toc {
   position: sticky;
   top: 0;
