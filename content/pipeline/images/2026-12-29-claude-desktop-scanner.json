@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-29",
+  "analysis": "claude-desktop-scanner",
+  "title": "3. 클로드 데스크톱이 기기 정보를 수집했던 경위",
+  "src": "/img/2026-12-29/claude-desktop-scanner-76d96f64.webp",
+  "model": "media.image_gen",
+  "prompt": "Abstract editorial illustration, wide 16:9 composition: a simple desktop computer monitor silhouette with a soft scanning beam sweeping across its blank screen, one small modular block detaching and floating away from the monitor like a removed component, indigo and soft violet palette with a pale mint accent, flat minimalist style, generous negative space. No text, no letters, no numbers, no people, no faces, no logos, no charts, no recognizable app icons.",
+  "prompt_hash": "76d96f64",
+  "alt": "빈 화면의 모니터에서 작은 모듈 블록 하나가 떨어져 나가는 추상 일러스트"
+}
