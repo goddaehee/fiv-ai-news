@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "analysis": "google-gemini-breach",
+  "title": "1. 구글, 제미나이 4 모델 코드 2종 유출 확인",
+  "src": "/img/2026-12-30/google-gemini-breach-bbbff1b4.webp",
+  "model": "media.image_gen",
+  "prompt": "Abstract editorial illustration, 16:9 wide composition. A glowing translucent glass vault floating in dark space, its door ajar, two luminous geometric crystal shapes slipping out through a crack in the wall leaving a trail of light. Flat vector style, deep navy background, cream and muted red accents, subtle grain. No text, no numbers, no letters, no logos, no human faces, no charts.",
+  "prompt_hash": "bbbff1b4",
+  "alt": "금이 간 유리 금고에서 빛나는 결정 두 개가 빠져나가는 추상 일러스트"
+}

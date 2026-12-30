@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "analysis": "citrix-cem-breach",
+  "title": "4. 시트릭스 CEM 고객 데이터 복사, 자격증명 교체 권고",
+  "src": "/img/2026-12-30/citrix-cem-breach-28b97a89.webp",
+  "model": "media.image_gen",
+  "prompt": "Abstract editorial illustration, 16:9 wide composition. A network of small glowing rectangular devices connected by thin lines to a central cloud shape, one connection thread being cut and a large abstract key rotating beside it symbolizing credential replacement. Flat vector style, deep navy background, cream and muted red accents, subtle grain. No text, no numbers, no letters, no logos, no human faces, no charts.",
+  "prompt_hash": "28b97a89",
+  "alt": "구름에 연결된 기기들과 끊어지는 연결, 큰 열쇠를 그린 추상 일러스트"
+}

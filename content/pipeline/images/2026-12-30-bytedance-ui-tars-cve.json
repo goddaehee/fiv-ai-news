@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "analysis": "bytedance-ui-tars-cve",
+  "title": "2. 바이트댄스 UI-TARS 결함, 실제 공격에 악용",
+  "src": "/img/2026-12-30/bytedance-ui-tars-cve-365366df.webp",
+  "model": "media.image_gen",
+  "prompt": "Abstract editorial illustration, 16:9 wide composition. An abstract robotic arm reaching through an open rectangular portal in a wall of stacked server blocks, grasping a glowing command orb, sparks of light around the opening. Flat vector style, deep navy background, cream and muted red accents, subtle grain. No text, no numbers, no letters, no logos, no human faces, no charts.",
+  "prompt_hash": "365366df",
+  "alt": "서버 벽의 열린 틈으로 로봇 팔이 빛나는 구를 잡으려는 추상 일러스트"
+}

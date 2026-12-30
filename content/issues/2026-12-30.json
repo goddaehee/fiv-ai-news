@@ -134,6 +134,15 @@
           "kind": "news",
           "origin_url": "https://securityaffairs.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-30/google-gemini-breach-bbbff1b4.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "금이 간 유리 금고에서 빛나는 결정 두 개가 빠져나가는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -168,6 +177,15 @@
           "handle": "The Hacker News",
           "url": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-30/bytedance-ui-tars-cve-365366df.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "서버 벽의 열린 틈으로 로봇 팔이 빛나는 구를 잡으려는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -213,6 +231,15 @@
           "kind": "news",
           "origin_url": "https://www.briefs.co"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-30/anthropic-desktop-tracking-944376da.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "데스크톱 컴퓨터 위에서 지문 무늬가 입자로 흩어지는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -254,6 +281,15 @@
           "url": "https://www.scworld.com/brief/citrix-reports-data-breach-in-endpoint-management-cloud-service",
           "kind": "news",
           "origin_url": "https://www.scworld.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-30/citrix-cem-breach-28b97a89.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "구름에 연결된 기기들과 끊어지는 연결, 큰 열쇠를 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -299,6 +335,15 @@
           "kind": "news",
           "origin_url": "https://www.kgw.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-30/congress-ai-hearing-3e30f1e2.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "마이크가 놓인 청문회 테이블과 빈 의자 다섯 개를 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -324,6 +369,15 @@
           "url": "https://natlawreview.com/article/new-york-ag-secures-11-million-settlement-bank-over-data-security-failures",
           "kind": "news",
           "origin_url": "https://natlawreview.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-30/ny-ag-bank-settlement-79c13157.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "은행 건물 앞 금이 간 방패와 기울어진 저울, 동전을 그린 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }
