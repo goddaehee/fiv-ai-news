@@ -1,0 +1,366 @@
+{
+  "date": "2026-12-30",
+  "title": "구글 제미나이 코드 유출, 12월 24일 테스트 환경 침해",
+  "heroline": "AI 모델 소스 유출과 기업 침해·개인정보 논란이 같은 날 겹친 호",
+  "dek": "구글의 제미나이 4 코드 절취, 바이트댄스 에이전트 취약점 악용, 시트릭스 클라우드 침해, 앤스로픽 데스크톱 추적 중단까지 하루에 확인된 보안·신뢰 소식을 정리했습니다.",
+  "tag": "AI 보안 데일리",
+  "briefMin": 3,
+  "readMin": 12,
+  "briefing": [
+    {
+      "id": "google-gemini-breach",
+      "headline": "구글 제미나이 4 코드 2종 유출, 12월 24일 침해",
+      "summary": "12월 24일 공격자가 직원 자격증명 취약점으로 제미나이 모델을 담은 클라우드 테스트 환경에 침입해 Gemini 4 두 변종의 코드 복사본을 훔쳤습니다. 구글은 침해를 인정했으나 정식 서비스 영향은 미확인입니다."
+    },
+    {
+      "id": "bytedance-ui-tars-cve",
+      "headline": "UI-TARS 취약점 CVSS 10.0, npm 패키지 3개 미패치",
+      "summary": "바이트댄스 오픈소스 에이전트 UI-TARS의 인증 없이 임의 명령 실행이 가능한 구조적 결함이 실제 악용되고 있습니다. Pluto Security 분석으로 확인됐으며 관련 npm 패키지 3개는 아직 미패치입니다."
+    },
+    {
+      "id": "anthropic-desktop-tracking",
+      "headline": "앤스로픽, Claude 데스크톱 데이터 수집 시험 중단",
+      "summary": "앤스로픽이 Claude 데스크톱 앱에서 사기 방지 목적으로 기기 식별 암호화 지문 정보를 수집하는 시험을 진행했으나, 프라이버시 반발 끝에 시험을 중단하고 해당 기능을 제거했습니다."
+    },
+    {
+      "id": "citrix-cem-breach",
+      "headline": "시트릭스 CEM 침해, 전 고객 자격증명 교체 권고",
+      "summary": "시트릭스의 직원 기기 관리 클라우드 서비스 CEM에 공격자가 침입해 고객 데이터를 복사했습니다. 비밀번호 등 민감 정보 노출 위험이 있어 회사는 모든 고객에게 자격증명 교체를 권고했습니다."
+    },
+    {
+      "id": "congress-ai-hearing",
+      "headline": "AI 기업 최고경영자 5명, 2월 의회 증언",
+      "summary": "증언 일정은 2월로 알려졌고 보안 우려가 배경으로 짚혔습니다."
+    },
+    {
+      "id": "google-gemini-crypto-ban",
+      "headline": "구글, 암호 해독용 제미나이 사용 금지 정책 반영",
+      "summary": "합의의 쟁점은 데이터 보안 조치의 실패였습니다."
+    },
+    {
+      "id": "ny-ag-bank-settlement",
+      "headline": "뉴욕 검찰, 은행 데이터 보안 실패로 110만 달러 합의",
+      "summary": "뉴욕주 검찰총장실이 데이터 보안 조치를 갖추지 않은 은행과 110만 달러 합의를 이뤘습니다. 합의 쟁점은 사고 배상이 아닌 보안 의무 위반 자체였습니다."
+    }
+  ],
+  "keywords": [
+    "Gemini",
+    "데이터 유출",
+    "AI 보안"
+  ],
+  "mainEvent": "구글 제미나이 모델 코드 유출 사건",
+  "keynums": [
+    {
+      "val": "12월 24일",
+      "lab": "구글 침해 발생일",
+      "sub": "구글 공개"
+    },
+    {
+      "val": "3개",
+      "lab": "미패치 npm 패키지",
+      "sub": "보도 기준"
+    },
+    {
+      "val": "110만 달러",
+      "lab": "뉴욕 검찰 합의금",
+      "sub": "은행 보안 실패"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "12/29 12:48",
+      "d": "시트릭스 CEM 침해 사실 공개"
+    },
+    {
+      "t": "12/29 16:50",
+      "d": "UI-TARS 취약점 실사용 악용 보도"
+    },
+    {
+      "t": "12/29 23:58",
+      "d": "앤스로픽 데스크톱 수집 시험 중단 보도"
+    },
+    {
+      "t": "12/30 01:11",
+      "d": "구글 제미나이 코드 절취 공개"
+    },
+    {
+      "t": "12/30 02:36",
+      "d": "뉴욕 검찰 은행 합의 발표"
+    },
+    {
+      "t": "12/30 04:33",
+      "d": "AI 최고경영자 의회 증언 보도"
+    }
+  ],
+  "intro": "12월 30일 수요일 발행. 연맹 연휴 사이 터진 구글 제미나이 코드 유출이 AI 업계 보안 논의를 다시 끌어올린 가운데, 시트릭스 침해와 앤스로픽의 데스크톱 데이터 수집 중단 소식이 같은 흐름으로 이어졌습니다.",
+  "analysis": [
+    {
+      "id": "google-gemini-breach",
+      "n": 1,
+      "title": "1. 구글, 제미나이 4 모델 코드 2종 유출 확인",
+      "bullets": [
+        "침해는 12월 24일에 일어났고 대상은 제미나이 모델을 담은 독립형 클라우드 테스트 환경이었습니다.",
+        "공격자는 직원 자격증명과 관련된 취약점을 이용해 접근한 뒤 코드 복사본을 가져갔습니다.",
+        "유출 대상은 Gemini 4의 두 변종 코드로 알려졌고 정식 서비스 환경과의 관계는 아직 확인되지 않았습니다."
+      ],
+      "body": [
+        "구글이 12월 30일 새벽 공개한 내용에 따르면, 정체를 알 수 없는 공격자가 12월 24일 구글의 클라우드 테스트 환경에 침입해 제미나이 모델의 코드 복사본을 훔쳐갔습니다. 침해 경로는 직원 자격증명과 얽힌 취약점이었고, 대상 환경은 제미나이 모델을 올려 두던 독립형 테스트 공간이었습니다. 유출된 코드는 Gemini 4의 두 변종에 해당한다고 여러 매체가 전했습니다. 구글은 침해 자체를 인정하면서도 정식 서비스 영향 범위에 대해서는 추가 안내만 남겨 둔 상태입니다.",
+        "구글이 밝힌 사실은 침해 시점, 침해 경로, 유출 대상 코드의 종류까지입니다. 이 수치와 범위는 회사 스스로 공개한 값이고, 공격자의 정체나 코드가 어디로 흘러갔는지에 대한 확인 사항은 아직 없습니다. 코드 복사본이 실제 서비스에 쓰이는 모델 가중치와 같은 수준인지도 이번 공개만으로는 판단할 수 없습니다. 여러 매체가 같은 날 같은 내용을 전한 점은 사실 확인에 도움이 되지만, 매체 보도도 결국 구글의 설명을 인용한 것입니다.",
+        "제미나이는 구글이 공개한 생성형 인공지능 모델 이름이고, 이번에 코드가 노출된 변종은 테스트 환경에 두었던 버전입니다. 다만 코드 유출이 곧바로 위험으로 이어지는지는 유출 내용의 민감도에 달려 있어, 속단할 수 없다는 것이 현재로선 정확한 읽기입니다. 공격자가 직원 자격증명을 이용했다는 점은 기술적 신기술이 아니라 계정 관리의 오래된 문제로 읽히는 대목입니다. 향후 추가 공개가 나오기 전까지는 구글의 후속 안내를 기준으로 상황을 다시 판단해야 합니다."
+      ],
+      "extra": "그 밖에: 워싱턴포스트는 구글을 최근 사이버 공격의 희생자로 꼽는 맥락의 기사를 실었고, 로스앤젤레스타임스는 이번 침해가 AI 기업 최고경영자들의 의회 증언 분위기와 맞물린다고 짚었습니다.",
+      "takeaway": "모델 코드가 아니라 직원 자격증명이 뚫린 지점이 이번 사건의 핵심입니다. 구글의 후속 안내와 정식 서비스 영향 범위 확인부터 살펴보면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+          "kind": "news"
+        },
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+          "kind": "news"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://appleinsider.com/articles/26/12/29/google-gemini-models-stolen-in-major-ai-code-breach",
+          "kind": "news",
+          "origin_url": "https://appleinsider.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://securityaffairs.com/206852/ai/hackers-breach-google-testing-environment-and-steal-gemini-code.html",
+          "kind": "news",
+          "origin_url": "https://securityaffairs.com"
+        }
+      ]
+    },
+    {
+      "id": "bytedance-ui-tars-cve",
+      "n": 2,
+      "title": "2. 바이트댄스 UI-TARS 결함, 실제 공격에 악용",
+      "bullets": [
+        "취약점은 인증 없이 서버 사용자 권한으로 명령을 실행할 수 있는 구조 문제입니다.",
+        "보안업체 Pluto Security의 분석을 바탕으로 실제 악용 사례가 보고되었습니다.",
+        "npm 패키지 3개에는 아직 패치가 반영되지 않은 것으로 알려졌습니다."
+      ],
+      "body": [
+        "바이트댄스가 공개한 오픈소스 인공지능 에이전트 UI-TARS에서 최대 심각도의 보안 결함이 실제 공격에 쓰이고 있다고 보안 매체들이 전했습니다. 문제로 지목된 취약점은 인증 없이도 서버를 실행하는 사용자 권한으로 임의 명령을 내릴 수 있다는 구조적 결함입니다. 취약점 번호는 특정 관리 번호로 추적되고 있으며, 심각도 점수는 측정 척도상 최고 등급인 것으로 알려졌습니다. 보안업체 Pluto Security의 분석이 악용 사실 확인의 출발점이 되었습니다.",
+        "보도에 따르면 이 결함이 담긴 npm 패키지 3개에는 아직 수정이 반영되지 않았습니다. 여기서 말하는 심각도 점수와 미패치 패키지 개수는 보안 매체와 분석 업체가 정리한 값입니다. 실제 공격이 어느 조직을 향했는지, 피해 규모가 얼마인지에 대한 확인 사항은 아직 공개되지 않았습니다. 에이전트란 스스로 여러 단계 작업을 수행하는 소프트웨어를 가리키는 말로, 명령 실행 권한이 넓은 만큼 침해 폭이 커질 수 있습니다.",
+        "UI-TARS는 바이트댄스가 공개한 도구라는 점에서, 기업 내부에서 써 본 조직은 드물지 않을 것이란 점이 이번 보도의 실질적 의미입니다. 미패치 패키지가 남아 있다는 보도는 그대로 두면 위험이 이어진다는 뜻으로 읽힙니다. 다만 악용의 구체적인 피해 사례와 규모는 확인되지 않았으므로, 지금 시점에서 필요한 조치는 자기 환경 점검이지 원인 추측이 아닙니다. 패치 일정에 대한 공식 안내가 추가로 나오는지도 지켜볼 지점입니다."
+      ],
+      "extra": "",
+      "takeaway": "최고 심각도 결함이 패치 전에 악용되기 시작했다는 점이 위험도 판단의 핵심입니다. 자기 서버의 패키지 3개 버전과 대체 사용 여부부터 확인하면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+          "kind": "news"
+        },
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+          "kind": "news"
+        },
+        {
+          "handle": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-desktop-tracking",
+      "n": 3,
+      "title": "3. 앤스로픽, Claude 데스크톱 수집 시험 철회",
+      "bullets": [
+        "문제가 된 시험은 기기를 식별하는 암호화된 지문 정보를 수집하는 방식이었습니다.",
+        "사기 방지를 목적으로 시작된 시험이라는 회사 측 설명이 알려졌습니다.",
+        "CNBC 등 여러 매체가 이 시험의 중단과 사용자 반발 과정을 보도했습니다."
+      ],
+      "body": [
+        "앤스로픽이 Claude 데스크톱 앱에서 진행하던 데이터 수집 시험을 프라이버시 반발 끝에 중단했다고 여러 매체가 전했습니다. 시험의 목적은 회사 설명대로 사기 방지였고, 방식은 기기를 식별하는 암호화된 지문 정보를 읽어가는 것이었습니다. 일부 보도는 이를 추적 도구로 지칭하며 구독 취소로 이어지는 사용자 반발을 짚었습니다. 결국 회사는 시험을 끝내고 해당 기능을 앱에서 제거한 것으로 알려졌습니다.",
+        "여기서 확인된 사실은 시험의 존재, 사기 방지라는 명목, 암호화된 지문 방식, 그리고 철회 결정까지입니다. 수집 범위가 정확히 어디까지였는지, 시험이 얼마나 오래 진행됐는지에 대한 구체적 수치는 아직 공개된 바가 없습니다. 회사가 사과와 함께 절차를 되돌렸다는 보도가 있지만, 앞으로 비슷한 시험이 어떤 절차로 검토되는지는 미확정 상태입니다. 사용자 반발이 구독 취소로 나타났다는 점도 매체 인용 사실로 읽어야 합니다.",
+        "AI 앱이 데스크톱에서 기기를 식별한다는 구조는 이번이 처음 등장한 문제가 아니라, 산업 전반의 오래된 긴장이 다시 드러난 사례로 보입니다. 사기 방지라는 목적과 사용자 동의 사이의 간극이 이번 논란의 본질이라는 평가가 자연스럽습니다. 다만 회사가 기능을 제거한 시점 이후 재발 방지 약속의 구체적 내용은 아직 확인되지 않았습니다. 관련 논의는 데스크톱 앱 업데이트 내역을 통해 추가로 확인할 수 있을 것입니다."
+      ],
+      "extra": "",
+      "takeaway": "기능 제거보다 사기 방지 명목의 검토 절차가 어떻게 바뀌는지가 신뢰 회복의 관건입니다. 데스크톱 앱 업데이트 내역과 회사의 재발 방지 안내를 비교 기준으로 삼으면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
+          "kind": "news",
+          "origin_url": "https://www.cnbc.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://finance.yahoo.com/technology/article/anthropic-axes-claude-desktop-fraud-prevention-test-amid-privacy-criticism-175927406.html",
+          "kind": "news",
+          "origin_url": "https://finance.yahoo.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.upi.com/Top_News/US/2026/12/29/anthropic-claude-privacy/2311798562677/",
+          "kind": "news",
+          "origin_url": "https://www.upi.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.briefs.co/news/anthropic-removed-device-check-code-from-claude-desktop-afte/",
+          "kind": "news",
+          "origin_url": "https://www.briefs.co"
+        }
+      ]
+    },
+    {
+      "id": "citrix-cem-breach",
+      "n": 4,
+      "title": "4. 시트릭스 CEM 고객 데이터 복사, 자격증명 교체 권고",
+      "bullets": [
+        "침해 대상은 직원 기기를 관리하는 클라우드 서비스인 Citrix Endpoint Management였습니다.",
+        "공격자가 고객 데이터를 복사했고 서비스에 저장된 비밀 정보도 위험 범위로 지목되었습니다.",
+        "회사는 연락받지 못한 조직을 포함해 모든 고객에게 자격증명 전면 교체를 권고했습니다."
+      ],
+      "body": [
+        "시트릭스가 자사 클라우드 서비스인 Citrix Endpoint Management에 공격자가 침입해 고객 데이터를 복사해 갔다고 밝혔습니다. 이 서비스는 기업이 직원 기기를 관리하는 데 쓰는 도구로, 서비스 안에는 비밀번호와 같은 민감한 정보가 저장될 수 있다는 것이 회사 설명입니다. 침해는 지난 목요일에 일어났고 회사는 월요일에 사실을 공개했습니다. 피해를 입은 일부 고객에게는 개별 안내가 이루어졌습니다.",
+        "회사가 내린 권고의 특징은 범위를 특정하지 않는다는 점입니다. 연락을 받지 못한 조직을 포함해 이 서비스에 자격증명을 설정한 모든 고객에게 전면 교체를 권고한 것입니다. 저장된 비밀 정보가 위험하다는 판단에 따른 조치로 보이지만, 실제 유출된 데이터의 종류와 규모에 대한 구체적 목록은 공개되지 않았습니다. 공격자가 어떤 경로로 들어왔는지에 대한 설명도 아직 정리된 바 없습니다.",
+        "기기 관리 서비스는 여러 조직의 접근 권한을 한곳에 모으는 구조라, 한 번 뚫리면 파급이 넓어질 수 있다는 점이 이번 사건의 배경맥락입니다. 회사 권고가 보수적인 이유도 유출 범위를 특정할 수 없기 때문으로 읽힙니다. 다만 전면 교체가 실제로 필요했는지는 피해 범위 확인이 끝나야 판단할 수 있으므로, 현재로선 권고를 예방 조치로 받아들이는 것이 맞습니다. 이용 조직은 안내에 따라 교체 작업을 서두르는 것이 순서입니다."
+      ],
+      "extra": "",
+      "takeaway": "연락받지 않은 조직까지 교체 대상으로 본 것이 권고의 실질적 의미입니다. 이 서비스에 등록한 자격증명과 API 키 목록부터 체크리스트에 넣어 두시면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+          "kind": "news"
+        },
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+          "kind": "news"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://therecord.media/citrix-cyberattack-breach-cloud",
+          "kind": "news",
+          "origin_url": "https://therecord.media"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.scworld.com/brief/citrix-reports-data-breach-in-endpoint-management-cloud-service",
+          "kind": "news",
+          "origin_url": "https://www.scworld.com"
+        }
+      ]
+    },
+    {
+      "id": "congress-ai-hearing",
+      "n": 5,
+      "title": "5. AI 기업 최고경영자 5명, 2월 의회 증언",
+      "bullets": [
+        "증언 일정은 2월로 알려졌고 보안 우려가 배경으로 짚혔습니다.",
+        "여러 지역 매체와 통신사가 같은 일정을 전하며 사실 확인이 이루어졌습니다.",
+        "의회는 인공지능 안전을 질문 주제로 삼는 것으로 보도되었습니다."
+      ],
+      "body": [
+        "주요 인공지능 기업을 이끄는 최고경영자 5명이 2월 미국 의회에 나와 증언할 예정이라고 여러 매체가 전했습니다. 지역 방송과 대형 일간지가 같은 일정을 보도해 청문 개최 자체는 교차 확인된 사실로 볼 수 있습니다. 보도들은 안전을 질문 주제로 짚었고, 일부는 커지는 보안 우려를 청문의 배경으로 꼽았습니다. 이 시점에 증언이 열린다는 점에서, 연말 연휴 사이 이어진 AI 관련 침해 소식들과 무관하지 않아 보입니다.",
+        "확인된 사실은 증언 시기가 2월, 인공지능을 주제로 한다는 점, 그리고 기업 최고경영자 5명이 대상이라는 점입니다. 출석 명단의 구성과 질문 항목의 세부 내용은 아직 공개되지 않았습니다. 매체들이 안전과 보안을 배경으로 언급하고 있지만, 이는 보도의 해석이지 의회 공식 안내로 확인된 것은 아닙니다. 증언 내용이 어떤 방향으로 이어질지는 미확정 상태로 두고 지켜볼 수밖에 없습니다.",
+        "미국 의회가 인공지능 기업 경영진을 불러 규제와 안전을 묻는 그림은 이전에도 있었고, 이번 일정은 그 흐름의 연속으로 읽힙니다. 이번 호가 전한 AI 코드 유출과 기업 침해 소식이 청문의 무게에 어떻게 반영될지가 앞으로의 관전 포인트입니다. 다만 지금은 일정과 주제만 확인된 상태라, 결과를 미리 그리는 것은 이른 판단입니다. 공식 명단과 질문 범위가 나오는 대로 다시 짚으면 충분합니다."
+      ],
+      "extra": "",
+      "takeaway": "최고경영자들이 직접 증언대에 선다는 점에서 규제 논의의 무게가 달라진 지점입니다. 출석 명단과 질문 범위 공개 소식부터 확인하면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News AI",
+          "url": "https://www.latimes.com/world-nation/story/2026-12-29/leaders-of-top-ai-companies-are-set-to-testify-before-congress-in-february-as-security-fears-grow",
+          "kind": "news",
+          "origin_url": "https://www.latimes.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://www.kshb.com/science-and-tech/artificial-intelligence/leaders-of-top-ai-companies-are-set-to-testify-before-congress-in-february",
+          "kind": "news",
+          "origin_url": "https://www.kshb.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://www.wqad.com/video/news/national/5-tech-ceos-to-testify-before-congress-on-artificial-intelligence/526-9e601d3b-24dd-43b5-ad22-ea1329e9b049",
+          "kind": "news",
+          "origin_url": "https://www.wqad.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://www.kgw.com/video/news/local/technology/congress-to-question-five-tech-ceos-on-artificial-intelligence-safety/283-a9db7062-95e2-4fa3-b188-a988446ffe50",
+          "kind": "news",
+          "origin_url": "https://www.kgw.com"
+        }
+      ]
+    },
+    {
+      "id": "ny-ag-bank-settlement",
+      "n": 6,
+      "title": "6. 뉴욕 검찰, 은행 보안 실패로 110만 달러 합의",
+      "bullets": [
+        "합의의 쟁점은 데이터 보안 조치의 실패였습니다.",
+        "합의금 규모는 110만 달러로 알려졌습니다.",
+        "뉴욕주 검찰총장실이 주도한 행정적 해결로 읽힙니다."
+      ],
+      "body": [
+        "뉴욕주 검찰총장실이 데이터 보안 조치를 제대로 갖추지 않은 은행과 110만 달러 규모의 합의를 이뤘다고 법률 매체가 전했습니다. 합의의 쟁점은 사고 이후의 배상이 아니라 보안 의무 위반 자체였다는 점이 이 사건의 특징입니다. 뉴욕주는 데이터 보안 관련 주 법률에 따라 기업에 상시 보안 조치를 요구해 왔고, 이번 합의는 그 집행 사례로 읽힙니다. 매체 보도 기준으로 합의가 성립된 사실과 규모만 확인된 상태입니다.",
+        "확인된 수치는 합의금 110만 달러 하나입니다. 위반 항목의 세부 내용, 침해로 인한 피해자 규모, 합의 이행 기한 같은 사항은 보도 요약에 나타나지 않았습니다. 합의가 법원 승인을 거쳤는지, 행정 합의로 끝났는지도 이번 보도만으로는 확정할 수 없습니다. 따라서 위반의 구체적 경위에 대한 해석은 아직 보류하는 것이 맞습니다.",
+        "AI 기업 유출 사건이 잇따르는 주간에 이 합의가 주는 메시지는, 보안 조치 실패 자체가 벌금 사유가 될 수 있다는 점입니다. 주 단위 집행이 늘어나면 기업의 보안 예산 산정 방식에도 영향이 있을 것이란 해석이 가능하지만, 이는 전망일 뿐 확인된 사실이 아닙니다. 한국 기업 입장에서도 미국 주 법 집행 동향은 사업 영향 변수가 될 수 있으므로 지켜볼 필요가 있습니다. 합의 조건의 세부 내용이 추가 공개되면 다시 살펴볼 가치가 있습니다."
+      ],
+      "extra": "",
+      "takeaway": "보안 실패 자체에 110만 달러의 대가가 매겨진 점이 준거 의무에 미칠 영향이 큽니다. 자기 조직의 데이터 보안 점검 항목에 주 집행 사례를 반영해 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://natlawreview.com/article/new-york-ag-secures-11-million-settlement-bank-over-data-security-failures",
+          "kind": "news",
+          "origin_url": "https://natlawreview.com"
+        }
+      ]
+    }
+  ],
+  "mood": {
+    "shift": "구글 코드 유출로 AI 모델 보호가 업계 공통 과제로 옮겨감",
+    "grow": "침해 후속 조치·자격증명 교체 수요가 늘 것으로 보임",
+    "caution": "미패치 패키지와 시험 운영 방식은 아직 불확실 요소로 남음",
+    "heat": "의회 증언 일정이 공개되며 규제 관심이 다시 달아오름"
+  },
+  "tips": [
+    {
+      "title": "테스트 환경 자격증명 점검",
+      "body": "구글 침해도 직원 자격증명에서 시작했으므로, 격리된 테스트 환경이라도 계정 다단계 인증과 만료 정책을 점검하는 편이 안전합니다.",
+      "via": "The Hacker News"
+    },
+    {
+      "title": "UI-TARS 사용 여부 확인",
+      "body": "바이트댄스 UI-TARS나 관련 npm 패키지를 써 본 적이 있다면 버전과 패치 상태를 확인하고, 미패치라면 서비스 노출을 끊어 두는 편이 낫습니다.",
+      "via": "BleepingComputer"
+    },
+    {
+      "title": "시트릭스 자격증명 교체",
+      "body": "Citrix Endpoint Management를 쓰는 조직은 연락 여부와 무관하게 API 키와 접근 토큰을 새로 만들고, 연결 서비스의 설정을 다시 맞춰야 합니다.",
+      "via": "Citrix 공식 안내 보도"
+    },
+    {
+      "title": "데스크톱 앱 권한 확인",
+      "body": "Claude 데스크톱 앱 논란처럼 기기 식별 정보를 읽는 앱은 권한 항목을 한 번 훑어보고, 설명 없는 수집이 보이면 문의하는 습관이 도움이 됩니다.",
+      "via": "CNBC"
+    },
+    {
+      "title": "의회 증언 일정 지켜보기",
+      "body": "2월 AI 기업 최고경영자 증언은 규제 방향의 신호로 읽을 만하므로, 명단과 질문 범위가 공개될 때 출처를 함께 확인해 두면 좋습니다.",
+      "via": "Los Angeles Times"
+    }
+  ],
+  "method": "수치는 각 회사의 발표 화면과 공식 문서, 주요 매체 보도에서 가져왔습니다. 자체 측정 벤치마크와 개인 사용량 화면의 값은 본문에 그 사실을 함께 적었으며, 이 리포트는 외부 독립 검증 전입니다.",
+  "draft": false
+}
