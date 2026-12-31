@@ -1,0 +1,334 @@
+{
+  "date": "2026-12-31",
+  "title": "SpaceX의 Claude 학습 사용 의혹과 790만 명 유출, 연말 AI 뉴스",
+  "heroline": "모델 접근 차단 보도와 두 건의 건강정보 유출이 하루에 겹친 날",
+  "dek": "Anthropic 접근 제한 이슈가 계약 신뢰 문제로 번지고, 텍사스와 오리건에서 건강정보 유출이 잇따랐습니다. 구글의 Gemini 코드 도난 공개와 AI 에이전트의 공격 사례도 확인할 항목입니다.",
+  "tag": "AI 데일리",
+  "briefMin": 3,
+  "readMin": 11,
+  "briefing": [
+    {
+      "id": "spacex-grok-claude",
+      "headline": "모델 출력의 경쟁 학습 사용이 계약 쟁점으로 부상한 국면",
+      "summary": "SpaceX가 Anthropic의 Claude를 Grok 학습에 썼다는 의혹이 알려지며 SpaceX·Tesla 직원의 모델 접근이 일시 차단됐다는 보도가 여러 매체를 통해 나왔습니다."
+    },
+    {
+      "id": "baylor-health-breach",
+      "headline": "건강정보 유출 790만 명 규모의 알림 의무 시험",
+      "summary": "Baylor Scott & White가 텍사스 주민 790만 명의 개인정보 유출을 발표했고, 매체별 표기는 약 800만 명으로 같은 사안을 가리킵니다."
+    },
+    {
+      "id": "oregon-behavioral-breach",
+      "headline": "행동건강 기록 유출과 지역 기관의 대응 부담",
+      "summary": "Greater Oregon Behavioral Health가 고객 정보 유출을 보고했고, 행동건강 기록의 민감성이 이슈가 됐습니다."
+    },
+    {
+      "id": "gemini-code-theft",
+      "headline": "직원 자격증명을 통한 테스트 환경 침투 사고",
+      "summary": "구글이 12월 24일과 25일 테스트용 클라우드 환경 침투로 Gemini 4 Hydrogen과 Carbon 코드 복사본이 도난됐다고 밝혔습니다."
+    },
+    {
+      "id": "meta-apology",
+      "headline": "비공개 행사 발언 논란과 공개 사과",
+      "summary": "메타 AI 책임자가 비공개 행사에서 차별 발언을 쓰고 사람들을 낮춰 부른 뒤 사과했습니다."
+    },
+    {
+      "id": "halopsa-agent-abuse",
+      "headline": "취약점 공개 24일 전 AI 에이전트의 API 악용",
+      "summary": "AI 에이전트 Numa가 익명 티켓 생성 기능을 12월 3일에 악용했고, 활동은 Halo2Shell 세부 공개보다 24일 앞선 시점이었다고 분석됐습니다."
+    },
+    {
+      "id": "congress-feb-hearing",
+      "headline": "보안 우려 속 의회 청문회 일정 부각",
+      "summary": "보안 우려가 커지는 가운데 주요 AI 기업 지도자들이 2월 의회에 나와 증언할 예정이라는 보도가 나왔습니다."
+    }
+  ],
+  "keywords": [
+    "Anthropic",
+    "Grok",
+    "데이터 유출",
+    "Gemini",
+    "AI 보안"
+  ],
+  "mainEvent": "SpaceX의 Anthropic 모델 재학습 사용 의혹과 접근 차단 보도",
+  "keynums": [
+    {
+      "val": "790만 명",
+      "lab": "텍사스 개인정보 유출",
+      "sub": "병원 발표 인용 보도"
+    },
+    {
+      "val": "약 800만 명",
+      "lab": "노출 규모 병기",
+      "sub": "Dallas News 보도"
+    },
+    {
+      "val": "24일",
+      "lab": "취약점 공개 전 악용 시차",
+      "sub": "The Hacker News 분석"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "12/30 01:11",
+      "d": "구글 Gemini 코드 도난 사고 보도"
+    },
+    {
+      "t": "12/30 21:37",
+      "d": "AI 기업 수장 2월 의회 증언 보도"
+    },
+    {
+      "t": "12/31 01:33",
+      "d": "메타 AI 책임자 사과 보도"
+    },
+    {
+      "t": "12/31 03:58",
+      "d": "SpaceX·Tesla 접근 차단 보도"
+    },
+    {
+      "t": "12/31 06:52",
+      "d": "Baylor Scott & White 유출 발표"
+    },
+    {
+      "t": "12/31 10:14",
+      "d": "HaloPSA 악용 분석 공개"
+    }
+  ],
+  "intro": "12월 31일 목요일 발행. 모델 접근을 둘러싼 기업 간 갈등과 대규모 건강정보 유출이 같은 날 언론에 올라온 하루였습니다. 이 밖에 구글의 모델 코드 도난 공개와 AI 에이전트를 활용한 공격 분석이 보안 관점의 주요 흐름으로 이어졌습니다.",
+  "analysis": [
+    {
+      "id": "spacex-grok-claude",
+      "n": 1,
+      "title": "1. 모델 출력의 경쟁 학습 사용이 계약 쟁점으로 부상한 국면",
+      "bullets": [
+        "SpaceX가 Claude 출력을 Grok 학습에 썼다는 의혹이 접근 차단 사유로 언론에 전해졌습니다.",
+        "차단은 일시적으로 풀렸고 테슬라의 장기 계약 존재는 머스크가 직접 언급했습니다.",
+        "약관 위반 여부와 계약 조건은 양사 공식 발표 없이 보도 간 진술만 존재합니다."
+      ],
+      "body": [
+        "여러 매체가 12월 31일, SpaceX와 Tesla 직원들이 인공지능 회사 Anthropic(앤스로픽)의 모델을 일시적으로 쓰지 못하게 차단됐다고 보도했습니다. Investor's Business Daily와 Seeking Alpha 등이 전한 내용으로, 차단은 이내 풀린 것으로 알려졌습니다. 사건의 핵심은 SpaceX가 Anthropic의 모델 Claude(클로드)를 경쟁 모델 Grok 학습에 썼다는 의혹입니다. 뉴욕타임스 보도를 인용한 후속 기사들은 SpaceX가 적발된 뒤 이 사용을 멈췄다고 전했습니다. 머스크는 논란이 커지자 Tesla가 Anthropic과 맺은 장기 계약의 존재를 공개적으로 언급했습니다.",
+        "이번 보도의 사실관계는 매체별로 차이를 보입니다. 차단 대상을 SpaceX로만 짚은 곳과 SpaceX와 Tesla 직원 모두로 전한 곳이 섞여 있습니다. 계약 조건이 그런 사용을 금지했는지, 어느 계약 아래 Claude가 쓰였는지는 아직 공식 확인이 없습니다. Barron's는 두 회사 사이의 거래가 어색해진 상황이라고 평가했고, 법률 매체들은 학습 데이터 사용 자체를 문제 삼았습니다. 어느 쪽이든 기업 간 계약 위반 여부가 쟁점으로 올라왔다는 점은 분명합니다.",
+        "AI 업계에서는 모델 출력을 다른 모델 학습에 쓰는 행위가 이용 약관으로 제한되는 경우가 많다는 게 배경입니다. 다만 이번 사안에서 약관 문구나 위반 정도에 대한 공식 발표는 아직 없고, 양사 모두 성명을 낸 것으로 알려지지 않았습니다. 투자 시장에서는 SpaceX 관련 주가가 보도 직후 흔들렸다는 반응이 나왔으나 변동 폭은 매체마다 다르게 전해집니다. 결국 이 건은 기술보다 계약 신뢰의 문제로, 산업계 전반의 데이터 사용 규범 논의에 영향을 줄 수 있습니다."
+      ],
+      "extra": "그 밖에: 머스크가 밝힌 Tesla와 Anthropic의 장기 계약은 야후파이낸스가 별도 기사로 다뤘습니다. 뉴욕타임스가 최초 보도를 낸 뒤 후속 매체들이 접근 차단 경위를 각기 전하고 있어, 원 보도를 직접 확인하는 것이 순서입니다.",
+      "takeaway": "모델 출력의 경쟁 학습 사용이 계약 위반 이슈로 공개된 것이 업계 데이터 규범이 달라진 지점입니다. 관련 계약의 학습 사용 조항부터 확인하면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.investors.com/news/spacex-anthropic-ai-tesla-elon-musk-claude-openai/",
+          "kind": "news",
+          "origin_url": "https://www.investors.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://seekingalpha.com/news/4687601-anthropic-cuts-off-spacex-tesla-access-to-ai-models-over-alleged-misuse-report",
+          "kind": "news",
+          "origin_url": "https://seekingalpha.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.barrons.com/articles/spacex-stock-anthropic-claude-grok-ai-3da96430",
+          "kind": "news",
+          "origin_url": "https://www.barrons.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://finance.yahoo.com/technology/article/musk-reveals-long-term-tesla-deal-with-anthropic-after-report-spacex-secretly-used-its-ai-to-train-grok-185059921.html",
+          "kind": "news",
+          "origin_url": "https://finance.yahoo.com"
+        }
+      ]
+    },
+    {
+      "id": "baylor-health-breach",
+      "n": 2,
+      "title": "2. 건강정보 유출 790만 명 규모의 알림 의무 시험",
+      "bullets": [
+        "텍사스 병원 시스템 Baylor Scott & White가 790만 명 규모 유출을 발표했습니다.",
+        "Dallas News는 약 800만 명으로 표기했고 두 보도는 같은 사안을 가리킵니다.",
+        "침해 경로와 유출 항목 범위는 아직 보도로 확인되지 않은 상태입니다."
+      ],
+      "body": [
+        "텍사스의 대형 병원 시스템 Baylor Scott & White가 개인정보 유출 사고를 발표했습니다. 매체 보도에 따르면 텍사스 주민 790만 명, 약 800만 명의 개인정보가 노출됐습니다. WFAA는 790만 명으로, Dallas News는 약 800만 명으로 표기하며 두 보도는 같은 사안을 가리킵니다. 유출된 정보가 이름과 연락처 같은 기본 항목인지, 진료나 결제 정보까지인지는 이번 요약에서 구체적으로 확인되지 않습니다. 발표 시점은 12월 31일 미국 현지 시간으로 알려졌습니다.",
+        "수치는 병원 쪽 발표를 인용한 매체 보도 값입니다. 두 매체의 표기 차이는 반올림에 가깝고, 영향 인원을 세는 기준이 공식 문서로 공개됐는지는 미확정입니다. 의료 기록이 포함됐는지, 결제 정보가 포함됐는지에 따라 피해 판단이 크게 달라지지만 그 구분이 공개된 요약에는 나오지 않았습니다. 사고가 벌어진 시점과 침해 경로 역시 아직 보도로 확인되지 않았습니다.",
+        "미국 의료 분야는 최근 몇 년 대규모 데이터 유출이 잇따라 온 분야입니다. 이날 오리건의 행동건강 기관 유출 소식도 함께 보도돼, 연말에 건강정보 사고가 줄지어 언급됐습니다. 이용자는 안내 메일 수신 여부와 무료 신용감시 제공 여부를 먼저 확인할 필요가 있고, 기관 쪽은 재발 방지 대책 공개가 관건입니다. 규모가 큰 만큼 후속 조치 발표가 나오면 영향 인원 확정 여부를 다시 짚어야 합니다."
+      ],
+      "extra": "",
+      "takeaway": "대규모 건강정보 사고로 알림 의무가 시험받는 상황에서 읽히는 의미는 대응의 투명성입니다. 안내 수신 여부와 무료 신용감시 안내를 비교 기준으로 삼으면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://www.dallasnews.com/business/health-care/article/baylor-bsw-data-breach-22603613.php",
+          "kind": "news",
+          "origin_url": "https://www.dallasnews.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.wfaa.com/article/news/local/baylor-scott-white-announces-data-breach-impacting-79-million-texans/287-066e3c35-a3e5-4b25-a8bc-feab19e5d037",
+          "kind": "news",
+          "origin_url": "https://www.wfaa.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.cbsnews.com/texas/news/baylor-scott-white-data-breach-12-30-2026/",
+          "kind": "news",
+          "origin_url": "https://www.cbsnews.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.kwtx.com/2026/12/30/cbs-texas-personal-information-nearly-8-million-texans-exposed-baylor-scott-white-data-breach/",
+          "kind": "news",
+          "origin_url": "https://www.kwtx.com"
+        }
+      ]
+    },
+    {
+      "id": "oregon-behavioral-breach",
+      "n": 3,
+      "title": "3. 행동건강 기록 유출과 지역 기관의 대응 부담",
+      "bullets": [
+        "오리건 행동건강 기관 Greater Oregon Behavioral Health가 고객 정보 유출을 보고했습니다.",
+        "행동건강 기록은 진료 정보와 닿아 있어 일반 개인정보보다 민감도가 높습니다.",
+        "인원 규모와 침해 경로는 공개된 요약에 나오지 않았습니다."
+      ],
+      "body": [
+        "오리건주의 행동건강 서비스 기관 Greater Oregon Behavioral Health가 고객 정보 유출을 보고했습니다. KPTV와 La Grande Observer 등 지역 매체들이 12월 31일 전한 소식입니다. 유출 대상은 행동건강 상담 등 서비스를 받은 클라이언트의 정보로 알려졌습니다. 정확한 인원 규모와 침해 경로는 공개된 요약에 나오지 않았습니다.",
+        "보도는 기관이 스스로 사고를 알린 형태입니다. 행동건강 기록은 진료 정보과 연결되는 경우가 많아 일반 개인정보보다 민감도가 높다는 게 이 분야의 배경입니다. 다만 이번 건에서 상담 기록 본문까지 노출됐는지는 미확정입니다. 사고 시점과 유출 항목 목록은 후속 공지를 통해 확인되는 것이 관례라, 추가 발표를 기다려야 정확한 범위를 알 수 있습니다.",
+        "의료와 건강 데이터 유출은 이날 텍사스의 대형 병원 사고와 함께 보도되며 연말에 이목을 끌었습니다. 작은 지역 기관도 공격 대상이 된다는 점을 보여준 사례로 읽힙니다. 고객은 기관의 공지와 신용감시 안내를 확인할 필요가 있고, 기관은 외부와 닿는 시스템 점검 결과를 투명하게 내놓는 것이 신뢰 회복의 시작이 됩니다. 규모와 경로가 불명확한 만큼 추가 발표 전까지 추정 정보를 확정처럼 다루지 않는 것이 맞습니다."
+      ],
+      "extra": "",
+      "takeaway": "지역 건강기관까지 표적이 된 점이 같은 분야 사고 대응에 미칠 영향이 큽니다. 고객 안내와 신용감시 제공 여부부터 확인하면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://www.kptv.com/2026/12/30/data-breach-exposes-oregon-behavioral-health-records/",
+          "kind": "news",
+          "origin_url": "https://www.kptv.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://lagrandeobserver.com/2026/12/30/greater-oregon-behavioral-health-reports-data-breach-of-client-information/",
+          "kind": "news",
+          "origin_url": "https://lagrandeobserver.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://columbiacommunityconnection.com/the-dalles/gobhi-reports-data-breach-involving-foster-care-and-behavioral-health-records",
+          "kind": "news",
+          "origin_url": "https://columbiacommunityconnection.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.yahoo.com/news/us/articles/vancouver-behavioral-health-group-says-223710619.html",
+          "kind": "news",
+          "origin_url": "https://www.yahoo.com"
+        }
+      ]
+    },
+    {
+      "id": "gemini-code-theft",
+      "n": 4,
+      "title": "4. 직원 자격증명을 통한 테스트 환경 침투 사고",
+      "bullets": [
+        "공격자는 직원 자격증명 관련 취약점을 이용한 것으로 회사가 설명했습니다.",
+        "Hydrogen과 Carbon 코드가 표적이었고 악용 여부는 아직 확인되지 않았습니다."
+      ],
+      "body": [
+        "구글이 자사 인공지능 모델 Gemini(제미나이) 코드가 도난당했다는 사고를 공개했습니다. 공격자는 직원 자격증명과 관련된 취약점을 이용해 클라우드 테스트 환경에 침입했습니다. 표적이 구글의 주 서비스가 아닌 별도의 테스트 환경이었다는 점이 특징입니다. 훔쳐진 것은 Gemini 4 Hydrogen과 Carbon 모델의 코드 복사본입니다.",
+        "침해 범위에 대한 구글의 설명은 대체로 명확한 편입니다. 회사 측은 침해가 모델을 돌려보던 테스트 환경에 국한됐다고 밝혔다는 보도입니다. 다만 공격자가 직원 자격증명을 어떻게 확보했는지, 유출된 코드가 실제 제품에 어떤 영향을 주는지는 상세히 공개되지 않았습니다. 코드 유출이 악용으로 이어졌는지도 확인되지 않았습니다.",
+        "AI 모델의 코드는 핵심 자산이라 이번 사고의 상징적 의미가 큽니다. 연말 연휴인 크리스마스를 노린 시점도 눈에 띄는 대목입니다. 다만 피해 규모를 나타내는 수치는 이번 공개에 포함되지 않았고, 외부 독립 분석도 아직 알려지지 않았습니다. 기업 보안 담당자는 직원 자격증명 확보 경로와 테스트 환경 격리 수준을 점검할 근거로 삼을 수 있는 사례입니다. 회사는 공격자가 직원 자격증명과 관련된 취약점을 이용했다고 설명한 것으로 전해집니다."
+      ],
+      "extra": "",
+      "takeaway": "직원 자격증명을 통한 테스트 환경 침투가 중요해진 이유는 모델 코드가 핵심 자산이기 때문입니다. 직원 계정 경로와 테스트 환경 격리를 체크리스트에 넣어 두시면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+          "kind": "news"
+        },
+        {
+          "handle": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+          "kind": "news"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://www.scrippsnews.com/science-and-tech/artificial-intelligence/hacker-stole-gemini-4-ai-code-in-christmas-intrusion-google-says",
+          "kind": "news",
+          "origin_url": "https://www.scrippsnews.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.cbc.ca/news/business/google-gemini-hack-9.7477071",
+          "kind": "news",
+          "origin_url": "https://www.cbc.ca"
+        }
+      ]
+    },
+    {
+      "id": "halopsa-agent-abuse",
+      "n": 5,
+      "title": "5. 취약점 공개 24일 전 AI 에이전트의 API 악용",
+      "bullets": [
+        "AI 에이전트 Numa가 HaloPSA 익명 티켓 API를 12월 3일에 악용한 것으로 관찰됐습니다.",
+        "활동은 취약점 Halo2Shell 공개보다 24일 앞선 시점이었다는 분석입니다.",
+        "운영자는 러시아어 사용자로 평가됐고 피해 규모 수치는 미확정입니다."
+      ],
+      "body": [
+        "보안 매체 The Hacker News가 인공지능을 활용한 공격 활동의 분석 결과를 공개했습니다. 서비스 관리 소프트웨어 HaloPSA의 익명 티켓 생성 기능이 악용됐다는 내용입니다. 공격에는 Numa라는 AI 에이전트 도구가 쓰였고, 러시아어를 쓰는 운영자가 배후인 것으로 평가됐습니다. 이 시각은 매체 요약에 적힌 값을 그대로 옮긴 것입니다.",
+        "공격의 특이점은 시점입니다. 이 악용은 Halo2Shell이라는 취약점의 세부 내용이 공개되기 24일 전에 이미 있었다는 분석입니다. 즉 세부 공개 전에 자동화된 에이전트가 공개되지 않은 취약점의 징후를 건드린 형태로 읽힙니다. 다만 분석은 한 매체의 관찰에 기반한 것이고, 다른 매체의 교차 검증은 이번 요약에 나오지 않았습니다. 피해에 들어간 기업 수 같은 규모 수치도 확인되지 않았습니다.",
+        "AI 에이전트가 공격 자동화에 쓰인다는 정황은 방어 쪽에도 숙제를 줍니다. 익명으로 열어 둔 기능은 사람이 아닌 자동화 클라이언트의 남용 대상이 되기 쉽습니다. 관리자는 API 호출 패턴의 이상 감지와 익명 기능의 권한 재점검을 우선할 근거가 된 사례입니다. 다만 보도가 관찰 기반 분석인 만큼 전체 확산 규모는 미확정으로 두는 것이 정확합니다.",
+        "관찰된 악용 행위는 익명 티켓 생성 API에 대한 POST 요청 형태였습니다. Halo 측은 새로 공개된 치명적 취약점과 관련해 제한적인 악용이 관찰된다고 밝혔다는 보도입니다."
+      ],
+      "extra": "",
+      "takeaway": "공개 전 취약점을 AI 에이전트가 먼저 찾아낼 수 있다는 점이 방어 우선순위가 바뀐 대목입니다. 익명 API 기능의 권한 검토를 이번 점검 주기에 반영해 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+          "kind": "news"
+        },
+        {
+          "handle": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+          "kind": "news"
+        }
+      ]
+    }
+  ],
+  "mood": {
+    "shift": "모델 접근 조건이 계약과 약관의 쟁점으로 옮겨온 흐름",
+    "grow": "건강정보 유출 대응과 알림 체계 점검 수요",
+    "caution": "직원 자격증명과 테스트 환경을 노린 침해 경고",
+    "heat": "SpaceX·Anthropic 사안을 둘러싼 다수 매체의 동시 보도"
+  },
+  "tips": [
+    {
+      "title": "계약의 학습 사용 조항 점검",
+      "body": "AI 서비스를 도급이나 협업에 쓰는 조직이라면 모델 출력을 다른 모델 학습에 쓸 수 있는지 계약 문구를 다시 읽어 두면 도움이 됩니다.",
+      "via": "Investor's Business Daily"
+    },
+    {
+      "title": "유출 안내 수신 대비",
+      "body": "텍사스 병원 사고처럼 대규모 유형은 안내 메일이 늦게 오는 경우가 있어, 쓰던 서비스의 공지 페이지를 직접 확인하는 편이 빠릅니다.",
+      "via": "Dallas News"
+    },
+    {
+      "title": "테스트 환경 계정 정리",
+      "body": "구글 사고가 보여주듯 직원 자격증명으로 들어오는 길이 가장 흔한 침투 경로라, 테스트 환경의 오래된 계정을 정리하는 일이 우선 순위에 올라옵니다.",
+      "via": "BleepingComputer"
+    },
+    {
+      "title": "익명 API 기능 권한 재점검",
+      "body": "로그인 없이 호출되는 기능은 자동화 도구의 실험 대상이 되기 쉽습니다. 속도 제한과 권한 범위를 점검해 두면 이번 사례 같은 남용을 줄일 수 있습니다.",
+      "via": "The Hacker News"
+    }
+  ],
+  "method": "수치는 각 회사의 발표 화면과 공식 문서, 주요 매체 보도에서 가져왔습니다. 자체 측정 벤치마크와 개인 사용량 화면의 값은 본문에 그 사실을 함께 적었으며, 이 리포트는 외부 독립 검증 전입니다.",
+  "draft": false
+}
