@@ -2168,7 +2168,13 @@ def _fill_missing_summaries(briefing: list, analysis: list) -> int:
         if _text(b.get("summary") or b.get("dek")):
             continue
         a = by_id.get(str(b.get("id") or ""))
-        if a is None and i < len(analysis or []) and isinstance(analysis[i], dict):
+        # P64: 위치 폴백은 id가 비어 있을 때만 쓴다. id가 있는데
+        # analysis에 없으면 단신이라, 같은 위치의 analysis는 다른
+        # 이야기다 (2026-12-30호 실측: 중간 단신 google-gemini-
+        # crypto-ban summary에 뒤 분석 ny-ag-bank-settlement의
+        # 불릿이 들어갔다).
+        if a is None and not _text(b.get("id")) \
+                and i < len(analysis or []) and isinstance(analysis[i], dict):
             a = analysis[i]
         if a is None:
             continue
