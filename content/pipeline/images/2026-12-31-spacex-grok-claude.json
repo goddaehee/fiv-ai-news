@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-31",
+  "analysis": "spacex-grok-claude",
+  "title": "1. 모델 출력의 경쟁 학습 사용이 계약 쟁점으로 부상한 국면",
+  "src": "/img/2026-12-31/spacex-grok-claude-02e99012.webp",
+  "model": "media.image_gen",
+  "prompt": "Abstract editorial illustration, 16:9 wide composition. Two large translucent geometric orbs facing each other across a narrow glass gate, one orb emitting a patterned stream of light that the other orb absorbs and mirrors, the gate half-closed with a thin red barrier line between them. Flat vector style, deep navy background, cream, teal and muted red accents, subtle grain. No text, no numbers, no letters, no logos, no people, no human faces, no charts.",
+  "prompt_hash": "02e99012",
+  "alt": "유리 관문을 사이에 두고 두 개의 반투명 구가 빛의 패턴을 주고받는 추상 일러스트"
+}

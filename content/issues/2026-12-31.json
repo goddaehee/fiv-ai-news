@@ -138,6 +138,15 @@
           "kind": "news",
           "origin_url": "https://finance.yahoo.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-31/spacex-grok-claude-02e99012.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "유리 관문을 사이에 두고 두 개의 반투명 구가 빛의 패턴을 주고받는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -181,6 +190,15 @@
           "url": "https://www.kwtx.com/2026/12/30/cbs-texas-personal-information-nearly-8-million-texans-exposed-baylor-scott-white-data-breach/",
           "kind": "news",
           "origin_url": "https://www.kwtx.com"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-31/baylor-health-breach-7e4674ed.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "금이 간 반투명 돔 안에서 의료 십자가가 빛나고 작은 점들이 틈으로 빠져나가는 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     },
@@ -226,6 +244,15 @@
           "kind": "news",
           "origin_url": "https://www.yahoo.com"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-31/oregon-behavioral-breach-50b9a2d3.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "금이 간 유리 방패 안에 보라색 물결이 담기고 조각이 틈으로 빠져나가는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -267,6 +294,15 @@
           "kind": "news",
           "origin_url": "https://www.cbc.ca"
         }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-31/gemini-code-theft-3f590316.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "큰 황금 열쇠가 유리 돔의 옆문을 열고 안에 기하 도형이 떠 있는 추상 일러스트",
+          "width": 1200,
+          "height": 675
+        }
       ]
     },
     {
@@ -297,6 +333,15 @@
           "handle": "The Hacker News",
           "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
           "kind": "news"
+        }
+      ],
+      "images": [
+        {
+          "src": "/img/2026-12-31/halopsa-agent-abuse-c4e906dd.webp",
+          "caption": "AI 생성 일러스트 (실제 사진 아님)",
+          "alt": "케이블을 뻗은 작은 기계 구가 티켓 투입구 벽을 건드리고 한 칸이 붉게 깨진 추상 일러스트",
+          "width": 1200,
+          "height": 675
         }
       ]
     }
