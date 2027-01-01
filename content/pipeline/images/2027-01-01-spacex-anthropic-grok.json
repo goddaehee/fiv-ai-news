@@ -1,0 +1,10 @@
+{
+  "date": "2027-01-01",
+  "analysis": "spacex-anthropic-grok",
+  "title": "6. 경쟁 모델을 사내 봇에 쓴다는 이중 구조",
+  "src": "/img/2027-01-01/spacex-anthropic-grok-33243062.webp",
+  "model": "media.image_gen",
+  "prompt": "Abstract editorial illustration, 16:9 wide composition. A large empty translucent speech-bubble shape in the center powered by a smaller glowing amber core nested inside it, a thin cable connecting the inner core to a separate teal orb outside the bubble, suggesting a borrowed engine inside. Flat vector style, deep navy background, cream, teal, amber and muted red accents, subtle grain. No text, no numbers, no letters, no logos, no people, no human faces, no charts.",
+  "prompt_hash": "33243062",
+  "alt": "큰 말풍선 안에 황금빛 핵심이 들어 있고 바깥 청록 구와 케이블로 이어진 추상 일러스트"
+}
