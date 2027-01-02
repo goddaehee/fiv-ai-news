@@ -1,0 +1,376 @@
+{
+  "date": "2027-01-02",
+  "title": "AI 녹음 앱 유출·Claude 데이터 전송·중국 AI 법안: 1월 2일 안보·규제 뉴스",
+  "heroline": "새해 첫 평일, 개인정보 유출과 규제 법안이 뉴스 흐름을 잡음",
+  "dek": "Plaud 녹음 데이터 유출 공개, Anthropic의 사기 방지 업체 데이터 전송, 중국 초안 법안과 뉴욕 AI 안전법 시행이 같은 날 이어짐",
+  "tag": "ai-daily",
+  "briefMin": 3,
+  "readMin": 10,
+  "briefing": [
+    {
+      "id": "plaud-breach",
+      "headline": "Plaud 녹음·전사본·AI 요약 데이터 유출 공식 확인",
+      "summary": "AI 녹음 기기 업체 Plaud가 일부 고객의 녹음, 전사본, AI 요약 접근을 공식 인정했으나 사고 경로와 범위 수치는 미공개. 여러 매체가 같은 날 보도하며 이슈가 확산됐다."
+    },
+    {
+      "id": "anthropic-sift",
+      "headline": "Claude 대화 제목 2년간 Sift 전송 사과",
+      "summary": "Anthropic이 동의 절차 없이 Claude 대화 제목을 2년간 사기 탐지 업체 Sift에 전송했다고 인정하고 사과했다. 대화 본문은 전송되지 않았다고 밝혔다."
+    },
+    {
+      "id": "china-ai-law",
+      "headline": "중국 AI 통제 초안 법안 공개, 인간 통제 명시",
+      "summary": "중국이 AI를 인간 통제 아래 두는 초안 법안을 공개했다. 극단적 위험 억제 명목의 엄격한 통제와 위험 모델 폐기 명령 가능성, 대외 제재 대응 조항이 담겼다."
+    },
+    {
+      "id": "ny-raise-law",
+      "headline": "뉴욕 AI 안전법 시행, 72시간 사고 보고 의무",
+      "summary": "뉴욕 RAISE법이 1월 1일부로 시행됐다. 대형 모델 개발사는 중대 안전 사고를 72시간 내 보고해야 하며 OpenAI, Anthropic, Google, Meta 등이 적용 대상이다."
+    },
+    {
+      "id": "lithuania-portal-breach",
+      "headline": "리투아니아 정부 포털 290만 명 정보 유출",
+      "summary": "리투아니아 정부 포털 가입자 약 290만 명의 데이터가 해킹으로 탈취된 것으로 보도됐다. 단일 매체 보도라 교차 확인이 제한적이며 정부 공식 발표는 확인이 필요하다."
+    },
+    {
+      "id": "grok5-beta",
+      "headline": "Grok 5 베타 공개, 지능 지수 60점 기록",
+      "summary": "xAI의 Grok 5가 베타로 공개됐다. Artificial Analysis 지능 지수 60점으로 Anthropic과 OpenAI 모델에 이은 순위라는 보도가 나왔으나 최종 성능은 변동 가능하다."
+    }
+  ],
+  "keywords": [
+    "Plaud",
+    "Anthropic",
+    "Sift",
+    "RAISE법",
+    "중국 AI 법안",
+    "Grok 5"
+  ],
+  "mainEvent": "Plaud 데이터 유출 확인과 잇단 AI 개인정보·규제 뉴스",
+  "keynums": [
+    {
+      "val": "72시간",
+      "lab": "사고 보고 기한",
+      "sub": "뉴욕 RAISE법"
+    },
+    {
+      "val": "2년",
+      "lab": "데이터 전송 기간",
+      "sub": "Anthropic 발표"
+    },
+    {
+      "val": "290만 명",
+      "lab": "유출 대상 사용자",
+      "sub": "리투아니아 정부 포털"
+    },
+    {
+      "val": "60점",
+      "lab": "지능 지수",
+      "sub": "Grok 5 베타"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "01/01 16:47",
+      "d": "중국 AI 법안 관련 보도"
+    },
+    {
+      "t": "01/01 20:00",
+      "d": "뉴욕 RAISE법 시행 보도"
+    },
+    {
+      "t": "01/02 00:31",
+      "d": "Plaud 유출 공개 보도"
+    },
+    {
+      "t": "01/02 06:02",
+      "d": "뉴욕 AI 안전법 로이터 보도"
+    },
+    {
+      "t": "01/02 06:23",
+      "d": "Plaud 유출 추가 보도"
+    },
+    {
+      "t": "01/02 08:47",
+      "d": "리투아니아 포털 유출 보도"
+    }
+  ],
+  "intro": "1월 2일 토요일 발행. 새해 첫 AI 뉴스 흐름은 개인정보 유출과 규제가 주도했습니다. Plaud의 녹음 데이터 유출 확인, Anthropic의 외부 업체 데이터 전송, 중국 초안 법안과 뉴욕 AI 안전법 시행이 하루 안에 겹쳐 나왔습니다.",
+  "analysis": [
+    {
+      "id": "plaud-breach",
+      "n": 1,
+      "title": "1. 녹음·전사본·AI 요약이 함께 노출된 사고 구조",
+      "bullets": [
+        "Plaud가 일부 고객의 녹음·전사본·AI 요약에 접근이 있었다고 공식 밝힘.",
+        "여러 매체가 같은 날 사실 확인 보도를 내놓으며 확산 속도가 빠름.",
+        "유출 범위와 경로에 대한 세부 수치는 아직 공개되지 않은 상태."
+      ],
+      "body": [
+        "AI 녹음 기기 업체 Plaud가 데이터 유출 사고를 공식 확인했습니다. 이번 사고에서 일부 고객의 녹음 파일, 이를 글로 옮긴 전사본, 그리고 AI가 만든 요약까지 접근됐다고 밝혔습니다. 여러 매체가 같은 날 이 내용을 보도하면서 사실상 당일 최대 이슈가 되었습니다. 회사는 유출 사실 자체를 인정했지만, 사고 경로나 침해 범위에 대한 구체적 수치는 아직 공개하지 않았습니다.",
+        "이 사고가 다른 일반 유출과 다른 점은 노출된 데이터의 성격입니다. 녹음·전사본·AI 요약은 회의 내용과 개인 발언이 그대로 담긴 자료라서, 계정 정보 유출보다 실질 피해가 클 수 있습니다. 보도는 일부 고객만 영향을 받았다고 전하지만, 정확한 기준과 분모는 확인되지 않았습니다. 회사가 밝힌 내용을 경계로 삼아야 하고, 외부 조사 결과는 아직 나오지 않은 상태입니다.",
+        "이번 사고는 AI 요약 기능이 달린 기기의 데이터 처리 경로에 대한 경각심을 다시 세웠습니다. 다만 침해 경위와 피해 규모는 미확정이므로, 추가 공개 내용을 기다려 사태를 판단해야 합니다. 녹음 기기를 쓰는 조직이라면 민감 회의 녹음의 보관 정책을 점검할 시점입니다.",
+        "여러 매체가 독자적으로 같은 내용을 확인 보도했다는 점은 유출 사실 자체의 신뢰도를 높여 줍니다. 녹음 파일과 전사본, AI 요약이 하나의 처리 흐름에서 만들어지고 보관된다는 구조상, 한 번의 접근으로 세 종류 데이터가 동시에 노출될 수 있음을 보여줍니다. AI 요약은 원문을 압축한 형태라도 핵심 내용이 남아 있어, 요약만 노출돼도 정보 유출의 실질 효과는 크다는 점을 짚어 둘 필요가 있습니다. 보도가 '일부 고객'이라고 표현한 만큼 전체 사용자 가운데 영향 비중은 후속 발표에서 확인돼야 합니다. 경위가 밝혀지기 전에는 내부 접근인지 외부 침해인지 구분조차 어렵다는 점도 현재 공개 수준의 한계입니다. 이런 사고가 확인되는 순간 조직 입장에서는 어떤 회의가 녹음돼 있었는지부터 점검하는 순서가 자연스럽게 됩니다. 사후 대응이 아니라 사전 보관 기준이 피해 폭을 가른다는 점이 이번 사례가 주는 실질 교훈으로 남습니다."
+      ],
+      "extra": "",
+      "takeaway": "녹음·전사·AI 요약이 한꺼번에 노출된 점이 일반 계정 유출과 다른 위험 수준을 만듭니다. 플라우드 기기 쓰는 조직은 민감 회의 녹음 보관 기준부터 확인하면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://9to5mac.com/2027/01/01/plaud-discloses-data-breach-says-recordings-transcriptions-and-ai-summaries-were-accessed/",
+          "kind": "news",
+          "origin_url": "https://9to5mac.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.digitaltrends.com/computing/plaud-data-breach-private-recordings/",
+          "kind": "news",
+          "origin_url": "https://www.digitaltrends.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/",
+          "kind": "news",
+          "origin_url": "https://www.engadget.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://9to5google.com/2027/01/01/plaud-says-data-breach-compromised-user-recordings-and-ai-transcripts/",
+          "kind": "news",
+          "origin_url": "https://9to5google.com"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-sift",
+      "n": 2,
+      "title": "2. 대화 제목 2년간 사기 방지 업체 전송",
+      "bullets": [
+        "Anthropic이 Claude 대화 제목을 2년간 Sift에 전송했다고 밝힘.",
+        "전체 대화 본문은 전송되지 않았다고 회사가 설명.",
+        "위치 데이터 공유 논란까지 겹치며 사과 성명이 나옴."
+      ],
+      "body": [
+        "Anthropic이 Claude 사용자 데이터 일부를 외부 업체에 보낸 사실을 인정하고 사과했습니다. 회사 설명에 따르면 일부 사용자 데이터가 사기 탐지 업체 Sift에 전송됐으며, 이 과정이 사용자 동의 절차를 제대로 거치지 않은 것으로 드러났습니다. 대화 제목이 전송 대상이었고 대화 본문은 넘어가지 않았다고 밝혔습니다. Business Insider 보도는 전송 기간이 2년에 걸쳤다고 전했습니다.",
+        "논란이 커진 지점은 데이터 성격과 기간입니다. 대화 제목만으로도 사용자가 무엇을 Claude에 물었는지 윤곽이 드러날 수 있어, 본문 미전송이라는 설명이 안심 근거가 되기는 어렵습니다. 2년이라는 기간은 자칫 단기 오류가 아니라 상시 처리 구조였다는 해석의 여지를 남깁니다. 회사가 사과와 재발 방지를 함께 발표했지만, 제3자 검증 결과는 아직 공개되지 않았습니다.",
+        "AI 채팅 서비스의 데이터가 운영·보안 목적으로 어디까지 흘러가는지를 묻는 사안입니다. 다만 이번 전송이 실제 피해로 이어졌는지는 미확정입니다. Claude를 업무에 쓰는 조직은 개인정보 처리 위탁 문서의 수신자 목록을 다시 들여다볼 필요가 있습니다.",
+        "전송된 상대가 사기 탐지 업체였다는 점에서, 이 흐름은 보안 목적의 데이터 처리가 동의 절차와 어떻게 충돌하는지를 보여줍니다. 회사가 '의도치 않게' 전송됐다고 표현했지만, 문제가 2년간 지속됐다는 점은 내부 점검이 그 기간 동안 이를 발견하지 못했다는 뜻이기도 합니다. 제목만 넘어갔다는 설명은 이후 제기된 논란의 초점이 본문 유무보다 동의에 있다는 사실을 드러냅니다. Sift 같은 사기 방지 업체는 거래 이상 징후를 잡는 목적으로 데이터를 다루는데, 그 용도가 대화 제목 수집과 어디까지 맞닿는지는 사용자 입장에서 알기 어려웠던 부분입니다. 위치 데이터 공유 논란이 같은 시기에 겹치면서 회사의 데이터 처리 전반에 대한 신뢰 문제로 번진 측면이 있습니다. 이번 건이 실제 피해로 이어졌다는 증거는 아직 없다는 점을 전제로 하더라도, 처리 위탁 실태 점검의 필요성은 분명해졌습니다. 개인정보를 다루는 AI 서비스라면 수탁 업체 목록 점검을 정기 점검 항목으로 두는 것이 이번 사례의 직접 교훈입니다."
+      ],
+      "extra": "그 밖에: 관련 보도 중에는 위치 데이터 공유 논란도 함께 거론됐습니다. 회사가 사과 성명을 낸 배경에 두 가지 사안이 겹쳐 있다는 점이 여러 매체 보도에서 확인됩니다.",
+      "takeaway": "대화 제목이라도 2년간 계속 전송됐다는 점이 동의 절차 실패의 핵심으로 읽힙니다. Claude를 업무에 쓰는 조직은 데이터 수탁 업체 목록을 계약서에 반영해 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/",
+          "kind": "news",
+          "origin_url": "https://www.engadget.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.businessinsider.com/anthropic-collected-sent-user-data-to-vendor-for-2-years-2026-12",
+          "kind": "news",
+          "origin_url": "https://www.businessinsider.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://shattered.io/claude-chat-titles-sift-anthropic-since-2024-zero-full-chats-jan-2/",
+          "kind": "news",
+          "origin_url": "https://shattered.io"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.forbes.com/sites/joetoscano1/2027/01/01/anthropic-says-it-sent-chat-titles-other-data-to-fraud-vendor-sift/",
+          "kind": "news",
+          "origin_url": "https://www.forbes.com"
+        }
+      ]
+    },
+    {
+      "id": "china-ai-law",
+      "n": 3,
+      "title": "3. 위험 모델 폐기 명령까지 담긴 통제 법안",
+      "bullets": [
+        "중국이 AI를 인간 통제 아래 두는 초안 법안을 공개.",
+        "극단적 위험 억제 명목의 엄격한 통제 조항 포함.",
+        "Gizmodo는 위험 모델 폐기 명령 가능성도 전함."
+      ],
+      "body": [
+        "중국이 인공지능을 인간의 통제 아래 두는 내용의 초안 법안을 공개했습니다. 법안은 극단적 위험을 억제한다는 명목으로 엄격한 통제 수단을 담고 있으며, 위험하다고 판단된 모델에 대해서는 당국이 폐기까지 명령할 수 있다는 해석이 보도에서 나왔습니다. 외국의 제재에 대응하는 조항도 법안에 포함된 것으로 알려졌습니다. 초안 단계라 확정 조항은 앞으로 바뀔 수 있습니다.",
+        "핵심은 인간 통제 원칙을 법률 문언으로 명시했다는 점입니다. 그동안 각국이 AI 안전 원칙을 선언 수준에서 다뤘다면, 이번 초안은 위험 모델 처리 같은 강제 수단을 법안에 직접 넣었습니다. 다만 어느 수준의 모델이 폐기 대상이 되는지, 판단 기준이 누구에게 있는지는 초안 문언 확정을 기다려야 알 수 있습니다. 초안이 통과되기까지 수정 가능성도 열려 있습니다.",
+        "규제 방향이 미국·유럽과 다른 중국식 경로를 보여준다는 점에서 영향이 큽니다. 다만 아직 초안이라 국제 비교는 시기상조입니다. 국내 기업 중 중국 시장용 AI 서비스를 내놓는 곳이라면 확정 조항의 위험 모델 기준을 비교 기준으로 삼으면 됩니다.",
+        "이번 초안이 위험 모델 폐기 같은 강제 수단을 명문화했다는 점은, 규제가 모델 배출물이 아니라 모델 자체를 향한다는 차이를 만듭니다. LA 타임스는 이 법안을 극단적 위험 억제 명목의 엄격한 통제로 전했고, 그 통제의 수단이 폐기 명령까지 포함하는지가 초안의 강도를 가르는 지점입니다. 안전 원칙을 선언하는 수준을 넘어 국가가 모델 존속 여부를 결정하는 구조는, 기존 미국·유럽 규제와 비교할 때 가장 두드러진 차이로 지목됩니다. 외국 제재에 대응하는 조항까지 담겼다는 보도는 이 법안이 기술 통제와 통상 대응을 함께 노린 문서임을 보여줍니다. 어느 수준의 모델이 위험 판정 대상이 되는지에 따라 폐기 조항의 실질 효력이 크게 달라지기 때문에, 확정 문언에 대한 후속 확인이 관건입니다. 중국 시장용 서비스를 준비하는 기업이라면 초안 단계에서부터 위험 기준 관련 조항을 추적하는 것이 리스크 관리의 기본이 됩니다. 법안이 확정되기 전까지 보도된 해석은 참고선으로만 삼고, 문언 확정 후 국제 비교를 다시 해야 한다는 점을 유지할 필요가 있습니다."
+      ],
+      "extra": "",
+      "takeaway": "위험 모델 폐기 명령을 법안에 담은 점이 규제 강도에서 읽히는 의미는 국가가 모델 존속 자체를 통제한다는 것입니다. 중국 시장 진출 검토 팀은 확정 조항의 위험 기준을 체크리스트에 넣어 두시면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News AI",
+          "url": "https://www.latimes.com/world-nation/story/2027-01-01/china-calls-for-strict-controls-on-ai-to-curb-extreme-risks-in-new-draft-law",
+          "kind": "news",
+          "origin_url": "https://www.latimes.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://gizmodo.com/chinas-draft-ai-law-would-let-beijing-order-dangerous-models-destroyed-2000859421",
+          "kind": "news",
+          "origin_url": "https://gizmodo.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://www.gizmotimes.com/news/efteling-data-breach-visitor-contact-data-netherlands/61810",
+          "kind": "news",
+          "origin_url": "https://www.gizmotimes.com"
+        }
+      ]
+    },
+    {
+      "id": "ny-raise-law",
+      "n": 4,
+      "title": "72시간 안에 중대 사고를 보고하는 의무",
+      "bullets": [
+        "뉴욕 RAISE법이 1월 1일부로 시행.",
+        "개발사는 중대 안전 사고를 72시간 내 보고.",
+        "OpenAI·Google·Meta 등 주요 업체가 적용 대상."
+      ],
+      "body": [
+        "미국 뉴욕주의 AI 안전법(RAISE법)이 1월 1일부로 시행됐습니다. 이 법은 대형 모델을 만드는 개발사에게 중대한 안전 사고를 72시간 안에 보고하도록 의무화합니다. 적용 대상에는 OpenAI, Anthropic, Google, Meta 등 주요 AI 기업이 포함된다는 보도가 나왔습니다. 로이터는 개발사의 중대 사고 보고 의무를 이 법의 핵심으로 짚었습니다.",
+        "72시간이라는 기한은 사고 파악과 보고 체계를 상시 준비해야 한다는 뜻입니다. 기존 자율 안전 서약과 달리 시한이 법에 명시되므로, 미보고 자체가 법적 문제로 이어질 수 있습니다. 다만 중대 사고의 정의, 보고 양식, 예외 사항 같은 집행 세부는 시행 이후 안내가 뒤따를 것으로 보입니다. 주 경계를 넘는 서비스에 어떻게 적용되는지도 아직 불확실합니다.",
+        "주 단위 규제가 사실상 시작됐다는 점에서 영향이 큽니다. 여러 주가 비슷한 법을 들고 나오면 개발사는 주별 보고 체계를 따로 만들어야 합니다. 뉴욕 사용자를 둔 국내 AI 서비스 사업자는 72시간 기한에 맞춘 사고 대응 절차를 반영해 두면 됩니다.",
+        "CNBC는 이 법의 적용 대상에 OpenAI, Anthropic, Google, Meta 등 주요 업체가 포함된다고 보도해, 사실상 미국 대형 개발사 전반이 규제권 아래 들어왔다는 그림을 그렸습니다. 72시간 기한은 사고 인지 시점부터 흐르는 만큼, 개발사는 사고 분류 기준과 내부 승인 절차까지 포함한 보고 파이프라인을 미리 갖춰야 합니다. 기존 안전 서약이 파기해도 법적 제약이 없었다면, 이 법 아래에서는 미보고 자체가 집행 사유가 될 수 있다는 점이 실질적 변화입니다. 경제타임스 보도는 이 법의 핵심을 중대 사고 보고 의무로 짚으면서, 사고 정의와 보고 양식 같은 세부가 시행의 관건이 될 것임을 시사합니다. 주 단위 시행이 시작되면서 다른 주가 유사 법안을 볼 때 기준을 상호 비교하는 일이 뒤따를 가능성이 높아 보입니다. 개발사 입장에서는 주별 상이한 요건을 하나의 대응 체계로 정리하는 작업이 규제 대응의 첫 단계가 됩니다. 뉴욕 이용자가 있는 국내 사업자 역시 72시간 기한을 절차 문서에 반영해 두면 첫 대응 지연을 줄일 수 있습니다."
+      ],
+      "extra": "그 밖에: 같은 날 보도에서는 뉴욕의 새 법이 AI뿐 아니라 소셜미디어와 보험 분야의 새 규정과 함께 시행됐다고 전합니다. 연쇄 규제 시동이라는 맥락에서 읽힙니다.",
+      "takeaway": "72시간 보고 의무가 법 문언으로 굳어진 점이 자율 서약과 달라진 대목입니다. 뉴욕 이용자가 있는 국내 사업자는 사고 대응 절차에 72시간 기한을 반영해 두면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "reuters.com",
+          "url": "https://www.reuters.com/legal/litigation/new-yorks-ai-safety-law-takes-effect-requiring-developers-report-critical-2027-01-01/",
+          "kind": "news"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+          "kind": "news",
+          "origin_url": "https://www.cnbc.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://m.economictimes.com/tech/artificial-intelligence/new-yorks-ai-safety-law-takes-effect-requiring-developers-to-report-critical-incidents-within-72-hours/articleshow/137222587.cms",
+          "kind": "news",
+          "origin_url": "https://m.economictimes.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://see.news/new-york-enforces-landmark-ai-law-requiring-report-of-critical-safety-incidents-within-72-hours",
+          "kind": "news",
+          "origin_url": "https://see.news"
+        }
+      ]
+    },
+    {
+      "id": "lithuania-portal-breach",
+      "n": 5,
+      "title": "5. 정부 포털 290만 명 데이터 유출",
+      "bullets": [
+        "리투아니아 정부 포털 사용자 290만 명 데이터가 유출.",
+        "해커가 사용자 정보를 가져간 것으로 보도.",
+        "공식 대응 수위와 경로는 추가 공개가 필요."
+      ],
+      "body": [
+        "리투아니아 정부 포털에서 사용자 약 290만 명의 데이터가 해커에게 넘어간 사고가 보도됐습니다. 유출 대상은 포털 가입자 정보로 알려졌으며, 해킹을 통한 탈취로 전해졌습니다. 단일 매체 보도라 교차 확인은 아직 제한적입니다. 리투아니아 정부의 공식 발표 내용은 후속 보도로 확인돼야 합니다.",
+        "290만 명이라는 규모는 리투아니아 인구와 견줘도 큰 비중이어서, 정부 서비스 전반의 영향이 예상됩니다. 다만 이 수치는 보도에서 제시된 값이고, 어떤 정보 항목이 포함됐는지는 아직 명확하지 않습니다. 유출 경로와 피해 성격에 대한 공식 조사 결과는 미확정입니다.",
+        "정부 포털처럼 집중된 대상의 유출은 공공 온라인 서비스의 구조적 위험을 다시 보여줍니다. 다만 경위가 불확실한 만큼 영향 범위 추정은 신중해야 합니다. 국내 공공 서비스 담당자는 이번 사고를 대규모 계정 유출 대응 시나리오의 비교 기준으로 삼으면 됩니다.",
+        "해커들이 이 정부 포털 사용자 데이터를 가져갔다는 보도는 두 매체에서 같은 수치를 전하고 있어, 290만 명이라는 규모 자체는 서로 일치합니다. 해킹을 통한 탈취로 전해지지만, 침해 경로가 외부 공격인지 내부 경로인지는 공개된 정보만으로 판단할 수 없습니다. 정부 포털은 주민이 다양한 공공 서비스를 하나의 계정으로 쓰는 경우가 많아, 유출 항목에 따라 파급이 서비스 전반으로 번질 수 있습니다. 단일 국가의 대규모 공공 유출 사례는 다른 나라 공공 서비스 담당자에게도 유사 시나리오의 참고 자료가 됩니다. 티켓 판매 등 서비스가 계속 유지됐는지 여부 같은 운영 측 정보는 이번 보도에서 확인되지 않았습니다. 290만이라는 수치는 보도에서 제시된 값이므로, 정부 측 공식 발표가 나오기 전까지 등록자 수 정의와 집계 기준은 열어 둬야 합니다. 영향 범위를 추정하기 전에 어떤 정보 항목이 넘어갔는지가 가장 먼저 확인돼야 할 사항이고, 그 결과에 따라 재발급·비밀번호 초기화 같은 후속 조치 수위가 달라집니다."
+      ],
+      "extra": "",
+      "takeaway": "정부 포털 290만 명 유출은 공공 서비스 집중 대상의 구조적 위험이 중요해진 이유가 됩니다. 공공 서비스 보안 담당자는 대규모 계정 유출 대응 시나리오를 비교 기준으로 삼으면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Google News Security",
+          "url": "https://hacked.com/news/lithuania-government-portal-data-theft/",
+          "kind": "news",
+          "origin_url": "https://hacked.com"
+        },
+        {
+          "handle": "Google News Security",
+          "url": "https://startupfortune.com/lithuania-says-hackers-stole-data-on-29-million-e-government-gateway-users/",
+          "kind": "news",
+          "origin_url": "https://startupfortune.com"
+        }
+      ]
+    },
+    {
+      "id": "grok5-beta",
+      "n": 6,
+      "title": "6. 베타 출시와 외부 지수 60점의 위치",
+      "bullets": [
+        "Grok 5가 베타로 공개돼 상위권과 격차 축소 주장.",
+        "Artificial Analysis 지능 지수에서 60점 기록.",
+        "Anthropic·OpenAI 모델 뒤를 이은 순위로 보도."
+      ],
+      "body": [
+        "xAI 계열의 Grok 5가 베타 버전으로 공개됐다는 보도가 나왔습니다. The Decoder는 이번 출시가 OpenAI와 Anthropic의 선두 모델과의 격차를 좁혔다고 전했습니다. OODA Loop 보도에 따르면 Grok 5는 Artificial Analysis의 지능 지수에서 60점을 기록했으며, 순위는 Anthropic과 OpenAI 모델에 이은 자리입니다. 베타 버전이라 최종 성능은 바뀔 수 있습니다.",
+        "60점이라는 값은 외부 평가 기관 Artificial Analysis가 잰 지수입니다. 같은 지수로 경쟁 모델들과 비교가 이뤄지므로 순위 비교는 상대적으로 읽기 쉽습니다. 다만 베타 단계 측정값이라 정식 출시 후 점수 변동 가능성이 있고, 하나의 지수가 실제 업무 성능 전부를 대변하지는 않습니다.",
+        "다만 단일 벤치마크 점수로 모델 우열을 단정하기는 이릅니다. 모델 도입 결정을 앞둔 팀은 베타가 끝난 정식 점수와 자기 과제 성능을 함께 비교해 보면 됩니다.",
+        "The Decoder는 베타 출시를 선두 모델과의 격차 축소로 평가했고, OODA Loop는 지수 점수와 순위를 별도로 짚어 두 매체의 초점이 서로 다릅니다. Artificial Analysis 지수는 여러 모델을 같은 척도로 잰다는 점에서, 순위를 읽을 때 상대 비교라는 성격을 함께 봐야 합니다. Anthropic과 OpenAI 모델에 이은 자리라는 보도는 최상위권 경쟁 구도에 새 변수가 생겼다는 해석으로 이어지기 쉽습니다. 베타 단계의 측정값이라는 전제를 붙이지 않으면 60점이 정식 성능을 확정한 것처럼 읽히는 오해가 생길 수 있습니다. 하나의 지수는 추론·과제 수행·도구 활용 같은 실무 성능의 여러 축을 모두 담지 못한다는 한계도 분명합니다. 그럼에도 경쟁사 관점에서는 이 순위가 모델 도입 검토 목록을 다시 보는 계기가 될 수 있습니다. 정식 출시 후 같은 지수에서 점수와 순위가 어떻게 변하는지가 이번 베타 평가의 실질 검증 지점으로 남습니다."
+      ],
+      "extra": "",
+      "takeaway": "외부 지수 60점으로 상위권 격차가 좁혀진 점이 경쟁 구도에 미칠 영향이 큽니다. 모델 도입을 앞둔 팀은 정식 출시 점수와 자기 과제 결과를 함께 비교해 보면 됩니다.",
+      "tags": [],
+      "sources": [
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/",
+          "kind": "news",
+          "origin_url": "https://the-decoder.com"
+        },
+        {
+          "handle": "Google News AI",
+          "url": "https://oodaloop.com/briefs/cyber/grok-5-scores-60-on-artificial-analysis-intelligence-index-behind-only-anthropic-and-openai/",
+          "kind": "news",
+          "origin_url": "https://oodaloop.com"
+        },
+        {
+          "handle": "Anthropic GNews",
+          "url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
+          "kind": "news",
+          "origin_url": "https://the-decoder.com"
+        }
+      ]
+    }
+  ],
+  "mood": {
+    "shift": "규제와 유출 소식이 하루를 주도",
+    "grow": "베타 모델 경쟁은 계속 진행",
+    "caution": "개인정보 처리 경로 점검 필요",
+    "heat": "Plaud 유출이 당일 최대 화제"
+  },
+  "tips": [
+    {
+      "title": "AI 녹음 기기 데이터 보관 점검",
+      "body": "녹음·전사본·AI 요약이 함께 저장되는 기기라면 민감 회의 자료의 보관 기간과 삭제 규칙을 먼저 정해 두는 것이 안전합니다.",
+      "via": "9to5Mac"
+    },
+    {
+      "title": "AI 서비스 수탁 업체 확인",
+      "body": "채팅 서비스 이용약관에서 데이터가 사기 방지 등 운영 목적으로 어느 업체로 넘어가는지 항목을 찾아보면 데이터 흐름을 알 수 있습니다.",
+      "via": "Business Insider"
+    },
+    {
+      "title": "뉴욕 사용자가 있는 서비스라면",
+      "body": "중대 안전 사고를 72시간 내 보고하는 의무가 시작됐으므로, 사고 대응 절차에 시한과 담당자를 미리 지정해 두면 대응이 빨라집니다.",
+      "via": "Reuters"
+    },
+    {
+      "title": "베타 점수는 참고용으로",
+      "body": "베타 단계의 벤치마크 점수는 정식 버전과 달라질 수 있으므로, 도입 결정은 정식 점수와 실제 과제 결과를 함께 보는 편이 좋습니다.",
+      "via": "OODA Loop"
+    }
+  ],
+  "method": "수치는 각 회사의 발표 화면과 공식 문서, 주요 매체 보도에서 가져왔습니다. 자체 측정 벤치마크와 개인 사용량 화면의 값은 본문에 그 사실을 함께 적었으며, 이 리포트는 외부 독립 검증 전입니다.",
+  "draft": false
+}
