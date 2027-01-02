@@ -11,6 +11,7 @@ const base = 'http://127.0.0.1:' + (process.env.PORT || 3000);
         await page.route('**/*', route => {
           const req = route.request(), url = new URL(req.url());
           if (req.method() !== 'GET' || url.origin !== base) return route.abort();
+          if (/^\/search-index\/[a-f0-9]{64}(?:\.gz)?$/.test(url.pathname) && !url.search) return route.continue();
           if (url.pathname === '/' || url.pathname.startsWith('/_next/static/')) return route.continue();
           if (url.pathname.startsWith('/news/')) return route.fulfill({status: 200, contentType: 'text/html', body: '<title>Local navigation fixture</title>'});
           return route.abort();

@@ -4,31 +4,20 @@ import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 
 import { useRouter } from "next/navigation";
 import { allTokensIn, highlightTerms, tokenize } from "@/lib/search";
 
-type Section = { id: string; title: string; text: string };
-type NewsHit = {
-  date: string;
-  title: string;
-  heroline: string;
-  dek: string;
-  intro: string;
-  briefing: string;
-  analysis: string;
-  sections?: Section[];
-};
-type RepoHit = {
-  slug: string;
-  name: string;
-  repo: string;
-  oneLiner: string;
-  subcategory: string;
-};
+import { getSearchIndex, MissingSearchVersion, type Index } from "@/lib/load-search-index";
 
-export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repoIndex: RepoHit[] }) {
+export function SearchBox({ version }: { version: string }) {
+  const [index, setIndex] = useState<Index | null>(null);
+  const useLatest = useRef(false);
+  const [failure, setFailure] = useState<"retry" | "refresh" | null>(null);
+  const pendingEnter = useRef<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [q, setQ] = useState("");
   const [chips, setChips] = useState<string[]>([]);
   const [active, setActive] = useState(-1);
   const input = useRef<HTMLInputElement>(null);
   const restoreKeyboardFocus = (detail: number) => {
+    pendingEnter.current = null;
     if (detail === 0) input.current?.focus();
   };
   const prefix = useId();
@@ -42,9 +31,32 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
 
   const query = [...chips, q.trim()].filter(Boolean).join(" ");
   const tokens = tokenize(query);
+  const searching = query.replace(/\s/g, "").length >= 2;
+  useEffect(() => {
+    if (searching) setAttempt((n) => n || 1);
+  }, [searching]);
+
+  useEffect(() => {
+    if (!attempt) return;
+    setFailure(null);
+    const controller = new AbortController();
+    let active = true;
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
+    getSearchIndex(version, useLatest.current, controller.signal)
+      .then((data) => { if (active) setIndex(data); })
+      .catch((err: unknown) => {
+        if (active) {
+          pendingEnter.current = null;
+          setFailure(err instanceof MissingSearchVersion ? "refresh" : "retry");
+        }
+      })
+      .finally(() => window.clearTimeout(timeout));
+    return () => { active = false; window.clearTimeout(timeout); controller.abort(); };
+  }, [attempt, version]);
 
   const results = useMemo(() => {
-    if (query.replace(/\s/g, "").length < 2) return [];
+    if (!searching || !index) return [];
+    const { newsIndex, repoIndex } = index;
     const news: {
       kind: "뉴스";
       title: string;
@@ -80,7 +92,7 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
       .slice(0, 4)
       .map((h) => ({ kind: "레포" as const, title: h.name, snippet: h.oneLiner, href: `/repos/${h.slug}`, sec: undefined as string | undefined }));
     return [...news, ...repos];
-  }, [query, tokens, newsIndex, repoIndex]);
+  }, [searching, tokens, index]);
 
   const activeId = active >= 0 && results[active] ? listId + "-" + active : undefined;
   useEffect(() => {
@@ -94,8 +106,22 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
     router.push(href);
   };
 
+  // A quick Enter on a slow connection is honored only while the same query is still focused.
+  useEffect(() => {
+    if (!index || pendingEnter.current === null) return;
+    const term = pendingEnter.current;
+    pendingEnter.current = null;
+    if (term === query && document.activeElement === input.current && results[0]) {
+      setQ("");
+      setChips([]);
+      setActive(-1);
+      router.push(results[0].href);
+    }
+  }, [index, query, results, router]);
+
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+    if (e.key !== "Enter" || e.shiftKey) pendingEnter.current = null;
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       if (!results.length) return;
       e.preventDefault();
@@ -123,6 +149,7 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
         return;
       }
       if (results[0]) go(results[0].href);
+      else if (!index && !failure && searching) pendingEnter.current = query;
       return;
     }
     if (e.key === "Backspace" && !q && chips.length) {
@@ -155,7 +182,9 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
           aria-describedby={prefix + "-help"}
           aria-activedescendant={activeId}
           value={q}
+          onBlur={() => { pendingEnter.current = null; }}
           onChange={(e) => {
+            pendingEnter.current = null;
             setQ(e.target.value);
             setActive(-1);
           }}
@@ -210,7 +239,22 @@ export function SearchBox({ newsIndex, repoIndex }: { newsIndex: NewsHit[]; repo
           </button>
         </div>
       ) : null}
-      {query.replace(/\s/g, "").length >= 2 && results.length === 0 ? (
+      {searching && !index ? (
+        <div role="status">
+          {failure ? (
+            <>
+              {failure === "refresh" ? "검색 데이터가 갱신되었거나 일시적으로 연결할 수 없습니다." : "검색 데이터를 불러오지 못했습니다."}{" "}
+              <button type="button" className="search-refine" onClick={(e) => {
+                restoreKeyboardFocus(e.detail);
+                if (failure === "refresh") useLatest.current = true;
+                setFailure(null);
+                setAttempt((n) => n + 1);
+              }}>{failure === "refresh" ? "최신 데이터로 다시 시도" : "다시 시도"}</button>
+            </>
+          ) : "검색 데이터를 불러오는 중입니다."}
+        </div>
+      ) : null}
+      {searching && index && results.length === 0 ? (
         <div id="search-empty" style={{ marginTop: 10, fontSize: 13, color: "var(--color-muted)", textAlign: "center", padding: "12px 0" }}>
           검색 결과 없음
         </div>
