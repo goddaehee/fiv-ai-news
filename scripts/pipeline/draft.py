@@ -998,12 +998,31 @@ def _entity_disjoint(a: dict, cand: dict, others: list[dict]) -> bool:
         anchor_ent |= _entity_tokens(o)
     anchor_ent |= {t for t in re.split(r"[^a-z0-9]+", str(a.get("id") or ""))
                    if t and t not in _WEAK_ENTITY_TOKENS}
-    if not anchor_ent or (cand_ent & anchor_ent):
+    if not anchor_ent:
+        return False
+    # P65: 큰 회사명만 겹치는 것은 개체 일치로 보지 않는다.
+    # 2027-01-02호 실측: Grok 5 분석에 Anthropic Sift 전송 기사가
+    # 붙었다 — 다른 출처 제목의 순위 비교 문구('behind only Anthropic
+    # and OpenAI')와 본문의 경쟁사 언급 때문에 개체 대조가 시작조차
+    # 안 됐다. 후보에 회사명 아닌 개체가 둘 이상 있고 그 어느 것도
+    # 앵커와 겹치지 않으면, 본문이 구체 개체(claude·sift 등)를
+    # 언급할 때만 살린다. 제목이 얇은 정상 출처(회사명+개체 1개)는
+    # 기존대로 회사명 겹침으로 유지한다.
+    companies = {"openai", "anthropic", "google", "microsoft",
+                 "meta", "nvidia"}
+    shared = cand_ent & anchor_ent
+    if shared - companies:
+        return False
+    # 두 회사가 함께 주인공인 사건(공동 성명·공동 연구)은 제목 문구가
+    # 달라도 회사명 두 개 겹침이 식별 신호다 (P49·P52 비회귀 실측).
+    if len(shared & companies) >= 2:
+        return False
+    if shared and len(cand_ent - companies) < 2:
         return False
     toks = _src_title_tokens(cand.get("title")) - _GENERIC_TOPIC_TOKENS
     text = _analysis_text(a, include_title=True).lower()
     matched = {t for t in toks if t in text}
-    return matched <= _WEAK_ENTITY_TOKENS
+    return matched <= (_WEAK_ENTITY_TOKENS | companies)
 
 
 def payload_items(items: list[dict], limit: int = 6) -> list[tuple[dict, int]]:
